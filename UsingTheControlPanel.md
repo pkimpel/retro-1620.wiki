@@ -4,7 +4,9 @@ The IBM 1620 had a large Control Panel on the front of its desk-like main cabine
 
 The retro-1620 emulator attempts to faithfully represent the Control Panel in a window that opens automatically when you start the emulator. It looks like this:
 
-[[images/Control-Panel.png|1620 Control Panel]]
+![retro-1620 Control Panel](images/Control-Panel.png)
+
+<img src="images/Control-Panel.png" alt="retro-1620 Control Panel">
 
 
 ## The Top Bar
