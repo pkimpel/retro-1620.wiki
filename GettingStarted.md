@@ -69,7 +69,7 @@ To run the emulator from another web server:
 
 The emulator home page should look similar to this:
 
-![retro-1620 Emulator Home Page](images/retro-1620-Home-Page.png)
+[[images/retro-1620-Home-Page.png|retro-1620 Emulator Home Page]]
 
 When you start the emulator, it will open a number of sub-windows for the Control Panel and I/O devices. These browser windows may be resized and moved around your screen, although resizing the Control Panel window to be larger is pointless and resizing it smaller may make it difficult to use.
 
@@ -132,7 +132,7 @@ Unless you are running your web server on the same workstation as your web brows
 
 If you want to set up your own web server, the easiest way to obtain the emulator files is to download them from [our GitHub project repository](https://github.com/pkimpel/retro-1620). You can clone the project with Git or Subversion, or download a ZIP archive of the files. To do this, click the green **Code** button on the right-hand side of the page and select **Download ZIP**:
 
-![GitHub Download](images/GitHub-Clone-Download.png)
+[[images/GitHub-Clone-Download.png|GitHub Download]]
 
 The emulator is hosted in two directories of files:
 

@@ -4,7 +4,7 @@ The IBM 1620 had a large Control Panel on the front of its desk-like main cabine
 
 The retro-1620 emulator attempts to faithfully represent the Control Panel in a window that opens automatically when you start the emulator. It looks like this:
 
-![1620 Control Panel](images/Control-Panel.png)
+[[images/Control-Panel.png|1620 Control Panel]]
 
 
 ## The Top Bar
@@ -151,7 +151,7 @@ CMEM is a file format (extension `.cmem`) developed by the IBM 1620 Jr. project 
 
 The retro-1620 emulator supports both loading CMEM files into its memory and dumping the entire contents of its memory in CMEM format. To activate this feature, double-click the dark gray portion of the bar at the top of the Control Panel having the caption "DATA PROCESSING SYSTEM." Doing so will open the following dialog box over the Control Panel:
 
-![1620 CMEM Dialog Box](images/CMEM-Load-Dump-Panel.png)
+[[images/CMEM-Load-Dump-Panel.png|1620 CMEM Dialog Box]]
 
 
 #### Loading a CMEM File
