@@ -9,7 +9,7 @@ The retro-1620 emulator attempts to faithfully represent the Control Panel in a 
 
 ## The Top Bar
 
-The bar at the top of the Control Panel shows an IBM logo of the time, a 1620 Model 2 logo, and the caption "DATA PROCESSING SYSTEM." Portions of this bar have some non-obvious functions that are discussed below under "Control Panel Diagnostic Features."
+The bar at the top of the Control Panel shows an IBM logo of the time, a 1620 Model 2 logo, and the caption "DATA PROCESSING SYSTEM." Portions of this bar have some non-obvious functions that are discussed below under "[Control Panel Diagnostic Features](#control-panel-diagnostic-features)."
 
 
 ## The Gray and Blue Panels
