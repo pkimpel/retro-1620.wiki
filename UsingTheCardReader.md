@@ -2,7 +2,7 @@
 
 The IBM 1622 was a combined card reader/punch unit used with the IBM 1620. The reader and punch were housed in the same cabinet, but effectively were independent units. For information on the 1622, see the [IBM 1622 Card Read-Punch](http://bitsavers.org/pdf/ibm/1620/A26-5835-0_IBM_1622_Card_Read-Punch.pdf) manual.
 
-In the retro-1620 emulator, the reader and punch are implemented separately, and each has its own window on the screen. This was done primarily to allow flexibility in positioning the visible interfaces for these units and making best use of available screen space.
+In the retro-1620 emulator, the reader and punch are implemented separately, and each has its own window on the screen. This was done primarily to allow flexibility in positioning the windows for these units and making best use of available screen space.
 
 There were two models of the 1622. A Model 1 could read at 250 cards/minute; the Model 2 could read at 500 cards/minute. You can select which model you want to use in the retro-1620 system configuration. The default is a Model 2. Both the reader and punch are either included or excluded as one in a retro-1620 system configuration and will be of the same model.
 
@@ -12,9 +12,9 @@ The window for the card reader in the emulator looks like this:
 
 ![1622 Card Reader](images/CardReader-Window.png)
 
-Like a real 1622, the emulated card reader has a one-card buffer. When the reader is started, a card is extracted from the input hopper and placed in the buffer to await a read command from the CPU. Immediately after the buffered data is transmitted to the CPU, the reader automatically extracts the next card and places it in the buffer. This arrangement allows some CPU processing to overlap the reading of cards.
+Like a real 1622, the emulated card reader has a one-card buffer. When the reader is started, it reads a card from the input hopper and places its data in the buffer to await a read command from the CPU. Immediately after the buffered data is transmitted to the CPU, the reader automatically reads the next card and places its data in the buffer. This arrangement allows some CPU processing to overlap the reading of cards.
 
-Unlike a real 1622, however, the emulated card reader does not have a two-stage transport path. When the 1622 reader was started, it fed two cards into the machine and held them there until the buffered data from the first card was read by the CPU, at which point the first card was ejected into the output stacker and another card was fed from the input hopper. When the last card was fed from the input hopper, the reader stopped with two cards remaining in the transport. At that point, the CPU would not be able to read the buffered card until the reader's **START** button was pressed, which then allowed the two remaining two cards to be read normally. After the last card was read and ejected into the output stacker with the input hopper empty, the **LAST CARD** lamp on the 1620 Control Panel came on.
+Unlike a real 1622, however, the emulated card reader does not have a two-stage transport path. When the 1622 reader was started, it fed two cards into the machine and held them there until the buffered data from the first card was read by the CPU, at which point the first card was ejected into the output stacker and another card was fed from the input hopper. When the last card was fed from the input hopper, the reader stopped with two cards remaining in the transport. At that point, the CPU would not be able to read the buffered card until the reader's **START** button was pressed, which then allowed the two remaining two cards to be read normally. After the final card was read and ejected into the output stacker with the input hopper empty, the reader went not ready again and the **LAST CARD** lamp on the 1620 Control Panel came on.
 
 In the emulated card reader, cards are simply read until the input hopper becomes empty, at which point the reader becomes not ready and the **LAST CARD** lamp is turned on. You do not press **START** to read the last two cards.
 
@@ -25,17 +25,17 @@ When reading cards without much CPU processing taking place between them, it is 
 
 The card reader window has the following controls and lamps:
 
-**POWER READY** lamp -- this comes on when the reader's window is opened and remains on.
+**POWER READY** lamp &ndash; this comes on when the reader's window is opened and remains on.
 
-**READER READY** lamp -- this comes on whenever the reader's transport is ready (i.e., after pressing the **START** or **LOAD** buttons) and a card has been read and stored in the reader's buffer awaiting a read command from the CPU. It turns off when the **STOP** button is pressed, when an invalid character turns on the **READER CHECK** lamp, or after the last card in the input hopper is read by the CPU.
+**READER READY** lamp &ndash; this comes on whenever the reader's transport is ready (i.e., after pressing the **START** or **LOAD** buttons) and a card has been read and stored in the reader's buffer awaiting a read command from the CPU. It turns off when the **STOP** button is pressed, when an invalid character turns on the **READER CHECK** lamp, or after the last card in the input hopper is read by the CPU.
 
-**READER CHECK** lamp -- this comes on when a card with invalid characters is read. It turns off when the **NON PROC RNOUT** switch is used as described below.
+**READER CHECK** lamp &ndash; this comes on when a card with invalid characters is read. It turns off when the **NON PROC RNOUT** switch is used as described below.
 
-**START** button -- this starts the reader, reads the first card into the reader's buffer, places the reader in a ready status, and turns on the **READER READY** lamp. It is also used to make the reader ready again after pressing the **STOP** button. This button is ineffective if the input hopper is empty, the **READER READY** lamp is on, or the **READER CHECK** lamp is on.
+**START** button &ndash; this starts the reader, reads the first card into the reader's buffer, places the reader in a ready status, and turns on the **READER READY** lamp. It is also used to make the reader ready again after pressing the **STOP** button. This button is ineffective if the input hopper is empty, the **READER READY** lamp is on, or the **READER CHECK** lamp is on.
 
-**STOP** button -- this places the reader in a non-ready status. If the **READER READY** lamp is on, it is turned off. While the reader is in a non-ready status, the CPU will not be able to read data from the reader's buffer, but will remain in the AUTOMATIC mode with the Control Panel **READ INTERLOCK** lamp on. This button is ineffective if the **READER READY** lamp is off.
+**STOP** button &ndash; this places the reader in a non-ready status. If the **READER READY** lamp is on, it is turned off. While the reader is in a non-ready status, the CPU will not be able to read data from the reader's buffer, but will remain in the AUTOMATIC mode with the Control Panel **READ INTERLOCK** lamp on. This button is ineffective if the **READER READY** lamp is off.
 
-**LOAD** button -- this works much like the reader's **START** button, but is used to load the first card into memory at addresses 0-79 and start CPU execution at address 0. That first card typically contains a short program to bootstrap data from more cards into memory. If the CPU is in AUTOMATIC mode, this button functions identically to the reader's **START** button. For the load operation to succeed, the following conditions must be true:
+**LOAD** button &ndash; this works much like the reader's **START** button, but is used to load the first card into memory at addresses 0-79 and start CPU execution at address 0. That first card typically contains a short program to bootstrap data from more cards into memory. If the CPU is in AUTOMATIC mode, this button functions identically to the reader's **START** button. For the load operation to succeed, the following conditions must be true:
 
   * The system must be in the MANUAL mode.
   * The **READER READY** lamp must be off.
@@ -45,10 +45,10 @@ The card reader window has the following controls and lamps:
 
 That final condition implies that you must not have pressed the reader's **START** button after loading cards into the input hopper and before pressing the **LOAD** button. See the discussion on the **NON PROC RNOUT** switch next for information on clearing the reader's buffer.
 
-**NON PROC RNOUT** switch -- also referred to as "NPRO." On a real 1622, this switch was used to run out the two cards held in the reader's transport path. In the emulator, it has two, somewhat analogous, purposes.
+**NON PROC RNOUT** switch &ndash; also referred to as "NPRO." On a real 1622, this switch was used to run out the two cards held in the reader's transport path. In the emulator, it has two, somewhat analogous, purposes.
 
-  1. If the input hopper is empty and the **READER READY** lamp is off, clicking this switch will clear the reader's input buffer. It will also turn off the **READER CHECK** lamp if it is on. You may need to use this switch after reading a card with invalid characters, or in preparation for loading a deck into the input hopper before pressing the **LOAD** button.
-  1. If the input hopper is not empty and the **READER READY** lamp is off, _double-clicking_ this switch will pop up an alert showing the amount of data left in the input hopper and asking if you want to empty the hopper. Replying in affirmative will clear all remaining card images out of the hopper, clear the reader's internal buffer, and turn off the **READER CHECK** lamp if it is on. You may need to do this if one of the cards in your deck has invalid characters so you can fix the deck's text file and reload it, or because you simply want to abandon whatever is left in the input hopper.
+  1. If the input hopper is empty and the **READER READY** lamp is off, clicking this switch will clear the reader's buffer. It will also turn off the **READER CHECK** lamp if it is on. You may need to use this switch after reading a card with invalid characters, or in preparation for loading a deck into the input hopper before pressing the **LOAD** button.
+  1. If the input hopper is not empty and the **READER READY** lamp is off, _double-clicking_ this switch will pop up an alert showing the amount of data left in the input hopper and asking if you want to empty the hopper. Replying in the affirmative will clear all remaining card images out of the hopper, clear the reader's internal buffer, and turn off the **READER CHECK** lamp if it is on. You may need to do this if one of the cards in your deck has invalid characters so you can fix the deck's text file and reload it, or because you simply want to abandon whatever is left in the input hopper.
 
 
 ## Loading and Monitoring Card Decks in the Reader
@@ -64,7 +64,7 @@ Below the meter bar is an area that will show the last two cards read. The last 
 
 ## Format of Card Deck Files
 
-As mentioned above, card decks are just plain ASCII text files. The lines in the files may be of variable length -- lines shorter than 80 characters are padded to 80 with spaces, and lines longer than 80 characters are truncated at 80. Any truncated data is ignored.
+As mentioned above, card decks are just plain ASCII text files. The lines in the files may be of variable length &ndash; lines shorter than 80 characters are padded to 80 with spaces, and lines longer than 80 characters are truncated at 80. Any truncated data is ignored.
 
 Once files are loaded into the reader's input hopper, their identity as separate files is lost. The reader sees the input hopper as just a stack of card images.
 
@@ -72,30 +72,52 @@ The following ASCII characters are valid for card reader input. Any other charac
 
 When the operation is Read Numerically (RN, 36), including when reading the first card as a result of pressing the reader's **LOAD** button:
 
-  * Digits `0`-`9`
-  * Space, `+`, stored as a `0`
-  * Letters `A`-`I`, stored as digits `1`-`9`, respectively
-  * `]`, `-`, stored as a _flagged_ `0`
-  * Letters `J`-`R`, stored as _flagged_ digits `1`-`9`, respectively
-  * Letters `S`-`Z`, stored as digits `2`-`9`, respectively
-  * `/` stored as `1`
-  * `.`, `,`, `=`, stored as a hexadecimal `B`
-  * `$` stored as a _flagged_ hexadecimal `B`
-  * `@`, `(`, `)`, stored as the numeric-blank code, hexadecimal `C`
-  * `*`, `~`, stored as a _flagged_ hexadecimal `C`
-  * `|` stored as the Record Mark (&#x2021;), hexadecimal `A`. It is typically used to mark the end of the input in memory.
-  * `!` stored as a _flagged_ hexadecimal `A`
-  * `}` stored as the Group Mark (&#x2262;), hexadecimal `F`
-  * `"` stored as a _flagged_ hexadecimal `F`
+|ASCII character|Stored as|
+|---------------|---------|
+|`0`-`9`        |0-9, respectively|
+|Space          |0|
+|`+`            |0|
+|`A`-`I`        |1-9, respectively|
+|`]`            |_flagged_ 0|
+|`J`-`R`        |_flagged_ 1-9, respectively|
+|`S`-`Z`        |2-9, respectively|
+|`/`            |1|
+|`.`            |hexadecimal B|
+|`,`            |hexadecimal B|
+|`=`            |hexadecimal B|
+|`$`            |_flagged_ hexadecimal B|
+|`@`            |hexadecimal C, the numeric-blank code|
+|`(`            |hexadecimal C, the numeric-blank code|
+|`)`            |hexadecimal C, the numeric-blank code|
+|`*`            |_flagged_ hexadecimal C|
+|`~`            |_flagged_ hexadecimal C|
+|<code>&#124;</code>|hexadecimal A, the Record Mark (<code>&#x2021;</code>) code|
+|`!`            |_flagged_ hexadecimal A, a flagged Record Mark|
+|`}`            |hexadecimal F, the Group Mark (<code>&#x2262;</code>) code|
+|`"`            |_flagged_ hexadecimal F, a flagged Group Mark|
 
 When the operation is Read Alphanumerically (RA, 37):
 
-  * Letters `A`-`Z`, digits `0`-`9`, and the space
-  * Special characters `.`, `,`, `$`, `@`, `+`, `-`, `*`, `/`, `=`, `(`, `)`
-  * `|` the Record Mark (&#x2021;)
-  * `!` the _flagged_ Record Mark
-  * `}` the Group Mark (&#x2262;)
-  * `"` the _flagged_ Group Mark
+|ASCII character|Stored as|
+|---------------|---------|
+|`0`-`9`        |70-79, respectively|
+|Space          |00|
+|`A`-`Z`        |41-69, respectively|
+|`.`            |03|
+|`,`            |23|
+|`$`            |13|
+|`@`            |34|
+|`+`            |10|
+|`-`            |20|
+|`*`            |14|
+|`/`            |21|
+|`=`            |33|
+|`(`            |24|
+|`)`            |04|
+|<code>&#124;</code>|0A, the Record Mark (<code>&#x2021;</code>) code|
+|`!`            |5A, the _flagged_ Record Mark code|
+|`}`            |0F, the Group Mark (<code>&#x2262;</code>) code|
+|`"`            |5F, the _flagged_ Group Mark code|
 
 All lower-case letters are treated as their upper-case equivalents.
 

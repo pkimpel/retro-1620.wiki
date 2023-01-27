@@ -1,6 +1,6 @@
 ## Getting Started with the retro-1620 Emulator
 
-The retro-1620 emulator is an implementation of the IBM 1620 Model 2 computer system. The 1620 was a late-1950s/early-1960s, transistorized, decimal, core-memory system. The Model 1 was released in 1959 and ran with a memory cycle time of 20µs. The Model 2 was released in 1962. While the Model 2 was object-compatible with the Model 1, it had a memory cycle time of 10µs, and used significantly-redesigned logic with different electronics.
+The retro-1620 emulator is an implementation of the IBM 1620 Model 2 computer system. The 1620 was a late-1950s/early-1960s, transistorized, decimal, core-memory system. The Model 1 was released in 1959 and ran with a memory cycle time of 20µs. The Model 2 was released in 1962, and while object-compatible with the Model 1, had a memory cycle time of 10µs, and used redesigned logic with different electronics.
 
 This page describes how to set up and start the emulator.
 
@@ -11,24 +11,24 @@ The emulator runs in a standard graphical web browser. It is written entirely in
 
 To set up and use the web-based emulator, you will need to do the following things, which are discussed in more detail in the sections that follow:
 
-  * Use a suitable web browser -- at present that means Mozilla Firefox, Google Chrome, Apple Safari, or the newer version of Microsoft Edge that is based on WebKit. See the following section on [The Web Browser](#the-web-browser).
+  * Use a suitable web browser &ndash; at present that means Mozilla Firefox, Google Chrome, Apple Safari, or the newer version of Microsoft Edge that is based on WebKit. See the following section on [The Web Browser](#the-web-browser).
   * Optionally, download and set up the emulator files on a web server. Instead of using your own web server, however, you can run the emulator from our hosting site. See the following sections on [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files).
   * In your web browser, access the **`webUI/1620.html`** home page on the web server to run the emulator. See the following section on [Starting the Emulator](#starting-the-emulator).
 
 
 ## The Web Browser
 
-The retro-1620 emulator must be run in a modern web browser, as we are taking advantage of many features in HTLM5, its related DOM APIs, and CSS 3. It should run fine on any reasonable recent version of the popular modern browsers. It has been tested in Mozilla Firefox, Google Chrome, and Microsoft Edge under Windows, and in Apple Safari under OS X. The emulator does not work in Microsoft Internet Explorer or the original versions of Microsoft Edge that are not based on WebKit.
+The retro-1620 emulator must be run in a modern web browser, as we are taking advantage of many features in HTLM5, its related DOM APIs, and CSS 3. It should run fine on any reasonably-recent version of the popular modern browsers. It has been tested in Mozilla Firefox, Google Chrome, and Microsoft Edge under Windows, and in Apple Safari under OS X. The emulator does not work in Microsoft Internet Explorer or the original versions of Microsoft Edge that are not based on WebKit.
 
 You will need a reasonably powerful workstation for the browser. Emulation of the 1620 instructions requires very little, but update of the panels and I/O devices can be graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display.
 
 ### Allowing Pop-up Windows
 
-By default, most modern browsers restrict the ability of a web page to open addition windows on the screen. The primary reason for this is to prevent pages with nasty advertisements from opening pop-up windows all over your screen. The retro-1620 emulator will open several pop-up windows, however, and for good reasons. It will not function properly if these windows are blocked from opening.
+By default, most modern browsers restrict the ability of a web page to open additional windows on the screen. The primary reason for this is to prevent advertisements from opening pop-up windows all over your screen. The retro-1620 emulator will open several pop-up windows, however, and for good reasons. It will not function properly if these windows are blocked from opening.
 
 There are separate windows for the main Control Panel and for each of the configured I/O devices. Implementing these as separate windows supports variable configurations and allows you to move and overlap windows on the screen, which is especially important if you have a smaller screen. You can also minimize individual windows if you don't need to see them, and restore them later as necessary.
 
-If windows don't open when you start the emulator, or you get an alert that windows are not opening, you will need to enable pop-ups for the domain you are using to host the emulator. You should only need to do this once for a given browser on your workstation.
+If windows do not open when you start the emulator, or you get an alert that windows are not opening, you will need to enable pop-ups for the domain from which the emulator is loaded. You should only need to do this once for a given browser on your workstation.
 
 Most browsers will allow you to completely disable pop-up window blocking, but allowing any page to open pop-ups by default is usually not a good idea. Most browsers will also allow you to selectively allow or disallow pop-ups based on the domain name from which the page originated. If you are using our hosting server, that domain name is `phkimpel.us`. If you are running the emulator from a local web server on your workstation, the domain is usually `localhost` or the loop-back IP address, `127.0.0.1`.
 
@@ -71,16 +71,16 @@ The emulator home page should look similar to this:
 
 ![retro-1620 Emulator Home Page](images/retro-1620-Home-Page.png)
 
-When you start the emulator, it will open a number of sub-windows for the Control Panel and I/O devices. These browser windows may be resized and moved around your screen, although resizing the Control Panel window to be larger is pointless and resizing it smaller may make it difficult to use.
+When you start the emulator, it will open a number of sub-windows for the Control Panel and I/O devices. These browser windows may be resized and moved around your screen, although there is no advantage to resizing the Control Panel window larger, and resizing it smaller may make it difficult to use.
 
-You may _minimize_ these windows, but **_do not close them_** -- closing I/O device windows will render those devices unusable until the emulator is restarted, and closing the Control Panel window will terminate the emulator and discard any output you may have generated. The emulator _may_ display an alert if you attempt to close its windows, but this is browser-dependent. Most modern browsers will display a close-window alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
+You may _minimize_ these windows, but **_do not close them_** &ndash; closing I/O device windows will render those devices unusable until the emulator is restarted, and closing the Control Panel window will terminate the emulator and discard any output you may have generated. The emulator _may_ display an alert if you attempt to close its windows, but this is browser-dependent. Most modern browsers will display a close-window alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
 
 In addition, while the emulator is running, it is not a good idea to minimize the control panel window or make another tab active in that window. Current versions of at least Firefox and Chrome slow down the execution of scripts running from minimized windows or inactive tabs, which in turn will cause the emulator to run _very_ slowly. It is best to open the home page in its own window and not allow any other application's window to completely cover the home page window.
 
 
 # Next Steps
 
-When you initialize the emulator from the home page, it automatically "powers on." Within 2-3 seconds, the white **POWER READY** lamp will come on and the emulator is then ready to use.
+When you initialize the emulator from the home page, it automatically "powers on." Within 2-3 seconds, the white **POWER READY** lamp on the Control Panel will come on and the emulator is then ready to use. To shut down the emulator, _double-click_ the **POWER OFF** button, which will close the Control Panel and all I/O device windows.
 
 The default configuration for the emulator includes the Typewriter, the 1622 Card Reader/Punch, 40,000 digits of memory, and index registers, but not floating-point arithmetic or the binary capabilities. Unlike the Model 1, indirect addressing and automatic division are standard features for the Model 2.
 
@@ -122,7 +122,7 @@ This section describes setting up and configuring a web server to host the retro
 
 ### Using Your Own Server
 
-If you use your own web server, it can run on your local workstation and serve files from there, or you can access some other server remotely over the Internet.
+You can run a web server on your local workstation and serve files from there, or you can access some other server remotely over the Internet.
 
 If you need a small, simple web server to host the emulator locally, we have had good success with **mongoose** (https://github.com/cesanta/mongoose). It can run on the same workstation as your browser to serve the emulator files using the loop-back port (localhost or 127.0.0.1). Versions are available that run under Windows, Linux, UNIX, and Mac OS. It is easy to set up. Under Windows, it can run either on demand as a user program or as a Windows Service.
 
