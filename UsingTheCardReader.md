@@ -2,9 +2,9 @@
 
 The IBM 1622 was a combined card reader/punch unit used with the IBM 1620. The reader and punch were housed in the same cabinet, but effectively were independent units. For information on the 1622, see the [IBM 1622 Card Read-Punch](http://bitsavers.org/pdf/ibm/1620/A26-5835-0_IBM_1622_Card_Read-Punch.pdf) manual.
 
-In the retro-1620 emulator, the reader and punch are implemented separately, and each has its own window on the screen. This was done primarily to allow flexibility in positioning the windows for these units and making best use of available screen space.
+In the retro-1620 emulator, the reader and punch are implemented separately and each has its own window on the screen. This was done primarily to allow flexibility in positioning the windows for these units and making best use of available screen space.
 
-There were two models of the 1622. A Model 1 could read at 250 cards/minute; the Model 2 could read at 500 cards/minute. You can select which model you want to use in the retro-1620 system configuration. The default is a Model 2. Both the reader and punch are either included or excluded as one in a retro-1620 system configuration and will be of the same model.
+There were two models of the 1622. A Model 1 could read 250 cards/minute; the Model 2 could read 500 cards/minute. You can select which model you want to use in the retro-1620 system configuration. The default is a Model 2. Both the reader and punch are either included or excluded as one in a retro-1620 system configuration and will be of the same model.
 
 To use the retro-1620 card reader, you load "card decks" into the reader's "input hopper." The decks are just ASCII text files. The format of these files is discussed in more detail under "[Format of Card Deck Files](#format-of-card-deck-files)," below. The reader responds to commands from the retro-1620 CPU to read cards one at a time.
 
@@ -12,7 +12,7 @@ The window for the card reader in the emulator looks like this:
 
 ![1622 Card Reader](images/CardReader-Window.png)
 
-Like a real 1622, the emulated card reader has a one-card buffer. When the reader is started, it reads a card from the input hopper and places its data in the buffer to await a read command from the CPU. Immediately after the buffered data is transmitted to the CPU, the reader automatically reads the next card and places its data in the buffer. This arrangement allows some CPU processing to overlap the reading of cards.
+Like a real 1622, the emulated card reader has a one-card internal buffer. When the reader is started, it reads a card from the input hopper and places its data in the buffer to await a read command from the CPU. Immediately after the buffered data is transmitted to the CPU, the reader automatically reads the next card and places its data in the buffer. This arrangement allows some CPU processing to overlap the reading of cards.
 
 Unlike a real 1622, however, the emulated card reader does not have a two-stage transport path. When the 1622 reader was started, it fed two cards into the machine and held them there until the buffered data from the first card was read by the CPU, at which point the first card was ejected into the output stacker and another card was fed from the input hopper. When the last card was fed from the input hopper, the reader stopped with two cards remaining in the transport. At that point, the CPU would not be able to read the buffered card until the reader's **START** button was pressed, which then allowed the two remaining two cards to be read normally. After the final card was read and ejected into the output stacker with the input hopper empty, the reader went not ready again and the **LAST CARD** lamp on the 1620 Control Panel came on.
 
@@ -59,7 +59,21 @@ Below the file picker control is a meter bar that shows the relative amount of d
 
 When the reader is in a not-ready condition, clicking the meter bar will pop up an alert for emptying the input hopper as described above for the **NON PROC RNOUT** switch.
 
-Below the meter bar is an area that will show the last two cards read. The last card read is on the bottom and the card before that is above it. This display is useful to see where you are in the progress of reading, or if a card with invalid characters has caused a **READER CHECK** and halted the reader, to spot the invalid characters.
+Below the meter bar is a white area that will show the last two cards read. The last card read is on the bottom and the card before that is above it. This display is useful to see where you are in the progress of reading, or if a card with invalid characters has caused a **READER CHECK** and halted the reader, to spot the invalid characters.
+
+    > **NOTE:** The following is presently an experimental feature of the Card Reader. It may be significantly altered, or even removed, in future releases.
+
+You can view all "decks" currently loaded into the reader by double-clicking this white area. This will open a temporary window to display the card images. The reader must have cards loaded and be in a not-ready condition in order for the double-click to be acted upon.
+
+The contents of the window are divided into three sections, not all of which may be present in a given situation.
+
+  1. The first section shows the cards that have been read, and corresponds to the reader's output stacker. This will not be present if no cards have been read since cards were last loaded into the reader.
+  2. The second section, which is highlighted with a border, shows the last card read. This will not be present if no cards have been read since cards were last loaded into the reader.
+  3. The third section shows cards that have not been read yet, and corresponds to the reader's input hopper. It will not be present if no more unread cards are in the input hopper.
+
+The temporary window is static and displays the status of the input hopper and output stacker only at the point the reader was stopped. You can start and stop the reader as often as you wish and double-click the white area to open a new window and view the current status. When finished with the temporary window, simply close it.
+
+The reader retains the previously-read cards in its output stacker until the next time cards are loaded into the reader. When new cards are loaded, the data for all cards read up to that point is discarded, and the new card images are appended to any cards that were previously loaded but have not yet been read. Therefore, immediately after loading new cards, the first two sections of the window discussed above will not be present.
 
 
 ## Format of Card Deck Files
@@ -70,7 +84,7 @@ Once files are loaded into the reader's input hopper, their identity as separate
 
 The following ASCII characters are valid for card reader input. Any other characters read by the reader are considered to be invalid and will cause the reader to stop in a not-ready state with the **READER CHECK** lamp on. These conventions are based on those used by the Computer History Museum IBM 1620 Jr. project.
 
-When the operation is Read Numerically (RN, 36), including when reading the first card as a result of pressing the reader's **LOAD** button:
+When the operation is Read Numerically (RN, 36), including when reading the first card as a result of pressing the reader's **LOAD** button, the translation is as follows. See Appendix D of the [IBM 1620 Central Processing Unit, Model 2](http://bitsavers.org/pdf/ibm/1620/A26-5781-2_IBM_1620_CPU_Model_2_Nov65.pdf) reference manual for details on the translation when reading alphanumeric data numerically.
 
 |ASCII character|Stored as|
 |---------------|---------|

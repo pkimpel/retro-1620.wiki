@@ -59,8 +59,8 @@ The lamps show important status and alarm conditions for the system:
   * **POWER ON** &ndash; this green lamp turns on automatically when the emulator is started from the home page and the Control Panel window opens.
   * **POWER READY** &ndash; this white lamp comes on a couple of seconds after the window opens. At that point the emulator is ready to use. On a real 1620, it took about 15 minutes for the power supplies to stabilize and this lamp to come on.
   * **THERMAL** &ndash; on a real 1620, this orange lamp would light if the internal temperature of the system became too high. In the emulator this lamp is not used.
-  * **WRITE INTERLOCK** &ndash; this orange lamp will light if a write operation is initiated on a device that is not ready to receive data. This lamp may come on during normal operations for the Card Punch, Printer, and Disk devices when they are temporarily busy.
-  * **READ INTERLOCK** &ndash; this orange lamp will light if a read operation is initiated on a device that is not ready to receive data. This lamp may come on during normal operations for the Card Reader and Disk devices when they are temporarily busy.
+  * **WRITE INTERLOCK** &ndash; this orange lamp will light if a write operation is initiated on a device that is not ready to receive data. This lamp may come on during normal operations for the Card Punch, Printer, and Disk devices when they are temporarily busy. It will also come on when the Paper Tape Punch encounters an error while punching.
+  * **READ INTERLOCK** &ndash; this orange lamp will light if a read operation is initiated on a device that is not ready to send data. This lamp may come on during normal operations for the Card Reader and Disk devices when they are temporarily busy.
   * **SAVE** &ndash; This white lamp will light when the **SAVE** button below it is pressed to cause the address in the IR-1 register (the address of the next instruction to be executed) to be copied to the PR-1 register. It turns off when the **RESET** button is pressed or when a Branch Back (BB, 42) instruction is executed to restore IR-1 from PR-1 and branch back to the saved address.
   * **TWPR SELECTED** &ndash; This white lamp will light when the Typewriter device is selected for input or output, including when the **INSERT** button is pressed. It turns off automatically when an I/O operation is completed or when the **RELEASE** button is pressed.
   * **AUTOMATIC** &ndash; This white lamp will light when the CPU is in automatic mode, i.e., when it is executing instructions or performing I/O operations.
@@ -81,24 +81,26 @@ The buttons below these lamps control the operation of the 1620:
       * It also sets the IR-1 and OR-2 registers to zero, places 36 in the **OPERATION REGISTER** to command a Read Numerically (RN) operation, turns off the **MANUAL** lamp, and turns on the **TWPR SELECTED** and **AUTOMATIC** lamps.
       * The button is effective only in the MANUAL mode.
       * Each digit entered from the keyboard is stored in memory starting at address 0, incrementing by one for each digit.
-      * Keyboard input is terminated when
-          a. the **RELEASE** button on the Control Panel is pressed,
-          b. the R/S key on the typewriter is pressed, or
-          c. after the 100th digit entered from the keyboard and stored at address 99.
+      * Keyboard input is terminated when:
+          * the **RELEASE** button on the Control Panel is pressed,
+          * the R/S key on the typewriter is pressed, or
+          * after the 100th digit is entered from the keyboard and stored at address 99.
       * Pressing the **START** button on the Control Panel (or the R/S key on the Typewriter) then starts the CPU executing at address 0.
   * **RELEASE** &ndash; Pressing this button will terminate any I/O operation that is in process, including input initiated by the **INSERT** button. The button is effective only when the system is in the AUTOMATIC mode and an I/O operation is in process. If the **TWPR SELECTED** lamp is on, it is turned off. The **AUTOMATIC** lamp is turned off, the **MANUAL** lamp is turned on, and the system is placed in MANUAL mode. Pressing the **START** button at that point will execute the next instruction in sequence.
-  * **START** &ndash; This button will place the system in AUTOMATIC mode and start (or restart) the CPU executing instructions. The button is effective only in the MANUAL mode.
+  * **START** &ndash; This button will place the system in AUTOMATIC mode and start (or restart) the CPU executing instructions. The button is effective only in the MANUAL mode. It is not effective when the **CHECK STOP** lamp is lit.
   * **STOP/SIE** &ndash; This button can be used to single-step through instructions. SIE stands for Single Instruction Execute.
+    * The button is not effective when the **CHECK STOP** lamp is lit.
     * If the system is in the AUTOMATIC mode, pressing this button will cause it to halt at the end of the current instruction and place the system in the MANUAL mode.
     * If the system is already in the MANUAL mode, pressing this button will cause it to execute the next instruction in AUTOMATIC mode and then halt in the MANUAL mode.
     * Pressing the **START** button after this button will resume continuous AUTOMATIC mode.
   * **INSTANT STOP/SCE** &ndash; This button can be used to single-step through the memory cycles of most instructions. SCE stands for Single Cycle Execute.
+    * The button is not effective when the **CHECK STOP lamp** is lit.
     * If the system is in the AUTOMATIC mode, pressing this button will cause it to halt at the end of the current _memory cycle_. The system will remain in the AUTOMATIC mode unless that was the last cycle for the current instruction, in which case the system will be placed in the MANUAL mode.
     * If the system is already in the MANUAL mode (only possible before the first cycle of the next instruction to be executed), pressing this button will cause it to execute the first memory cycle of the next instruction in AUTOMATIC mode and then halt while still in the AUTOMATIC mode.
     * In either case, the **MANUAL** lamp will be on after each press of the SCE button.
     * The **AUTOMATIC** lamp will remain on except after the last cycle of an instruction.
     * Pressing the **START** button will resume continuous AUTOMATIC mode.
-    * Pressing the **STOP/SIE** button will resume single-step execution.
+    * Pressing the **STOP/SIE** button will resume execution until the end of the current instruction.
     * Note that this button cannot be used to step through memory cycles when an I/O instruction is executing, except when doing output to the Typewriter and Paper Tape Punch devices. It also cannot be used to step through memory cycles when a Disk I/O instruction is loading the digits of its Disk Control Field.
 
 
@@ -150,12 +152,12 @@ The Control Panel supports a few non-obvious diagnostic features. These features
 
 The values of the 12 address registers can be viewed one at a time by selecting the register using the large rotary switch and pressing the **DISPLAY MAR** button, but this works only when the system is in MANUAL mode, and it can display only one register at a time.
 
-Double-clicking the IBM logo on the left of the bar at the top of the Control Panel will toggle the visibility of the Debug View panel, which will display immediately above the **AUTOMATIC**/**MANUAL**/**CHECK STOP** lamps. This panel will show the decimal values of all 12 address registers, plus MAR and a register used for internal address manipulations, XBR. Viewing this panel could be useful when you are debugging a program or single-stepping with either of the **STOP** buttons.
+Double-clicking the IBM logo on the left of the bar at the top of the Control Panel will toggle the visibility of the Debug View panel, which will display immediately above the **AUTOMATIC**, **MANUAL**, and **CHECK STOP** lamps. This panel will show the decimal values of all 12 address registers, plus MAR and a register used for internal address manipulations, XBR. Viewing this panel could be useful when you are debugging a program or single-stepping with either of the **STOP** buttons.
 
 
 ### Run Time Statistics Panel
 
-The emulator maintains a few statistics on its internal performance throttling mechanism. These are displayed above the **EMERGENCY OFF**switch whenever the Address Register Debug View Panel is displayed. It shows the following values:
+The emulator maintains a few statistics on its internal performance throttling mechanism. These are displayed above the **EMERGENCY OFF** switch whenever the Address Register Debug View Panel is displayed. It shows the following values:
 
   * **TA** &ndash; The average throttling delay in milliseconds. This shows the average amount of time the emulator suspends execution of its Processor module so that real time can catch up to the internal emulation clock. This value will vary with the performance of the browser and underlying workstation, and may take several seconds to stabilize after starting execution, but values in the range 8-12ms are typical. If this number goes negative, it means the emulation is running slower than real time.
   * **&Delta;D** &ndash; The average throttling delay deviation in milliseconds. The deviation is the difference in the amount of delay the Processor requested of the browser and the amount of delay that actually occurred. This value also depends on the browser and underlying workstation, but values in the range 3-7ms are typical.
@@ -183,19 +185,21 @@ Whether any errors occurred or not, the IR-1 register will be set to zero, and t
 
 #### Dumping a CMEM File
 
-To format the current contents of core memory as a CMEM file, click the **Dump** button on the dialog box. The emulator will open a temporary window, format the CMEM data in it, and close the dialog box. From the temporary window you can copy, save, or print the data on your local system as desired. When finished with the temporary window, simply close it.
+To format the current contents of core memory as a CMEM file, click the **Dump** button on the dialog box. A dump may take place at any time, even while teh system is running.
+
+The emulator will open a temporary window, format the CMEM data in it, and close the dialog box. From the temporary window you can copy, save, or print the data on your local system as desired. When finished with the temporary window, simply close it.
 
 #### Format of a CMEM File.
 
 A CMEM file is an ordinary ASCII text file. Lines in the file are processed as follows:
 
   * Blank lines are ignored.
-  * Lines that begin with "/" are treated as comments and are ignored.
-  * Lines that begin with a 1-5 digit integer followed by a colon (:) are interpreted as data lines. The integer is the memory address at which the data in the line after the colon is to start loading. The format of the data after the colon is described below.
-  * Lines that begin with a colon (:) are also interpreted as data lines, but the starting address is implied to be the address of the last digit loaded plus one.
-  * Lines that begin with an asterisk (*) are interpreted as option settings. The two options currently defined are:
-    * **\*invalid** &ndash; indicates that invalid hexadecimal digits in the data to be loaded (i.e., anything other than hex 0-9, A, C, or F) are accepted as is; otherwise invalid digits are considered to be an error.
-    * **\*tabs** &ndash; this is followed by a comma- or space-delimited list of 1-relative tab stop positions that are to be loaded into the Typewriter.
+  * Lines that begin with `/` are treated as comments and are ignored.
+  * Lines that begin with a 1-5 digit integer followed by a colon `:` are interpreted as data lines. The integer is the memory address at which the data in the line after the colon is to start loading. The format of the data after the colon is described below.
+  * Lines that begin with a colon `:` are also interpreted as data lines, but the starting address is implied to be the address of the last digit loaded plus one.
+  * Lines that begin with an asterisk `*` are interpreted as option settings. The two options currently defined are:
+    * `*invalid` &ndash; indicates that invalid hexadecimal digits in the data to be loaded (i.e., anything other than hex 0-9, A, C, or F) are accepted as is; otherwise invalid digits are considered to be an error and are loaded as zeroes.
+    * `*tabs` &ndash; this is followed by a comma- or space-delimited list of 1-relative tab stop positions that are to be loaded into the Typewriter.
   * Any other lines are considered to be an error and are ignored.
 
 The portion of a data line after the colon consists of a sequence of one- or two-digit hexadecimal numbers separated by one or more spaces. If the number has two digits, the first digit must be a zero or 1, and represents the flag bit for the digit. The second or only digit must have the case-insensitive value 0-9, A, C, or F, unless the `*invalid` setting has been specified, in which case hexadecimal values B, D, and E are also accepted.

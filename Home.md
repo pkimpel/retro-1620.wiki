@@ -12,8 +12,8 @@ Click on a link below or select from the table of contents to the right to show 
       * [[Using the Control Panel|UsingTheControlPanel]]
       * [[Using the Typewriter|UsingTheTypewriter]]
       * [[Using the Card Reader|UsingTheCardReader]]
-  <!--
       * [[Using the Card Punch|UsingTheCardPunch]]
+  <!--
       * [[Using the Disk Drive|UsingDiskDrive]]
    -->
 

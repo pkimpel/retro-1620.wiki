@@ -136,7 +136,7 @@ If you want to set up your own web server, the easiest way to obtain the emulato
 
 The emulator is hosted in two directories of files:
 
-  * **`emulator/`** contains the Processor and Drum modules, plus others.
+  * **`emulator/`** contains the Processor and various utility modules.
   * **`webUI/`** contains everything else you need to run the system. In particular, it contains the Control Panel user interface and the peripheral device drivers.
 
 A third directory, **`software/`**, contains source and object code for the software projects and miscellaneous utilities that have been developed with the emulator. These are described in other wiki articles and the `README` files embedded within their directories.

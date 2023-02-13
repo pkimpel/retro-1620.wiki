@@ -13,9 +13,9 @@ Whenever the typewriter is selected for either input or output, the **TWPR SELEC
 
 ## Output to the Typewriter
 
-The large white area of the window represents the "paper" in the typewriter. It will grow or shrink in response to the window being resized, and will scroll once the amount of output vertically exceeds the visible paper area. The maximum capacity of the paper is 10,000 lines &ndash; approximately ten hours of printing. When the amount of scrolled output exceeds this limit, the oldest lines in the scroll buffer will be discarded.
+The large white area of the window represents the "paper" in the typewriter. It will grow or shrink in response to the window being resized, and will scroll once the amount of output vertically exceeds the visible paper area. The maximum capacity of the paper is 10,000 lines &ndash; approximately 1700 pages and 10 hours of printing. When the amount of scrolled output exceeds this limit, the oldest lines in the scroll buffer will be discarded.
 
-Flag bits are printed as a bar over the flagged digit. Flag bits are printed only in numeric input and output &ndash; the Dump Numerically (DN, 35), Read Numerically (36, RN), and Write Numerically (WN, 38) instructions.
+Flag bits are printed as a bar over the flagged digit. Flag bits are printed only in numeric input and output &ndash; the Dump Numerically (DN, 35), Read Numerically (RN, 36), and Write Numerically (WN, 38) instructions.
 
 Output to the typewriter for Write Numerically (WN, 38) and Write Alphanumerically (WA, 39) instructions is terminated when a "Record Mark-like" character is encountered in memory. This terminating character is not printed. A "Record Mark-like" character is one having its 8 and 2 bits set, which includes the Record Mark (hex A), Group Mark (hex F), and the hexadecimal digit values B and E. For alphanumeric output, this terminating code is recognized only in the "numeric" digit of the character's digit pair, i.e., the digit at the odd address.
 
@@ -55,7 +55,7 @@ Input from the typewriter is terminated in one of three ways:
 
   1. By pressing the **RELEASE** button on the Control Panel. This disables the typewriter for input and places the system in the MANUAL mode. The **START** button on the Control Panel can be pressed to continue execution at the address currently in register IR-1.
   1. By pressing the **R/S** (Release/Start, `#`) key on the typewriter. This is equivalent to pressing the **RELEASE** followed by the **START** buttons on the Control Panel, except that the typewriter also prints a special symbol on the paper. In the emulator this special symbol is represented by `§`.
-  1. If the typewriter has been enabled for input using the **INSERT** button, then after 100 digits have been entered and the final digit is stored at address 99. At that point, the typewriter behaves as if the **RELEASE** button had been pressed, and the system is placed in the MANUAL mode.
+  1. If the typewriter has been enabled for input using the **INSERT** button, then after 100 digits have been entered and the final digit is stored at address 99. At that point, the typewriter behaves as if the **RELEASE** button had been pressed, and the system is placed in the MANUAL mode. This is done to prevent accidentally overwriting the multiplication tables at 00100-00399. To enter more than 100 digits into memory, use the **INSERT** button to enter a Read Numerically instruction, e.g., `360000000100`.
 
 While the typewriter is enabled for input, the paper area will show a red border. A real typewriter made some mechanical noise when it was enabled, which confirmed to the operator that the typewriter was ready for input. The red border is the emulator's analog for that behavior. This border disappears when the release occurs.
 
