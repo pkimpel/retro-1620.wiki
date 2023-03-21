@@ -25,29 +25,29 @@ When punching cards without much CPU processing taking place between them, it is
 
 The Card Punch window has the following controls and lamps:
 
-**POWER READY** lamp &ndash; this comes on when the punch's window is opened and remains on.
+**POWER READY** lamp &ndash; comes on when the punch's window is opened and remains on.
 
-**PUNCH READY** lamp &ndash; this comes on whenever the punch's transport is ready (i.e., automatically when the emulator is initialized or after pressing the **START** button). It turns off when the **STOP** button is pressed or when an invalid character causes the punch to stop and turn on the **PUNCH CHECK** lamp.
+**PUNCH READY** lamp &ndash; comes on whenever the punch's transport is ready (i.e., automatically when the emulator is initialized or after pressing the **START** button). It turns off when the **STOP** button is pressed or when an invalid character causes the punch to stop and turn on the **PUNCH CHECK** lamp.
 
-**PUNCH CHECK** lamp &ndash; this comes on when a card with invalid characters is punched. It turns off when the **NON PROC RNOUT** switch is used as described below.
+**PUNCH CHECK** lamp &ndash; comes on when a card with invalid characters is punched. It turns off when the **CHECK RESET** or **NON PROC RNOUT** switch is used as described below.
 
-**START** button &ndash; this makes the punch ready and turns on the **PUNCH READY** lamp. If a card has already been placed in the punch's internal buffer, the punch cycle for that card begins immediately.. It is also used to make the punch ready again after pressing the **STOP** button. This button is ineffective if the **PUNCH READY** lamp is on, the **STACKER** lamp is on, or the **PUNCH CHECK** lamp is on.
+**START** button &ndash; makes the punch ready and turns on the **PUNCH READY** lamp. If a card has already been placed in the punch's internal buffer, the punch cycle for that card begins immediately.. It is also used to make the punch ready again after pressing the **STOP** button. This button is ineffective if the **PUNCH READY** lamp is on, the **STACKER** lamp is on, or the **PUNCH CHECK** lamp is on.
 
-**STOP** button &ndash; this places the punch in a non-ready status. If the **PUNCH READY** lamp is on, it is turned off. While the punch is in a non-ready status, the CPU will not be able to send data to the punch's buffer, but will remain in the AUTOMATIC mode with the Control Panel **WRITE INTERLOCK** lamp on. This button is ineffective if the **PUNCH READY** lamp is off.
+**STOP** button &ndash; places the punch in a non-ready status. If the **PUNCH READY** lamp is on, it is turned off. While the punch is in a non-ready status, the CPU will not be able to send data to the punch's buffer, but will remain in the AUTOMATIC mode with the Control Panel **WRITE INTERLOCK** lamp on. This button is ineffective if the **PUNCH READY** lamp is off.
 
-**CHECK RESET** button &dash; this resets the **PUNCH CHECK** lamp after an invalid punch is detected in a card.
+**CHECK RESET** button &dash; resets the **PUNCH CHECK** lamp after an invalid punch is detected in a card. It can be used when the punch is in either a ready or not-ready status.
 
 **SELECT STOP / N-STOP** switch &dash; controls the action of the punch when a punch check occurs and the **PUNCH CHECK** lamp comes on. In the **STOP** position, causes the punch to stop. In the **N-STOP** position, allows punching to continue without stopping.
 
 **NON PROC RNOUT** switch &ndash; also referred to as "NPRO." On a real 1622, this switch was used to run out the cards held in the punch's transport path. In the emulator, it has two, somewhat analogous, purposes. This switch is ineffective when the punch is in a ready status and the **PUNCH READY** lamp is on.
 
-  1. Single-clicking this switch will clear the punch's internal one-card buffer. It will also turn off the **PUNCH CHECK** lamp if it is on. You may need to use this switch after a card with invalid characters is punched.
+  1. Single-clicking this switch will <!-- clear the punch's internal one-card buffer. It will also --> turn off the **PUNCH CHECK** lamp if it is on. You may need to use this switch after a card with invalid characters is punched.
   1. Double-clicking this switch will unload the punch's "output stacker" as described next.
 
 
 ## Capturing Punch Output
 
-Below the panel of buttons, lamps, and switches is a meter bar. This shows the relative number of cards in the punch's "output stacker." The capacity of the stacker is 10,000 cards. Once that limit is reached, the punch stops and the **STACKER** lamp comes on. Once that lamp comes on, the only way to continue is to unload the stacker.
+Below the panel of buttons, lamps, and switches is a meter bar. This shows the relative number of cards in the punch's "output stacker." The capacity of the stacker is set in the punch configuration and defaults to 10,000 cards. Once the limit is reached, the punch stops and the **STACKER** lamp comes on. Once that lamp comes on, the only way to continue is to unload the stacker.
 
 You normally unload the output stacker at other times in order to save the output, but you _must_ do so when the stacker is full in order to continue using the punch. There are two ways to unload the stacker, both of which require that the punch be in a not-ready status.
 
