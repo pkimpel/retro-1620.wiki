@@ -125,9 +125,16 @@ Monitor also included three important applications:
   * FORTRAN II-D and its subroutine library.
   * The Disk Utility Program (DUP), which could load, copy, and remove files on the disk modules, and otherwise manage files and their space allocation on the disk packs.
 
+Monitor and its associated applications easily fit on one disk pack with plenty of storage space to spare. Unless you are planning to store a significant number of additional programs or data files on disk, only one disk storage module needs to be configured for the system.
+
 Monitor was generally distributed to 1620 sites and loaded from a large (more than 5000 card) deck, or even more tryingly, from paper tape. The 1620 Jr. project at the Computer History Museum has recovered the Monitor I build deck from the Maniotes collection.
 
-A more convenient approach to loading Monitor, though, is to download the zipped [disk image file](https://www.phkimpel.us/IBM-1620/software/monitor/1620-Monitor-I-Image.zip) from the project hosting site. A copy of this file is also in the project repository under the [software/monitor directory](https://github.com/pkimpel/retro-1620/tree/main/software/monitor).
+A more convenient approach to loading Monitor I, though, is to download a zipped disk image file from the project hosting site. There are two versions of this, differing only in the library routines used by FORTRAN-IID:
+
+  * [Disk Image for systems without hardware floating point](https://www.phkimpel.us/IBM-1620/software/monitor/1620-Monitor-I-No-FP-Image.zip)
+  * [Disk Image for systems with hardware floating point](https://www.phkimpel.us/IBM-1620/software/monitor/1620-Monitor-I-Image.zip)
+
+Copies of these files are also in the project repository under the [software/monitor directory](https://github.com/pkimpel/retro-1620/tree/main/software/monitor).
 
 For additional information on Monitor, SPS-IID, and FORTRAN-IID, see the collection of 1620 documents at [bitsavers.org](http://bitsavers.org/pdf/ibm/1620/) and especially the [Monitor-related documents](http://bitsavers.org/pdf/ibm/1620/monitor/).
 
