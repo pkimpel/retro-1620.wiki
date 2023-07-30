@@ -19,11 +19,11 @@ The type bars in the printer were removable, allowing the printer to support dif
   3. 52-character set, having the 39-character set plus `,`, `+`, `$`, `=`, `(`, `)`, `/`, `@`, <code>&#x2021;</code>, `?`, `!`, `:`, and <code>&#x2422;</code> (a graphic for blank not printable by the 1620).
   4. 63-character set, having the 52-character set plus 11 other characters not printable by the 1620.
 
-The printer came in two models. Model 1 could print the 52-character set at 150 lines/minute. Model 2 could print the same set at 240 lines/per minute. The type bars with smaller sets repeated glyphs along the bar, resulting in print speeds up to 600 lines/minute for the 13-character set.
+The printer came in two models. Model 1 could print the 52-character set at 150 lines/minute. Model 2 could print the same set at 240 lines/per minute. The type bars with smaller sets had multiple copies of the glyphs along the bar, allowing faster print speeds, up to 600 lines/minute for the 13-character set.
 
-When configuring the printer, you have the choice of selecting a Model 1 or Model 2. The emulator supports only the 52-character type bar.
+When configuring the printer, you have the choice of selecting a Model 1 or Model 2. The emulator supports only the 52-character type bar. You also have a choice of selecting a carriage width of 120 (the default) or 144 columns.
 
-The printer optionally supports a carraige tape to control vertical spacing on a page. By default, the printer is configured so that all skips to a carriage control channel will act like a skip to channel 1, which by convention is the top of form for the next page of paper. See the section "[Carriage Control](#carriage-control)" below for details.
+The printer optionally supports a carriage tape to control vertical spacing on a page. By default, the printer is configured so that all skips to a carriage control channel will act like a skip to channel 1, which by convention is the top of form for the next page of paper. See the section "[Carriage Control](#carriage-control)" below for details.
 
 
 ## Printer Controls and Lamps
@@ -34,9 +34,9 @@ Across the top of the printer window are a set of status lamps and controls.
 
 **READY** -- This lamp is lit when the printer is ready to print. The printer initializes in the ready state. The ready state is normally controlled by the **START** and **STOP** buttons.
 
-**END OF FORM** -- This lamp is lit when the printer is "out of paper." See the discussion on the paper supply meter bar below for more information.
+**END OF FORM** -- This lamp is lit when the printer is "out of paper." See the discussion on the paper supply meter bar below for more information. Double-clicking this lamp allows you to print the contents of the paper area, as discussed in "[Capturing Printer Output](#capturing-printer-output)," below.
 
-**PRINT CHECK** -- This lamp is lit when the printer buffer receives a character code from the 1620 that either is not supported by the type bar or that has incorrect parity. A print check forces the printer into the not-ready state and sets the Printer Check indicator (25) in the 1620 processor. The Print Check condition stays in effect until the indicator is cleared by execution of a BI/BNI instruction for that indicator, clicking the **RESET** button on the 1620 Control Panel, or clicking the **RESET** button on the printer window.
+**PRINT CHECK** -- This lamp is lit when the printer buffer receives a character code from the 1620 that either has incorrect parity or is not supported by the type bar. A print check sets the Printer Check indicator (25) in the 1620 processor, but the printer stays in the ready state. The Print Check condition stays in effect until the indicator is cleared by execution of a BI/BNI instruction for that indicator, clicking the **RESET** button on the 1620 Control Panel, or clicking the **RESET** button on the printer window.
 
 **GREENBAR** -- This check box toggles the display of alternating green and white shading in the paper area of the printer, simulating the use of so-called "green bar" paper stock.
 
@@ -44,7 +44,7 @@ Across the top of the printer window are a set of status lamps and controls.
 
 The buttons on the right side of the window control the printer's operation:
 
-**START** -- This button places the printer in the ready state so that it is enabled to print. It is disabled if the printer is already ready, the **END OF FORM** lamp is lit, or the **PRINT CHECK** lamp is lit.
+**START** -- This button places the printer in the ready state so that it is enabled to print. It is disabled if the printer is already ready or the **END OF FORM** lamp is lit.
 
 **STOP** - This button places the printer in the not-ready state so that it cannot print. It is enabled only when the printer is in the ready state.
 
@@ -52,7 +52,7 @@ The buttons on the right side of the window control the printer's operation:
 
 **CARRIAGE SPACE** -- This button advances the paper by one line. It is enabled only when the printer is in the not-ready state and the **END OF FORM** lamp is not lit.
 
-**RESET** -- This button will reset a Printer Check condition. It is always enabled.
+**RESET** -- This button will reset a Printer Check condition and turn off the Printer Check indicator (25) in the 1620 processor. It is always enabled.
 
 Below the lamps and buttons is a meter bar showing the paper supply remaining in the printer. The printer initializes with a supply of 150,000 lines, which is approximately equivalent to a case of the fan-fold forms used with the printer. The meter bar will diminish towards the left as lines are printed. Once the paper supply is exhausted, the printer will become not-ready and the **END OF FORM** lamp will be lit.
 
@@ -63,18 +63,18 @@ The end-of-form condition can be reset by "emptying the stacker" as described be
 
 The area below the meter bar represents the paper in the printer. This area will scroll once the number of lines printed overflows the available area. If the **GREENBAR** check box is ticked, the paper will show alternating bars of green and white shading every three lines. Toggling that check box alternately disables and re-enables the shading.
 
-The 1443 supported a capability that was common among line printers of its era -- printing a line without advancing the paper. The next line would then print on top of the one just printed. This was sometimes used to construct text on a line from multiple printer commands, but perhaps was more often used to print the same line more than once, which would darken the ink on the paper and produce a boldface effect.
+The 1443 supported a capability that was common among line printers of its era -- suppressed spacing, i.e., printing a line without advancing the paper. The next line would then print on top of the one just printed. This was sometimes used to construct text on a line from multiple printer commands, but perhaps was more often used to print the same line more than once, which would darken the ink on the paper and produce a boldface effect.
 
 The emulator supports this capability in the print area. Printing on the same line of the paper more than once (termed "overprinting" or "overstriking") will overlay the characters on the same line. If the overprinted characters are different, that portion of the line may not be legible, but if any of the characters are the same, the emulator will format them in a bold font. Overprinting more than once does not enhance the boldface effect.
 
 
 ## Carriage Control
 
-Like most line printers of its era, the 1442 used continuous, fan-fold, pin-feed paper. To control vertical spacing on the paper, the printer used a paper tape with vertical positions on the tape corresponding to lines on the paper and horizontal positions corresponding to 12 selectable "channels" or stopping points. A punch in the tape at the intersection of a line position and channel indicated that a command to skip to that channel should stop paper motion at the next hole for that channel that is detected in the tape, which would leave the paper positioned at the corresponding line. The tape was constructed as a loop, with the number of lines in the loop usually corresponding to the number of lines on the physical page.
+Like most line printers of its era, the 1442 used continuous, fan-fold, pin-feed paper. To control vertical spacing on the paper, the printer used a wide paper tape with vertical positions on the tape corresponding to lines on the paper and horizontal positions corresponding to 12 selectable "channels" or stopping points. A punch in the tape at the intersection of a line position and channel indicated that a command to skip to that channel should stop paper motion at the next hole for that channel that is detected in the tape, which would leave the paper positioned at the corresponding line. The tape was constructed as a loop, with the number of lines in the loop usually corresponding to the number of lines on the physical page.
 
 The carriage tapes were removable, and it was common for sites to have a number of different carriage tapes to support different printing requirements. When using pre-printed forms, each form typically had a carriage tape customized for its vertical spacing requirements. Skipping more than a couple of lines was much faster and easier to program than spacing to a specific line on a page, so careful design of a carriage tape could often significantly improve printer throughput.
 
-By convention, channel 1 indicated "top of form," the first line on the page where printing should occur. Channels 9 and 12 could be sensed by a program in the 1620, and usually indicated "bottom of form," the last line on the page where printing should occur. Upon sensing bottom of form, many programs would issue a command to skip to channel 1, which skipped over the perforation separating the pages and allow for a top and bottom margin on each page.
+By convention, channel 1 indicated "top of form," the first line on the page where printing should occur. Channels 9 and 12 could be sensed by a program in the 1620, and usually indicated "bottom of form," the last line on the page where printing should occur. Upon sensing bottom of form, many programs would issue a command to skip to channel 1, which skipped over the perforation separating the pages to provide a top and bottom margin on each page.
 
 The emulator supports two forms of carriage control. The carriage control configuration last in effect is preserved across emulator restarts.
 
@@ -86,15 +86,15 @@ All skip-to-channel operations move the paper to the top of the next logical pag
 
 ### Full Carriage Control
 
-The emulator also supports the full capabilities of a carriage tape. The configuration of the tape is specified in a JSON (JavaScript Object Notation) file as a simple data structure, which can be created with any text editor. The tape can then be loaded into the printer. You can have as many of the JSON carriage tape files as you wish, but only one can be loaded into the printer at a time.
+The emulator also supports the full capabilities of a carriage tape. The configuration of the tape is specified in a JSON (JavaScript Object Notation) file as a simple data structure. It can be created with any text editor. The tape can then be loaded into the printer. You can have as many of these JSON carriage tape files as you wish, but only one can be loaded into the printer at a time.
 
-To configure carriage control, click the **CARRIAGE CONTROL** button on the printer's window when the printer is in the not-ready state. This will open a panel where you can specify a carriage tape.
+To configure carriage control, click the **CARRIAGE CONTROL** button on the printer's window when the printer is in the not-ready state. This will open a panel where you can view and specify a carriage tape.
 
 ![Carriage Control Panel](images/LinePrinter-Carriage-Control.png)
 
 The panel has the following controls:
 
-**Use Default** -- Clicking this button will discard any custom carriage tape and reinstate default carriage control for the printer.
+**Use Default** -- Clicking this button will discard the current carriage tape and reinstate default carriage control for the printer.
 
 **Form Length** -- This shows the form length for the current carriage tape. When default carriage control is in effect, the form length is zero.
 
@@ -115,11 +115,11 @@ The following example shows a carriage tape for a 66-line page (11-inch paper pr
 ```
   * `formLength` specifies the length of the carriage tape in lines. This usually represents the size of the physical page, but carriage tapes were sometimes configured for more than one page. The maximum value supported by the 1620 was 132 lines, therefore the emulator will limit the value of this parameter to 132.
 
-  * `channelSpecs` specifies the pattern of punches on the carriage tape. It consists of a list of "_name_":_value_ pairs. The pairs can appear in any order and must be delimited by commas. The final pair _must not_ be followed by a comma.
+  * `channelSpecs` specifies the pattern of punches on the carriage tape. It consists of a list of "_key_":_value_ pairs. The pairs can appear in any order and must be delimited by commas. The final pair _must not_ be followed by a comma.
 
-    - The _name_ must be a decimal integer, but it must be contained within quotes without any internal spaces. This specifies a line number in the range from 1 to the form length. If the number is outside this range, the pair will be ignored.
+    - The _key_ must be a decimal integer, but it must be contained within quotes without any internal spaces. This specifies a line number in the range from 1 to the form length. If the number is outside this range, the pair will be ignored.
 
-    - The _value_ must also be a decimal integer, but without quotes. This is interpreted as a bit mask representing channel punches on that line of the carriage tape. The 1620 did not support multiple channel punches on the same line of a tape, but the emulator allows any number of channels on the same line. The numeric value of each channel punch is 2**(n-1), where _n_ is a channel number. These numbers can be summed to specify multiple channels on the same line:
+    - The _value_ must also be a decimal integer, but without quotes. This is interpreted as a bit mask representing channel punches on that line of the carriage tape. The 1620 did not support multiple channel punches on the same line of a tape, but the emulator allows any number of channels on the same line. The numeric value of each channel punch is 2**(_n_-1), where _n_ is a channel number. These numbers can be summed to specify multiple channels on the same line:
 
        * Channel 1 = 1
        * Channel 2 = 2
@@ -145,13 +145,17 @@ There are two ways to capture the output from the printer's paper area and prese
 
 First, _double-clicking_ the **END OF FORM** lamp will display the browser's standard print dialog box. You can use this to print all or part of the contents of the paper area using a printer driver on your local workstation. The paper area will remain undisturbed.
 
+When printing to paper or a PDF file with custom carriage control in effect, you may want to synchronize the page breaks generated by your system's printer driver with the logical pages defined by your carriage tape's `formLength` parameter. This usually requires you to adjust the scale factor for your system's driver. When printing in portrait mode on U.S. Letter paper with one-half-inch top and bottom margins, a scale factor near 90% typically works well, but you may need to experiment to find a value that works for your particular situation. Line 1 for a custom carriage tape will always print at the start of a new page, so using a scale factor slightly smaller than absolutely required also works.
+
 Second, you can extract the contents of the paper area as ASCII text by clicking the paper supply meter bar. This will open a temporary window, convert the characters on the paper to plain ASCII glyphs, and place the converted text in the temporary window. The characters in the print area are copied to the temporary window as is, except that <code>&#x2021;</code> will be translated to <code>&#124;</code>. Finally, the entire contents of the paper area will be discarded, leaving it blank.
 
 If the **END OF FORM** lamp is lit, this action will also reset the end-of-form condition, reset the paper supply meter bar, restock the paper area with a 150,000 line supply, and allow the printer to be made ready again.
 
 From the temporary window you can save the contents of the window to a file, print it, or copy/paste the data into another program. If you do a save on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
 
-Note that since the contents of the paper area are converted to plain ASCII text, all of the special formatting shown on the printer window will be lost, including the greenbar highlighting and overprinting. Overprinted lines will appear in the ASCII text as separate lines. An ASCII form-feed character (hex 0C) will be present at the start of the first line after a skip to channel 1 operation.
+Note that since the contents of the paper area are converted to plain ASCII text, all of the special formatting shown on the printer window will be lost, including the greenbar highlighting and overprinting. Overprinted lines will appear in the ASCII text as separate lines.
+
+If default carriage control is in effect (`formLength`=0), an ASCII form-feed character (hex 0C) will be inserted at the start of the first line after a skip to any channel. If a custom carriage tape is being used, no form-feed characters are inserted. Instead, the printer spaces out each page as specified by the carriage tape's `formLength` value.
 
 If you simply want to clear the paper area, double click the meter bar and then just close the temporary window.
 

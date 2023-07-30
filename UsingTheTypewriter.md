@@ -1,4 +1,4 @@
-## Using the Typewriter
+# Using the Typewriter
 
 The typewriter device used with the 1620 was a modified IBM 731 Selectric. It printed at a maximum rate of 15.5 characters/second and had a maximum carriage width of 85 columns. The typewriter could not be used off line. Unless the 1620 issued a read command to the typewriter, the keyboard was locked. The SPACE, TAB, and RETURN keys, however, could always be used locally to reposition the typeball and advance the paper.
 
@@ -73,6 +73,7 @@ The following keys are valid for input when the typewriter is enabled for numeri
 |<code>&#96;</code> or `~`|**FLG** key, which echoes as an over-line. The next digit, `@`, or <code>&#124;</code> entered will be echoed under the over-line to indicated it is flagged, and the corresponding code will be stored in memory with its flag bit set|
 |Backspace   |**CORR** key, which echoes as a mid-line bar on the paper. The memory address in OR-1 where the next digit will be stored is decremented by one for each press of this key, effectively erasing the prior key entered|
 |<code>&#124;</code>|Record Mark, stores hexadecimal A, echoes as <code>&#x2021;</code>. This is typically used to mark the end of the input in memory|
+|`}`        |Group Mark, stores hexadecimal F, echoes as <code>&#x\u2262;</code>. This is typically used only to mark the end of a record area for disk I/O|
 `#`         |**R/S** key, which echoes as `§` and acts as if **RELEASE** and **START** had been pressed|
 
 The following keys are valid for input when the typewriter is enabled for alphanumeric input:
@@ -94,8 +95,9 @@ The following keys are valid for input when the typewriter is enabled for alphan
 |`(`        |stores 24, the left-parenthesis code|
 |`)`        |stores 04, the right-parenthesis code|
 |<code>&#96;</code> or `~`|**FLG** keys are ignored in alphanumeric input|
-|Backspace   |**CORR** key, which echoes as a mid-line bar. The memory address in OR-1 where the next digit will be stored is decremented by two for each press of this key|
-|<code>&#124;</code>|stores 0A, the alphanumeric Record Mark code and echoes as <code>&#x2021;</code>|
+|Backspace  |**CORR** key, which echoes as a mid-line bar. The memory address in OR-1 where the next digit will be stored is decremented by two for each press of this key|
+|<code>&#124;</code>|stores hexadecimal 0A, the alphanumeric Record Mark code and echoes as <code>&#x2021;</code>|
+|`}`        |stores hexadecimal 0F, the alphanumeric Group Mark code and echoes as <code>&#x\u2262;</code>|
 |`#`        |**R/S** key, which echoes as `§` and acts as if **RELEASE** and **START** had been pressed|
 
 Note that for both numeric and alphanumeric typewriter input, no Record Mark is stored in memory automatically. You must use the `|` key to enter one into memory if needed.
