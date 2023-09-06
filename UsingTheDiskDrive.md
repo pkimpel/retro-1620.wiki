@@ -129,12 +129,17 @@ Monitor and its associated applications easily fit on one disk pack with plenty 
 
 Monitor was generally distributed to 1620 sites and loaded from a large (more than 5000 card) deck, or even more tryingly, from paper tape. The 1620 Jr. project at the Computer History Museum has recovered the Monitor I build deck from the Maniotes collection.
 
-A more convenient approach to loading Monitor I, though, is to download a zipped disk image file from the project hosting site. There are two versions of this, differing only in the library routines used by FORTRAN-IID:
+A more convenient approach to loading Monitor I, though, is to download a zipped disk image file from the project hosting site and load it to the disk by means of the **START/STOP** button on one of the disk modules. There are two versions of the disk image, differing only in the library routines used by FORTRAN-IID:
 
-  * [Disk Image for systems without hardware floating point](https://www.phkimpel.us/IBM-1620/software/monitor/1620-Monitor-I-No-FP-Image.zip)
   * [Disk Image for systems with hardware floating point](https://www.phkimpel.us/IBM-1620/software/monitor/1620-Monitor-I-Image.zip)
+  * [Disk Image for systems without hardware floating point](https://www.phkimpel.us/IBM-1620/software/monitor/1620-Monitor-I-No-FP-Image.zip)
 
-Copies of these files are also in the project repository under the [software/monitor directory](https://github.com/pkimpel/retro-1620/tree/main/software/monitor).
+Both versions require the 1443 printer to be part of the system configuration. Copies of these files are also in the project repository under the [software/monitor directory](https://github.com/pkimpel/retro-1620/tree/main/software/monitor).
+
+Once Monitor I is loaded to disk, it can be booted into memory by a 1620 Model 2 system using this sequence of digits from the typewriter or a punched card:
+```
+34000480070136000480070260000365100060024025100911963611300102
+```
 
 For additional information on Monitor, SPS-IID, and FORTRAN-IID, see the collection of 1620 documents at [bitsavers.org](http://bitsavers.org/pdf/ibm/1620/) and especially the [Monitor-related documents](http://bitsavers.org/pdf/ibm/1620/monitor/).
 

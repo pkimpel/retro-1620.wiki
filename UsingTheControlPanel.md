@@ -1,4 +1,4 @@
-## Using the Control Panel
+# Using the Control Panel
 
 The IBM 1620 had a large Control Panel on the front of its desk-like main cabinet. The panel had three sections &ndash; a bar at the top with logos and captions, a set of gray and blue panels in the middle with many lamps and a large rotary switch, and a white panel at the bottom with additional lamps switches and buttons.
 
@@ -20,7 +20,7 @@ The panels in this section have numerous small round lamps that represent the st
 
 **INPUT-OUTPUT** &ndash; this panel has lamps for gates that control I/O operations in the system, e.g., **RD** indicates that a read operation is in progress and **WR** indicates that a write operation is in progress. **REL** indicates that an I/O operation is in the process of being "released" (i.e., terminated) either manually or automatically. Most of the lamps on the second and third rows apply to disk I/O. The lamps on the bottom row of this panel apply only to the IBM 1710, a process-control variant of the 1620.
 
-**INST & EXEC CYCLE** &ndash; the lamps in this panel indicate the various states the CPU went through when fetching and executing instructions. Those with "I-" captions refer to the I-cycles, which fetched instructions from memory and prepared the CPU to execute them. The "E-" captions refer to the E-cycles, which executed instructions after they were fetched. The "IA-" captions refer to three states that controlled indirect addressing during the I-cycles. The "IX" caption refers to states that applied index registers to operand addresses during the I-cycles. The **MULTIPLIER/QUOTIENT (MQ)** register in the next panel indicated the specific indexing state when the "IX" lamp was on.
+**INST & EXEC CYCLE** &ndash; the lamps in this panel indicate the various states the CPU goes through when fetching and executing instructions. Those with "I-" captions refer to the I-cycles, which fetch instructions from memory and prepare the CPU to execute them. The "E-" captions refer to the E-cycles, which execute instructions after they are fetch. The "IA-" captions refer to three states that control indirect addressing during the I-cycles. The "IX" caption refers to states that apply index registers to operand addresses during the I-cycles. The **MULTIPLIER/QUOTIENT (MQ)** register in the next panel indicates the specific indexing state when the "IX" lamp was on.
 
 **OPERATION REGISTER** &ndash; this panel shows three registers in the CPU. Each row represents one decimal digit in the register. The 8-4-2-1 bits show the binary-coded decimal (BCD) value of the digit. The C bit is the "check" or odd-parity bit.
   * **OPERATION REGISTER (OR)** &ndash; this two-digit register holds the "opcode" (operation code) for the current instruction. This code determines what the instruction does.
@@ -28,8 +28,8 @@ The panels in this section have numerous small round lamps that represent the st
   * **DATA REGISTER (DR)** &ndash; this two-digit register is used for temporary storage during I-cycles and E-cycles. Its odd (units) digit also holds the augend during addition and subtraction. This register does not support flag bits, but when data is loaded into the register, the FL-1 control gate is set to the odd digit's flag bit and the FL-2 control gate is set to the even digit's flag bit.
 
 **MEMORY BUFFER REGISTER** &ndash; this panel shows two registers used as the interface between the CPU and core memory. The third row of lamps is not used.
-  * **MEMORY BUFFER REGISTER (MBR)** &ndash; this two-digit register holds the data when a location is read from core memory. The 1620 read two digits at a time from memory: a digit at an even address and the digit at the next-higher odd address. Digits are processed singly or in pairs, depending on the opcode and E-cycle state. The digits in this register have an extra bit, F, representing the flag bit for the digit.
-  * **MEMORY INHIBIT REGISTER (MIR)** &ndash; this two-digit register holds the data that is to be written to core memory. As with read, two digits at a time are always written to memory at an even and odd address. Instructions generally operate by reading two digits in MBR, acting in some way on one or both of them, moving the result to MIR, and writing the updated digits back to memory, although often at a different address.
+  * **MEMORY BUFFER REGISTER (MBR)** &ndash; this two-digit register holds the data when a location is read from core memory. The 1620 reads two digits at a time from memory: a digit at an even address and the digit at the next-higher odd address. The same digit pair is read regardless of the value of the low-order digit in the **MEMORY ADDRESS REGISTER (MAR)**. Digits are processed singly or in pairs, depending on the opcode and E-cycle state. The digits in this register have an extra bit, F, representing the flag bit for the digit.
+  * **MEMORY INHIBIT REGISTER (MIR)** &ndash; this two-digit register holds the data that is to be written to core memory. As with read, two digits at a time are always written to memory at an even and odd address specified by the **MEMORY ADDRESS REGISTER**. Instructions generally operate by reading two digits in MBR, acting in some way on one or both of them, moving the result to MIR, and writing the updated digits back to memory, although often at a different address.
 
 **MEMORY ADDRESS REGISTER (MAR)** &ndash; this five-digit panel normally shows the contents of the Memory Address Register, which determines the location from which digit pairs are read into MBR and written from MIR. When the system is in MANUAL mode (halted), it can display the value of other registers, as described next.
 
@@ -59,8 +59,8 @@ The lamps show important status and alarm conditions for the system:
   * **POWER ON** &ndash; this green lamp turns on automatically when the emulator is started from the home page and the Control Panel window opens.
   * **POWER READY** &ndash; this white lamp comes on a couple of seconds after the window opens. At that point the emulator is ready to use. On a real 1620, it took about 15 minutes for the power supplies to stabilize and this lamp to come on.
   * **THERMAL** &ndash; on a real 1620, this orange lamp would light if the internal temperature of the system became too high. In the emulator this lamp is not used.
-  * **WRITE INTERLOCK** &ndash; this orange lamp will light if a write operation is initiated on a device that is not ready to receive data. This lamp may come on during normal operations for the Card Punch, Printer, and Disk devices when they are temporarily busy. It will also come on when the Paper Tape Punch encounters an error while punching.
-  * **READ INTERLOCK** &ndash; this orange lamp will light if a read operation is initiated on a device that is not ready to send data. This lamp may come on during normal operations for the Card Reader and Disk devices when they are temporarily busy.
+  * **WRITE INTERLOCK** &ndash; this orange lamp will light if a write operation is initiated on a device that is not ready to receive data. This lamp may come on during normal operations for the Card Punch, Line Printer, and Disk devices when they are temporarily busy. It will also come on when the Paper Tape Punch encounters an error while punching.
+  * **READ INTERLOCK** &ndash; this orange lamp will light if a read operation is initiated on a device that is not ready to send data. This lamp may come on during normal operations for the Card Reader, and Disk devices when they are temporarily busy.
   * **SAVE** &ndash; This white lamp will light when the **SAVE** button below it is pressed to cause the address in the IR-1 register (the address of the next instruction to be executed) to be copied to the PR-1 register. It turns off when the **RESET** button is pressed or when a Branch Back (BB, 42) instruction is executed to restore IR-1 from PR-1 and branch back to the saved address.
   * **TWPR SELECTED** &ndash; This white lamp will light when the Typewriter device is selected for input or output, including when the **INSERT** button is pressed. It turns off automatically when an I/O operation is completed or when the **RELEASE** button is pressed.
   * **AUTOMATIC** &ndash; This white lamp will light when the CPU is in automatic mode, i.e., when it is executing instructions or performing I/O operations.
@@ -69,30 +69,30 @@ The lamps show important status and alarm conditions for the system:
 
 The buttons below these lamps control the operation of the 1620:
 
-  * **POWER** &ndash; _Double-clicking_ this button will "power down" the emulator and close the Control Panel and I/O device windows. Any unsaved output to the Typewriter, Printer, Card Punch, and Paper Tape Punch will be lost, as will be any unread data in the Card Reader or Paper Tape Reader. The emulator can be restarted from its home page. On a real 1620, there was a large toggle switch in this position, but in the emulator it is just a simple "off" button. Double-click is used with this button to prevent accidentally shutting down the emulator.
+  * **POWER** &ndash; _Double-clicking_ this large toggle switch will "power down" the emulator and close the Control Panel and I/O device windows. Any unsaved output to the Typewriter, Line Printer, Card Punch, and Paper Tape Punch will be lost, as will be any unread data in the Card Reader or Paper Tape Reader. The emulator can be restarted from its home page. Double-click is used with this switch to prevent accidentally shutting down the emulator.
   * **RESET** &ndash; clicking this button will reset most of the control gates in the CPU, as well as the check indicators discussed below. The button is effective only in MANUAL mode.
   * **MODIFY** &ndash; this button is used with the **CHECK RESET** button to initialize a clear-memory operation. The button is effective only in MANUAL mode. On a real 1620, you would press **MODIFY** and **CHECK RESET** simultaneously, which would turn on the **CLR MEM** gate. Then pressing the **START** button would clear the system's core memory to zeroes. In a web browser, simultaneous presses usually are not possible, so there are two ways to use these buttons:
       * Click **MODIFY** and then immediately click **CHECK RESET**. That will turn on the **CLR MEM** gate. Clicking any other button after **MODIFY** aborts the clear operation.
-      * Click and hold **MODIFY**, then drag your pointer over to the **CHECK RESET** button and release. That will turn on the **CLR MEM** lamp. Clicking **RESET** will abort the clear operation.
+      * Click and hold **MODIFY**, then drag your cursor over to the **CHECK RESET** button and release. That will turn on the **CLR MEM** lamp. Clicking **RESET** will abort the clear operation.
   * **CHECK RESET** &ndash; used without **MODIFY**, this button clears all of the check indicators and turns off the **CHECK STOP** lamp. This button can be pressed at any time.
   * **DISPLAY MAR** &ndash; As discussed above, this button is used in conjunction with the large rotary selector switch to display one of the CPU's address registers. The button is effective only in MANUAL mode.
   * **SAVE** &ndash; This button copies the address in the IR-1 register to the PR-1 register and turns on the **SAVE** lamp, as discussed above. It is typically used to mark the current place of execution in the program while doing manual debugging. This button is effective only in the MANUAL mode.
   * **INSERT** &ndash; this button prepares the Typewriter to read instructions and data from its keyboard in decimal mode (digits, flags, and record mark only).
       * It also sets the IR-1 and OR-2 registers to zero, places 36 in the **OPERATION REGISTER** to command a Read Numerically (RN) operation, turns off the **MANUAL** lamp, and turns on the **TWPR SELECTED** and **AUTOMATIC** lamps.
-      * The button is effective only in the MANUAL mode.
+      * The button is effective only when the system is in the MANUAL mode and the **CHECK STOP** lamp is not lit.
       * Each digit entered from the keyboard is stored in memory starting at address 0, incrementing by one for each digit.
       * Keyboard input is terminated when:
           * the **RELEASE** button on the Control Panel is pressed,
-          * the R/S key on the typewriter is pressed, or
+          * the **R/S** key on the typewriter is pressed (**`#`** in the emulator), or
           * after the 100th digit is entered from the keyboard and stored at address 99.
-      * Pressing the **START** button on the Control Panel (or the R/S key on the Typewriter) then starts the CPU executing at address 0.
-  * **RELEASE** &ndash; Pressing this button will terminate any I/O operation that is in process, including input initiated by the **INSERT** button. The button is effective only when the system is in the AUTOMATIC mode and an I/O operation is in process. If the **TWPR SELECTED** lamp is on, it is turned off. The **AUTOMATIC** lamp is turned off, the **MANUAL** lamp is turned on, and the system is placed in MANUAL mode. Pressing the **START** button at that point will execute the next instruction in sequence.
-  * **START** &ndash; This button will place the system in AUTOMATIC mode and start (or restart) the CPU executing instructions. The button is effective only in the MANUAL mode. It is not effective when the **CHECK STOP** lamp is lit.
+      * Pressing the **START** button on the Control Panel (or the **R/S** key on the Typewriter) then starts the CPU executing at address 0.
+  * **RELEASE** &ndash; Pressing this button will terminate any non-disk I/O operation that is in process, including input initiated by the **INSERT** button. The button is effective only when the system is in the AUTOMATIC mode and an I/O operation is in process. If the **TWPR SELECTED** lamp is on, it is turned off. The **AUTOMATIC** lamp is turned off, the **MANUAL** lamp is turned on, and the system is placed in MANUAL mode. Pressing the **START** button at that point will execute the next instruction in sequence. See [Using the Disk Drive](UsingTheDiskDrive) for information on the special release method used to terminate hung disk I/Os.
+  * **START** &ndash; This button will place the system in AUTOMATIC mode and then start (or restart) the CPU executing instructions. The button is effective only in the MANUAL mode. It is not effective when the **CHECK STOP** lamp is lit.
   * **STOP/SIE** &ndash; This button can be used to single-step through instructions. SIE stands for Single Instruction Execute.
     * The button is not effective when the **CHECK STOP** lamp is lit.
     * If the system is in the AUTOMATIC mode, pressing this button will cause it to halt at the end of the current instruction and place the system in the MANUAL mode.
     * If the system is already in the MANUAL mode, pressing this button will cause it to execute the next instruction in AUTOMATIC mode and then halt in the MANUAL mode.
-    * Pressing the **START** button after this button will resume continuous AUTOMATIC mode.
+    * Pressing the **START** button after this button will resume continuous execution in AUTOMATIC mode.
   * **INSTANT STOP/SCE** &ndash; This button can be used to single-step through the memory cycles of most instructions. SCE stands for Single Cycle Execute.
     * The button is not effective when the **CHECK STOP lamp** is lit.
     * If the system is in the AUTOMATIC mode, pressing this button will cause it to halt at the end of the current _memory cycle_. The system will remain in the AUTOMATIC mode unless that was the last cycle for the current instruction, in which case the system will be placed in the MANUAL mode.
@@ -194,7 +194,7 @@ The emulator will open a temporary window, format the CMEM data in it, and close
 A CMEM file is an ordinary ASCII text file. Lines in the file are processed as follows:
 
   * Blank lines are ignored.
-  * Lines that begin with `/` are treated as comments and are ignored.
+  * Lines that begin with `/` (optionally preceded by spaces) are treated as comments and are ignored.
   * Lines that begin with a 1-5 digit integer followed by a colon `:` are interpreted as data lines. The integer is the memory address at which the data in the line after the colon is to start loading. The format of the data after the colon is described below.
   * Lines that begin with a colon `:` are also interpreted as data lines, but the starting address is implied to be the address of the last digit loaded plus one.
   * Lines that begin with an asterisk `*` are interpreted as option settings. The two options currently defined are:

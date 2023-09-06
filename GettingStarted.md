@@ -1,4 +1,4 @@
-## Getting Started with the retro-1620 Emulator
+# Getting Started with the retro-1620 Emulator
 
 The retro-1620 emulator is an implementation of the IBM 1620 Model 2 computer system. The 1620 was a late-1950s/early-1960s, transistorized, decimal, core-memory system. The Model 1 was released in 1959 and ran with a memory cycle time of 20µs. The Model 2 was released in 1962, and while object-compatible with the Model 1, had a memory cycle time of 10µs, and used redesigned logic with different electronics.
 
@@ -82,11 +82,19 @@ In addition, while the emulator is running, it is not a good idea to minimize th
 
 When you initialize the emulator from the home page, it automatically "powers on." Within 2-3 seconds, the white **POWER READY** lamp on the Control Panel will come on and the emulator is then ready to use. To shut down the emulator, _double-click_ the **POWER OFF** button, which will close the Control Panel and all I/O device windows.
 
-The default configuration for the emulator includes the Typewriter, the 1622 Card Reader/Punch, 40,000 digits of memory, and index registers, but not floating-point arithmetic or the binary capabilities. Unlike the Model 1, indirect addressing and automatic division are standard features for the Model 2.
+The default configuration for the emulator includes the Typewriter, the 1622 Card Reader/Punch, and 40,000 digits of memory, but not the Line Printer, Disk Drives, index registers, floating-point arithmetic or the binary capabilities. Unlike the Model 1, the MF, TNS, TNF instructions, indirect addressing, and automatic division are standard features for the Model 2.
 
 To modify this default configuration, click the **Configure System** button on the home page. This button is active only when the emulator is "powered off."
 
-View the other pages in this wiki for detailed information on using the Control Panel and the I/O devices.
+When the emulator initializes, its memory will be cleared to zeroes, except that the multiplication table required by the instruction set will be loaded to addresses 00100-00299. All Control Panel switch settings and most I/O device settings are preserved across an emulator restart.
+
+After initialization, there are two ways to run a program:
+
+  1. Press the **INSERT** button on the Control Panel. The **TWPR SELECT** and **AUTOMATIC** lamps on the Control Panel will light. You can enter numeric digits from the keyboard to insert object code into the system's memory starting at address 00000. This technique is typically used to enter a short bootstrap sequence for some other program as it is limited to inserting 100 digits. At the end, press the **RELEASE** button on the Control Panel, followed by the **START** button to begin executing at location 00000. As a shortcut, you can press the Release/Start (R/S) key on the keyboard, which in the emulator is the **`#`** key.
+
+  2. Load a deck of punched cards for an object program into the 1622 card reader. Press the **LOAD** button on the card reader (do _not_ press the reader's **START** button first). The system will read the first card numerically into locations 00000-00079 in memory and start executing at location 00000. The first card is typically a short bootstrap program that will load the remaining cards.
+
+View the other pages in this wiki for detailed information on using the Control Panel and the I/O devices. See [Using the Disk Drive](UsingTheDiskDrive) for information on loading the Monitor I operating system and booting it into memory.
 
 <!--
 The main purpose of the retro-1620 emulator is to be able to run 1620 software. A few significant pieces of 1620 software have been found and recovered. The object code tapes for these are in the [software/](https://github.com/pkimpel/retro-1620/tree/master/software) directory of our GitHub project site. These can be downloaded individually and run in the emulator. These projects include:

@@ -40,7 +40,8 @@ The card reader window has the following controls and lamps:
   * The system must be in the MANUAL mode.
   * The **READER READY** lamp must be off.
   * The **READER CHECK** lamp must be off.
-  * The I/O **RD CHK** lamp on the Control Panel is must be off
+  * The I/O **RD CHK** lamp on the Control Panel must be off.
+  * The **CHECK STOP** lamp on the Control Panel must be off.
   * The reader's buffer must not currently have card data waiting to be read.
 
 That final condition implies that you must not have pressed the reader's **START** button after loading cards into the input hopper and before pressing the **LOAD** button. See the discussion on the **NON PROC RNOUT** switch next for information on clearing the reader's buffer.
