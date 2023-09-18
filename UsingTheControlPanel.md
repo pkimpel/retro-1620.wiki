@@ -140,7 +140,7 @@ When one of these switches is in the **STOP** position, detecting its type of ch
 
 On the far left of the bottom panel is an Emergency Off switch. On a real 1620, the white section in the center of the switch could be pulled up to immediately shut off power to the entire 1620 system. Doing so could damage the system, and once the switch was pulled, a visit by an IBM Customer Engineer (CE) was required to reset the switch.
 
-In the emulator, there is no need for an Emergency Off switch, but nonetheless, _NEVER DOUBLE-CLICK THIS SWITCH!_
+In the emulator, there is no need to use the Emergency Off switch, but nonetheless, _NEVER DOUBLE-CLICK THIS SWITCH!_
 
 
 ## Control Panel Diagnostic Features
@@ -160,9 +160,9 @@ Double-clicking the IBM logo on the left of the bar at the top of the Control Pa
 The emulator maintains a few statistics on its internal performance throttling mechanism. These are displayed above the **EMERGENCY OFF** switch whenever the Address Register Debug View Panel is displayed. It shows the following values:
 
   * **TA** &ndash; The average throttling delay in milliseconds. This shows the average amount of time the emulator suspends execution of its Processor module so that real time can catch up to the internal emulation clock. This value will vary with the performance of the browser and underlying workstation, and may take several seconds to stabilize after starting execution, but values in the range 8-12ms are typical. If this number goes negative, it means the emulation is running slower than real time.
-  * **&Delta;D** &ndash; The average throttling delay deviation in milliseconds. The deviation is the difference in the amount of delay the Processor requested of the browser and the amount of delay that actually occurred. This value also depends on the browser and underlying workstation, but values in the range 3-7ms are typical.
+  * **&Delta;D** &ndash; The average throttling delay deviation in milliseconds. The deviation is the difference in the amount of delay the Processor requested of the browser and the amount of delay that actually occurred. This value also depends on the browser and underlying workstation, but values in the range 2-7ms are typical.
   * **RT** &ndash; Total run time in seconds, i.e., the total amount of time the Processor is in AUTOMATIC mode.
-  * **IR** &ndash; Average instruction execution rate in instructions/second. This is a running average computed over the prior five seconds of AUTOMATIC time. When the Processor is not in AUTOMATIC mode, the average does not change. Note, however, that the Processor remains in AUTOMATIC mode during I/O operations and STOP/SCE single-cycle stepping, so the instruction rate will likely decrease significantly in those situations.
+  * **IR** &ndash; Average instruction execution rate in instructions/second. This is a running average computed over the prior five seconds of AUTOMATIC time. When the Processor is not in AUTOMATIC mode, the average does not change. Note, however, that the Processor remains in AUTOMATIC mode during I/O operations and STOP/SCE single-cycle stepping, so the instruction rate will likely decrease significantly during those operations.
 
 
 ### Load or Dump a CMEM File

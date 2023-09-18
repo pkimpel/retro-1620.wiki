@@ -20,7 +20,7 @@ To set up and use the web-based emulator, you will need to do the following thin
 
 The retro-1620 emulator must be run in a modern web browser, as we are taking advantage of many features in HTLM5, its related DOM APIs, and CSS 3. It should run fine on any reasonably-recent version of the popular modern browsers. It has been tested in Mozilla Firefox, Google Chrome, and Microsoft Edge under Windows, and in Apple Safari under OS X. The emulator does not work in Microsoft Internet Explorer or the original versions of Microsoft Edge that are not based on WebKit.
 
-You will need a reasonably powerful workstation for the browser. Emulation of the 1620 instructions requires very little, but update of the panels and I/O devices can be graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display.
+You will need a reasonably powerful workstation for the browser. Emulation of the 1620 instructions requires very little, but update of the panels and I/O devices can be graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display, multiple displays, or both.
 
 ### Allowing Pop-up Windows
 
@@ -49,7 +49,9 @@ The easiest way to use the emulator is to load it from the web site we have set 
 
 The web server is needed only to load the emulator into your local workstation. Once the emulator is loaded and running, it requires no further access to the server.
 
-If you choose not to use our hosting site, or some other site that is already set up to serve the emulator files, you will need to configure a web server and load the emulator files to it. See the appendix [Setting Up a Web Server](#setting-up-a-web-server) for the necessary information. The emulator will likely not run directly from your local file system, although it can be turned into a standalone desktop application using [Electron](https://www.electronjs.org/).
+If you choose not to use our hosting site, or some other site that is already set up to serve the emulator files, you will need to configure a web server and load the emulator files to it. See the appendix [Setting Up a Web Server](#setting-up-a-web-server) for the necessary information.
+
+The emulator will likely not work properly if run directly from your local file system, although it can be turned into a standalone desktop application using [Electron](https://www.electronjs.org/).
 
 
 # Starting the Emulator
@@ -75,18 +77,18 @@ When you start the emulator, it will open a number of sub-windows for the Contro
 
 You may _minimize_ these windows, but **_do not close them_** &ndash; closing I/O device windows will render those devices unusable until the emulator is restarted, and closing the Control Panel window will terminate the emulator and discard any output you may have generated. The emulator _may_ display an alert if you attempt to close its windows, but this is browser-dependent. Most modern browsers will display a close-window alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
 
-In addition, while the emulator is running, it is not a good idea to minimize the control panel window or make another tab active in that window. Current versions of at least Firefox and Chrome slow down the execution of scripts running from minimized windows or inactive tabs, which in turn will cause the emulator to run _very_ slowly. It is best to open the home page in its own window and not allow any other application's window to completely cover the home page window.
+In addition, while the emulator is running, it is not a good idea to minimize the window with the emulator home page or make another tab active in that window. Current versions of at least Firefox and Chrome slow down the execution of scripts running in minimized windows or inactive tabs, which in turn will cause the emulator to run _very_ slowly. It is best to open the home page in its own window and not allow any other application's window to completely cover the home page window.
 
 
 # Next Steps
 
 When you initialize the emulator from the home page, it automatically "powers on." Within 2-3 seconds, the white **POWER READY** lamp on the Control Panel will come on and the emulator is then ready to use. To shut down the emulator, _double-click_ the **POWER OFF** button, which will close the Control Panel and all I/O device windows.
 
+Upon initialization the emulator core memory will be cleared to zeroes, except that the multiplication table required by the instruction set will be loaded to addresses 00100-00299. All Control Panel switch settings and most I/O device settings are preserved across an emulator restart.
+
 The default configuration for the emulator includes the Typewriter, the 1622 Card Reader/Punch, and 40,000 digits of memory, but not the Line Printer, Disk Drives, index registers, floating-point arithmetic or the binary capabilities. Unlike the Model 1, the MF, TNS, TNF instructions, indirect addressing, and automatic division are standard features for the Model 2.
 
-To modify this default configuration, click the **Configure System** button on the home page. This button is active only when the emulator is "powered off."
-
-When the emulator initializes, its memory will be cleared to zeroes, except that the multiplication table required by the instruction set will be loaded to addresses 00100-00299. All Control Panel switch settings and most I/O device settings are preserved across an emulator restart.
+To modify this default configuration, click the **Configure System** button on the home page. This button is active only when the emulator is "powered off." See [Configuring the retro-1620 Emulator](ConfiguringTheEmulator) for more information.
 
 After initialization, there are two ways to run a program:
 
