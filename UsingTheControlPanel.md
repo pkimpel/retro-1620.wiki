@@ -58,7 +58,7 @@ The lamps show important status and alarm conditions for the system:
 
   * **POWER ON** &ndash; this green lamp turns on automatically when the emulator is started from the home page and the Control Panel window opens.
   * **POWER READY** &ndash; this white lamp comes on a couple of seconds after the window opens. At that point the emulator is ready to use. On a real 1620, it took about 15 minutes for the power supplies to stabilize and this lamp to come on.
-  * **THERMAL** &ndash; on a real 1620, this orange lamp would light if the internal temperature of the system became too high. In the emulator this lamp is not used.
+  * **THERMAL** &ndash; on a real 1620, this orange lamp would light if the internal temperature of the system became too high. In the emulator this lamp is turned on only when the emulator detects an internal emulation error. Such an error also results in a Check Stop. The lamp is turned off when the **RESET** button is clicked, which also resets the Check Stop.
   * **WRITE INTERLOCK** &ndash; this orange lamp will light if a write operation is initiated on a device that is not ready to receive data. This lamp may come on during normal operations for the Card Punch, Line Printer, and Disk devices when they are temporarily busy. It will also come on when the Paper Tape Punch encounters an error while punching.
   * **READ INTERLOCK** &ndash; this orange lamp will light if a read operation is initiated on a device that is not ready to send data. This lamp may come on during normal operations for the Card Reader, and Disk devices when they are temporarily busy.
   * **SAVE** &ndash; This white lamp will light when the **SAVE** button below it is pressed to cause the address in the IR-1 register (the address of the next instruction to be executed) to be copied to the PR-1 register. It turns off when the **RESET** button is pressed or when a Branch Back (BB, 42) instruction is executed to restore IR-1 from PR-1 and branch back to the saved address.
@@ -163,6 +163,11 @@ The emulator maintains a few statistics on its internal performance throttling m
   * **&Delta;D** &ndash; The average throttling delay deviation in milliseconds. The deviation is the difference in the amount of delay the Processor requested of the browser and the amount of delay that actually occurred. This value also depends on the browser and underlying workstation, but values in the range 2-7ms are typical.
   * **RT** &ndash; Total run time in seconds, i.e., the total amount of time the Processor is in AUTOMATIC mode.
   * **IR** &ndash; Average instruction execution rate in instructions/second. This is a running average computed over the prior five seconds of AUTOMATIC time. When the Processor is not in AUTOMATIC mode, the average does not change. Note, however, that the Processor remains in AUTOMATIC mode during I/O operations and STOP/SCE single-cycle stepping, so the instruction rate will likely decrease significantly during those operations.
+
+
+### Aux CE Panel
+
+The emulator has an additional panel of gate status lamps which opens in a separate window whenever the Address Register Debug View Panel is opened. The panel is intended primarily for use in debugging the internals of the emulator; most of the lamps in this panel are associated with the mechanization of the floating-point instructions. You can close this window at any time, but in order to reopen it, you will need to disable the Address Register Debug View Panel and then re-enable it.
 
 
 ### Load or Dump a CMEM File
