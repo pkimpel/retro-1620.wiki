@@ -25,7 +25,7 @@ The panels in this section have numerous small round lamps that represent the st
 **OPERATION REGISTER** &ndash; this panel shows three registers in the CPU. Each row represents one decimal digit in the register. The 8-4-2-1 bits show the binary-coded decimal (BCD) value of the digit. The C bit is the "check" or odd-parity bit.
   * **OPERATION REGISTER (OR)** &ndash; this two-digit register holds the "opcode" (operation code) for the current instruction. This code determines what the instruction does.
   * **MULTIPLIER/QUOTIENT (MQ)** &ndash; this one-digit register has various functions as both storage and a counter, depending on the current opcode. The name comes from its use in multiply and divide operations.
-  * **DATA REGISTER (DR)** &ndash; this two-digit register is used for temporary storage during I-cycles and E-cycles. Its odd (units) digit also holds the augend during addition and subtraction. This register does not support flag bits, but when data is loaded into the register, the FL-1 control gate is set to the odd digit's flag bit and the FL-2 control gate is set to the even digit's flag bit.
+  * **DATA REGISTER (DR)** &ndash; this two-digit register is used for temporary storage during I-cycles and E-cycles. Its odd (units) digit also holds the addend/subtrahend/multiplier/divisor during arithmetic instructions. This register does not support flag bits, but when data is loaded into the register, the FL-1 control gate is set to the odd digit's flag bit and the FL-2 control gate is set to the even digit's flag bit.
 
 **MEMORY BUFFER REGISTER** &ndash; this panel shows two registers used as the interface between the CPU and core memory. The third row of lamps is not used.
   * **MEMORY BUFFER REGISTER (MBR)** &ndash; this two-digit register holds the data when a location is read from core memory. The 1620 reads two digits at a time from memory: a digit at an even address and the digit at the next-higher odd address. The same digit pair is read regardless of the value of the low-order digit in the **MEMORY ADDRESS REGISTER (MAR)**. Digits are processed singly or in pairs, depending on the opcode and E-cycle state. The digits in this register have an extra bit, F, representing the flag bit for the digit.
@@ -147,12 +147,20 @@ In the emulator, there is no need to use the Emergency Off switch, but nonethele
 
 The Control Panel supports a few non-obvious diagnostic features. These features are intended primarily for debugging the emulator and running diagnostic programs, and are subject to change in the future.
 
+The diagnostic features are controlled by a small panel that is opened by double-clicking the IBM logo on the left of the bar at the top of the Control Panel. The options on this panel are described in the following sub-sections.
+
+![1620 Diagnostic Options Dialog Box](images/Debug-Options-Panel.png)
+
+The panel can be closed at any time by clicking its **Close** button. Some of the features described below will close the panel automatically when they are activated.
+
 
 ### Address Register Debug View Panel
 
 The values of the 12 address registers can be viewed one at a time by selecting the register using the large rotary switch and pressing the **DISPLAY MAR** button, but this works only when the system is in MANUAL mode, and it can display only one register at a time.
 
-Double-clicking the IBM logo on the left of the bar at the top of the Control Panel will toggle the visibility of the Debug View panel, which will display immediately above the **AUTOMATIC**, **MANUAL**, and **CHECK STOP** lamps. This panel will show the decimal values of all 12 address registers, plus MAR and a register used for internal address manipulations, XBR. Viewing this panel could be useful when you are debugging a program or single-stepping with either of the **STOP** buttons.
+Ticking the **Register Debug View** check box on the Debug Options panel will toggle the visibility of the Register Debug View panel, which will display immediately above the **AUTOMATIC**, **MANUAL**, and **CHECK STOP** lamps. This panel will show the decimal values of all 12 address registers, plus MAR and a register used for internal address manipulations, XBR. Viewing this panel could be useful when you are debugging a program or single-stepping with either of the **STOP** buttons.
+
+The panel can be open or closed from the Debug Options panel at any time. The visibility state of the panel is saved and restored across emulator restarts.
 
 
 ### Run Time Statistics Panel
@@ -167,32 +175,32 @@ The emulator maintains a few statistics on its internal performance throttling m
 
 ### Aux CE Panel
 
-The emulator has an additional panel of gate status lamps which opens in a separate window whenever the Address Register Debug View Panel is opened. The panel is intended primarily for use in debugging the internals of the emulator; most of the lamps in this panel are associated with the mechanization of the floating-point instructions. You can close this window at any time, but in order to reopen it, you will need to disable the Address Register Debug View Panel and then re-enable it.
+The emulator has an additional panel of gate status lamps that opens in a separate window. This window is visible whenever the **Aux CE Panel** check box on the Debug Options panel is ticked. The panel is intended primarily for use in debugging the internals of the emulator; most of the lamps in this panel are associated with the mechanization of floating-point instructions.
+
+You can close this window at any time, either by unticking its check box on the Debug Options Panel or simply by closing the window using your operating system's close-window control. The panel can be reopened later from the Debug Options panel. The open state of the panel is saved and restored across emulator restarts.
 
 
 ### Load or Dump a CMEM File
 
-CMEM is a file format (extension `.cmem`) developed by the IBM 1620 Jr. project at the Computer History Museum as a way to load core-memory images into a 1620 emulator. It has been used primarily as a way to load diagnostic routines into the system for execution.
+CMEM is a file format (extension `.cmem`) developed by the IBM 1620 Jr. project at the Computer History Museum in Mountain View, California, as a way to load core-memory images into a 1620 emulator. It has been used primarily as a way to load diagnostic routines into the system for execution.
 
-The retro-1620 emulator supports both loading CMEM files into its memory and dumping the entire contents of its memory in CMEM format. To activate this feature, double-click the dark gray portion of the bar at the top of the Control Panel having the caption "DATA PROCESSING SYSTEM." Doing so will open the following dialog box over the Control Panel:
-
-![1620 CMEM Dialog Box](images/CMEM-Load-Dump-Panel.png)
+The retro-1620 emulator supports both loading CMEM files into its memory and dumping the entire contents of its memory in CMEM format. To activate these features, open the Debug Options panel as described above.
 
 
 #### Loading a CMEM File
 
-To load a CMEM file into memory, click the **Browse...** or **Select File...** button on the dialog. From the resulting file picker select the file you want to load. It must be in the CMEM format, which is discussed below. The load will only take place if the system is in MANUAL mode.
+To load a CMEM file into memory, click the **Browse...** or **Select File...** button on the Debug Options panel. From the resulting file picker select the file you want to load. It must be in the CMEM format, which is discussed below. The load will only take place if the system is in MANUAL mode.
 
-A load begins by clearing all of memory to zeroes. If the load is successful, the dialog box will simply close. If errors in the file are detected, an alert will pop up on the screen giving the number of errors and a description of the last one detected. The load will still have taken place, but any invalid digits in the file will be stored as zeroes.
+A load begins by clearing all of memory to zeroes. If the load is successful, the Debug Options panel will close automatically. If errors in the file are detected, an alert will pop up on the screen giving the number of errors and a description of the last one detected. The load will still have taken place, but any invalid digits in the file will have been stored as zeroes.
 
-Whether any errors occurred or not, the IR-1 register will be set to zero, and the BR_EXEC (Branch Execute) gate will be reset. No other registers or gates will be affected by the load process. You can press the **START** button if appropriate to start executing the image at address 0, or use the **INSERT** button to enter a branch (49) instruction to start execution of the image at a specified location.
+Whether any errors occurred or not, the IR-1 register will be set to zero, and a system reset will take place as if the **RESET** button on the Control Panel had been clicked. No other registers or gates will be affected by the load process. You can press the **START** button if appropriate to start executing the image at address 0, or use the **INSERT** button to enter a branch (49) instruction to start execution of the image at a specified location.
 
 
 #### Dumping a CMEM File
 
-To format the current contents of core memory as a CMEM file, click the **Dump** button on the dialog box. A dump may take place at any time, even while teh system is running.
+To format the current contents of core memory as a CMEM file, click the **Dump** button on the Debug Options panel. A dump may take place at any time, even while the system is running.
 
-The emulator will open a temporary window, format the CMEM data in it, and close the dialog box. From the temporary window you can copy, save, or print the data on your local system as desired. When finished with the temporary window, simply close it.
+The emulator will open a temporary window, format the CMEM data into it, and close the Debug Options panel automatically. From the temporary window you can copy, save, or print the data on your local system as desired. When finished with the temporary window, simply close it.
 
 #### Format of a CMEM File.
 
@@ -207,7 +215,7 @@ A CMEM file is an ordinary ASCII text file. Lines in the file are processed as f
     * `*tabs` &ndash; this is followed by a comma- or space-delimited list of 1-relative tab stop positions that are to be loaded into the Typewriter.
   * Any other lines are considered to be an error and are ignored.
 
-The portion of a data line after the colon consists of a sequence of one- or two-digit hexadecimal numbers separated by one or more spaces. If the number has two digits, the first digit must be a zero or 1, and represents the flag bit for the digit. The second or only digit must have the case-insensitive value 0-9, A, C, or F, unless the `*invalid` setting has been specified, in which case hexadecimal values B, D, and E are also accepted.
+The portion of a data line after the colon consists of a sequence of one- or two-digit hexadecimal numbers separated by one or more spaces. If the number has two digits, the first digit must be a zero or 1, and represents the flag bit for the digit. The second or only digit must have the case-insensitive value 0-9, A, C, or F, unless the `*invalid` setting has been specified, in which case hexadecimal values B, D, and E are also accepted. A `/` anywhere in the data line causes the rest of the line to be ignored.
 
 Thus, a typical data line might look like this, which will load addresses 900-919 with the digit values after the colon:
 ```
