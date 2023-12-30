@@ -1,7 +1,5 @@
 # IBM 1620 Model 2 Project Wiki
 
-## _Under development_
-
 This wiki contains set-up and operating instructions for the retro-1620 emulator, an implementation of the IBM 1620 Model 2 computer system.
 
 Click on a link below or select from the table of contents to the right to show a wiki page:
@@ -15,6 +13,7 @@ Click on a link below or select from the table of contents to the right to show 
       * [[Using the Card Reader|UsingTheCardReader]]
       * [[Using the Card Punch|UsingTheCardPunch]]
       * [[Using the Line Printer|UsingTheLinePrinter]]
+      * [[Using the Plotter|UsingThePlotter]]
       * [[Using the Disk Drive|UsingTheDiskDrive]]
 
 

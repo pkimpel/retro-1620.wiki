@@ -101,6 +101,14 @@ The 1620 line printer has these settings:
 The window displays the current carriage control tape configuration, but this is set on the printer's window after the emulator initializes. It defaults to a carriage tape of infinite length (i.e., no channel 9 or 12 punches to designate end-of-page) and all channel skips acting as a skip to top-of-form. For details on preparing and loading a carriage control tape, see [Using the Line Printer](UsingTheLinePrinter).
 
 
+### 1627 Plotter
+
+The 1620 plotter has these settings:
+
+  * **None** excludes the unit from the configuration.
+  * **Model 1: 11-inch carriage** includes the unit in the configuration.
+
+
 ### 1311 Disk
 
 The 1620 disk subsystem supports up to four disk modules. Module 0 must exist in order for any other modules to be recognized. Any combination of modules in addition to Module 0 may be configured. Each module has three check boxes to control its behavior:
@@ -113,7 +121,7 @@ All three check boxes must be ticked in order for the module to be usable by the
 
 The **Image** setting on the window shows the name of the disk pack image file last loaded to the module. If the module was initialized via the disk control panel, this will read `(initialized)`.
 
-For details, see [Using the Disk Drive](UsingTheDiskDrive)
+For details, see [Using the Disk Drive](UsingTheDiskDrive). Note that enabling index registers can cause problems in the Monitor I operating system due to the way that Monitor I was not careful about allowing flags in address digits. You may wish to disable index registers when using Monitor I.
 
 
 ## Multiple Display Window Positioning

@@ -4,7 +4,7 @@ The IBM 1443 line printer was originally developed in 1962 for the IBM 1440 comp
 
 The 1443 printer technology was termed _flying type bar_. Raised character glyphs were mounted on thin, flexible, vertical metal fingers that were attached to a supporting base (the bar). The base oscillated horizontally back and forth inside the printer in front of the paper. Between the metal fingers and the paper was an inked ribbon. In front of the metal fingers were a set of solenoid-actuated hammers, one for each print position. When a character glyph passed over a hammer position for which the printer's buffer had a character code matching the glyph, the hammer fired, causing the raised glyph, ribbon, and paper to come in contact and make an impression of the glyph on the paper.
 
-For more information on the 1443, see the [IBM 1443 PRINTER for 1620/1710 Systems](http://bitsavers.trailing-edge.com/pdf/ibm/1620/A26-5730-2_1443_printer_for_1620.pdf) manual.
+For more information on the 1443, see the _[IBM 1443 PRINTER for 1620/1710 Systems](http://bitsavers.org/pdf/ibm/1620/A26-5730-2_1443_printer_for_1620.pdf)_ manual.
 
 The window for the printer in the emulator looks like this:
 
