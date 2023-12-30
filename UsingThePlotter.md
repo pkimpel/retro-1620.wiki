@@ -23,7 +23,7 @@ In the real plotter, the paper fed from a 120-foot roll in the upper-back of the
 
 Alas, that orientation is opposite of the way that scrolling windows work in web pages (as well as in most graphical user interfaces), so in the emulator, the plotting area is rotated 180&deg;, as if the plotter had been turned upside down. Therefore, as the plot is drawn, the "paper" moves upward and the image being plotted moves downward in the window. The left-right orientation is also reversed, so that the digits for stepping commands operate thus in the plotter window:
 
-![Emulated Plotter Directions](images/Plotter-Motions.png)
+![Emulated Plotter Commands](images/Plotter-Motions.png)
 
 The maximum plotting area supported by the emulator is 1100 pixels wide by 32764 pixels high. At 100 steps/inch, this corresponds to a plot 11 inches wide by approximately 27.3 feet high.
 
