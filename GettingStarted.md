@@ -14,6 +14,7 @@ To set up and use the web-based emulator, you will need to do the following thin
   * Use a suitable web browser &ndash; at present that means Mozilla Firefox, Google Chrome, Apple Safari, or the newer version of Microsoft Edge that is based on WebKit. See the following section on [The Web Browser](#the-web-browser).
   * Optionally, download and set up the emulator files on a web server. Instead of using your own web server, however, you can run the emulator from our hosting site. See the following sections on [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files).
   * In your web browser, access the **`webUI/1620.html`** home page on the web server to run the emulator. See the following section on [Starting the Emulator](#starting-the-emulator).
+  * For information on configuring the emulator and its input/output devices, see [Configuring the Emulator](#configuring-the-emulator).
 
 
 ## The Web Browser
