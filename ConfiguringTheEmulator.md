@@ -108,6 +108,8 @@ The 1620 plotter has these settings:
   * **None** excludes the unit from the configuration.
   * **Model 1: 11-inch carriage** includes the unit in the configuration.
 
+The plotter has an option to scale the plot. The default 50% setting draws two plotter steps per screen pixel. The 100% setting draws one plotter step per pixel, but this causes the plotter window to be almost twice as wide on the screen as compared to the 50% setting, unless the **Persistent Window Positions** option described above is selected, in which case the window's retained size will be used. See the [Using the Plotter](UsingThePlotter) wiki page for more information on plot orientation and scaling.
+
 
 ### 1311 Disk
 
