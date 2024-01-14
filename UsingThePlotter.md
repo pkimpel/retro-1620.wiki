@@ -16,7 +16,7 @@ The 1620 sent commands as single digits, 1-8 for stepping in a horizontal, verti
 
 The plotter is not part of the default system configuration, so you will need to add it by clicking the **Configure System** button on the emulator's home page.
 
-The plotter has a configuration option to draw at 50% scale (one screen pixel per two plotter steps, the default) or 100% scale (one screen pixel per plotter step). The option for 50% scale is recommended for general use. Setting the scale to 100% percent results in a plotting area that is twice as wide.
+The plotter has a configuration option to open its window so that the plotting area is scaled to 50% of full size (the default) or 100%. The option for 50% scale is recommended for general use. Setting the scale to 100% percent results in a window that is almost 1200 pixels wide, which could cause a problem on systems with small screens.
 
 If the "Persistent Window Positions" option is _not enabled_ in the system configuration, the plotter window will be resized to accommodate the wider plotting area. If that option is enabled, the window size will be restored from the last time the emulator was used, regardless of the scale selected.
 
@@ -31,11 +31,17 @@ Alas, that orientation is opposite of the way that scrolling works in GUI window
 
 The maximum plotting area presently supported by the emulator is 1100 pixels wide by 16383 pixels high. At 100 steps/inch, this corresponds to a plot 11 inches (28cm) wide by approximately 13.6 feet (4.16m) long.
 
-In the internal coordinate system maintained by the emulator, the (0,0) coordinate is at the middle-right of the plotting area. This is the position in which the pen is placed when the system initializes or when the **HOME** or **CLEAR** buttons described below are clicked. The X-coordinate increases down the window and the Y-coordinate increases from right to left. Note that 1620 software is unaware of this coordinate system and may use a different convention.
+In the internal coordinate system maintained by the emulator, the (0,0) coordinate is at the middle-right of the plotting area. This is the position in which the pen is placed when the system initializes or when the **HOME** or **CLEAR** buttons described below are clicked. The X-coordinate increases from top to bottom in the window and the Y-coordinate increases from right to left. Note that 1620 software is unaware of this coordinate system and its software may use a different convention.
 
 The dashed red lines crossing over the plotting area show the current location of the pen. As the plot is drawn, the vertical line moves left and right, modeling the horizontal movement of the pen in its carriage. The plotting area moves vertically, modeling the up/down rotation of the drum under the pen. The horizontal line generally does not move, although resizing the plotter window so that it is taller may cause the line to move into the upper half of the window temporarily.
 
-The plotter window can be resized at any time. Expanding the window vertically will expose more of the plotting area in that direction. Expanding the window horizontally is generally not useful, as it does not expand the width of the plot. Contracting the window in either direction will hide a portion of the plotting area, but drawing can still occur in the hidden portions. Window size does not affect the **PRINT** or **SAVE** controls discussed in the next section.
+The plotter window can be resized at any time. Resizing the window vertically will change the height of the visible plotting area, but will not change the scale of the plot. Resizing the window horizontally will change the visible scale of the plot proportionately. The internal image of the plot does not scale &nbsp; resizing horizontally essentially changes only the magnification of the image.
+
+Note that at 50% scale, one plotter step equates to one-half of a pixel on the screen. Most browsers will apply anti-aliasing techniques to improve the rendering of the image. Those may cause portions of lines to appear in shades of gray or not at all. At exactly 50% scale, the anti-aliasing works well. Above 75%, the anti-aliasing done by most browsers does not have a significant effect on the visible image. The effect varies at other scale factors, but visible image defects become significant below 50%.
+
+Below a scale factor of about 18%, scaling is disabled, and resizing the window smaller will simply clip the visible portion of the plotting area. This affects neither the image being drawn nor the ability of the 1620 to continue drawing the internal image.
+
+Scaling does not affect the **PRINT** or **SAVE** controls discussed in the next section &nbsp; those always render the image at 100% scale.
 
 
 ## Plotter Manual Controls
@@ -61,6 +67,8 @@ Along the right side of the plotter window are a set of manual control buttons a
 Below the buttons are four colored bars, one each for black, red, green, and blue. Clicking one of these bars changes the pen color. A white dot below the bars indicates the currently-selected color. The color defaults to black when the emulator is initialized. Colors can be changed at any time, even while the plotter is operating. Erasing the plotting area with the **CLEAR** button does not affect the current pen color.
 
 The 1627 was a monochrome device. Changing the pen color required disassembling the pen holder on the carriage and replacing the pen cartridge. Clicking the colored bars is simply a convenient analog to that operation. There was (and is) no way to programmatically change the color.
+
+At the bottom of the panel the current scaling factor is displayed as a decimal fraction, i.e., 50% shows as 0.500 and 100% shows as 1.000. Depending on the size of your monitor, factors greater than one are possible. This display will change as the window is resized horizontally.
 
 
 ## Plotter Software
@@ -106,7 +114,7 @@ The value of `IC` controls the type of axes that are drawn:
   * **`IC=101`** &ndash; Axes and a full grid will be drawn with grid lines at the XD and YD intervals.
   * **`IC=201`** &ndash; The routine will calculate its internal scaling according to XMIN, XMAX, XL, YMIN, YMAX, and YL, but no axes will be drawn. XD and YD must be present, but are not used.
 
-**`IC = 0, 9, 90, 98`** &ndash; are movement/drawing calls. Each has a _list_ with exactly two expressions defining X,Y coordinates in scaled units. The values of these expressions normally should be within the specified min/max range. PLOT does not constrain drawing within that min/max range, however. The routine will translate its coordinate values to the appropriate 0.01-inch stepping commands, thus:
+**`IC = 0, 9, 90, 98`** &ndash; are movement/drawing calls. Each has a _list_ with exactly two expressions defining (X,Y) coordinates in scaled units. The values of these expressions normally should be within the specified min/max range. PLOT does not constrain drawing within that min/max range, however. The routine will translate its coordinate values to the appropriate 0.01-inch stepping commands, thus:
 
   * **`IC=0`** &ndash; Move to (X,Y) with the pen in its current state, draw a small `+`, and leave the pen down.
   * **`IC=9`** &ndash; Move to (X,Y) with the pen in its current state, draw a small `+`, and raise the pen.
@@ -119,12 +127,12 @@ The remaining calls have an empty _list_:
   * **`IC=8`** &ndash; Reinitialize PLOT's coordinate system at the current location of the pen, i.e., assume the current pen position is now (XMIN, YMIN).
   * **`IC=99`** &ndash; Raise the pen; no movement takes place.
 
-You can view and download [this FORTRAN compile deck](https://www.phkimpel.us/IBM-1620/software/plotter/Plot-Demo-1.card) for a program that demonstrates the use of `PLOT`. Another interesting demo [can be found here](https://www.phkimpel.us/IBM-1620/software/plotter/Plot-Demo-2.card)
+You can view and download [this FORTRAN compile deck](https://www.phkimpel.us/IBM-1620/software/plotter/Plot-Demo-1.card) for a program that demonstrates the use of `PLOT`. Another interesting demo [can be found here](https://www.phkimpel.us/IBM-1620/software/plotter/Plot-Demo-2.card).
 
 
 ### CHAR Subroutine
 
-`CHAR` draws a character string that is created by a FORTRAN `FORMAT` specification. The origin of each character is at its lower-left corner when viewing the character upright, e.g., the bottom of the left leg of an "A." The first character is drawn starting at the current pen position. The plotter will not draw above its (0,0) origin, so when drawing text horizontally (see **orientation** below), make sure there is sufficient space above the starting pen position for the characters to fit. After the string is drawn, the pen is raised and returns to its original position, where it is left raised. The FORTRAN calling sequence is:
+`CHAR` draws a character string that is created by a FORTRAN `FORMAT` specification. The origin of each character is at its lower-left corner when viewing the character upright, e.g., the bottom of the left leg of an "A". The first character is drawn starting at the current pen position. The plotter will not draw above its (0,0) origin, so when drawing text horizontally (see **orientation** below), make sure there is sufficient space above the starting pen position for the characters to fit. After the string is drawn, the pen is raised and returns to its original position, where it is left raised. The FORTRAN calling sequence is:
 ```
         CALL CHAR(items, size, orientation, values...)
     nnn FORMAT(...)
@@ -192,12 +200,12 @@ The technique is illustrated by this example, which will position the pen 2.5 in
           CALL PLOT(98, 100.0, 250.0)
           CALL PLOT(8)
 ```
-The `PLOT(201,...)` call sets up a coordinate system one inch high by 11 inches wide with 100 coordinate units per inch, thus matching the plotter's physical width and step size.
+The `PLOT(201,...)` call sets up a coordinate system one inch high by 11 inches wide with 100 coordinate units per inch, thus matching the plotter's physical width and step size, i.e., one PLOT unit equals one physical plotter step. PLOT now considers the (XMIN, YMIN) origin of this coordinate system to be at the current pen position.
 
-The `PLOT(98, 0.0, 1100.0)` call then moves the pen 1100 units to the right. Since the physical plotting area is 11/0.01=1100 steps wide and the plotter will not move the pen beyond the right margin, this guarantees that the pen will be end up at the right margin of the plotting area.
+The `PLOT(98, 0.0, 1100.0)` call then moves the pen 1100 units to the right. Since the physical plotting area is 11/0.01=1100 steps wide and the plotter will not move the pen beyond the right margin, this guarantees that, regardless of where the pen was originally, it will be end up at the right margin of the plotting area.
 
 The `PLOT(98, 100.0, 250.0)` call then moves the pen to X=100, Y=250, which is 100 steps (one inch) down and 1100-250=850 steps to the left, leaving the pen 2.5 inches from the left margin.
 
-The `PLOT(8)` call then resets PLOT's internal origin to the current pen location so that later calls will be relative to that origin.
+The `PLOT(8)` call then resets PLOT's internal origin to be at the current pen position so that later calls will be relative to that position.
 
 This example is written with the assumption that it will be the first use of PLOT in a program, and thus its origin will be that of the current pen location. If this will not be the first use of PLOT in the program, you may need to precede these calls by a `PLOT(8)` call to reset PLOT's internal origin.
