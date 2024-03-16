@@ -2,17 +2,21 @@
 
 The IBM 1627 plotter came in two versions, Model 1 with an 11-inch carriage (actually a relabeled CALCOMP 565) and Model 2 with a 29.5-inch carriage (a relabeled CALCOMP 563). The emulator presently supports only the Model 1 version.
 
-The window for the plotter in the emulator looks like this:
+The physical plotter looked like this: [1]
 
-![1627 Plotter](images/Plotter-Window.png)
+![1627 Plotter](images/CALCOMP-565-Plotter.jpg)
 
-The Model 1 plotter had a carriage that mounted the pen and a pin-feed drum that moved the paper on which a plot was drawn. Plotting was accomplished by moving the carriage back and forth in the horizontal direction (generally considered to be the Y-axis of the plot) while the drum rotated up and down under the pen in the vertical direction (the X-axis). The pen moved in 0.01-inch steps at 300 steps/second.
+The plotter had a carriage that mounted the pen and a pin-feed drum that moved the paper on which a plot was drawn. Plotting was accomplished by moving the carriage back and forth in the horizontal direction (generally considered to be the Y-axis of the plot) while the drum rotated up and down under the pen in the vertical direction (the X-axis). The pen moved in 0.01-inch steps at 300 steps/second.
 
-The plotter was a fairly dumb device. It simply moved the pen in one of eight directions relative to its current position &ndash; horizontally left and right, vertically up and down, or in either direction along the two diagonals. It had no internal coordinate system, and the 1620 had no idea where the pen was. Thus, the plotter typically required manual setup to position the pen so that it matched what the plotting software on the 1620 was expecting.
+The plotter was a fairly dumb device. It simply moved the pen one step at a time in one of eight directions relative to its current position &ndash; horizontally left and right, vertically up and down, or in either direction along the two diagonals. It had no internal coordinate system, and the 1620 had no idea where the pen was. Thus, the plotter typically required manual setup to position the pen so that it matched what the plotting software on the 1620 was expecting.
 
 The 1620 sent commands to the plotter as single digits, `1`-`8` for stepping in a horizontal, vertical, or diagonal direction, `0` for pen down, and `9` for pen up. See the _[IBM 1627 Plotter](http://bitsavers.org/pdf/ibm/1130/A26-5710-0_1627_Plotter.pdf)_ manual for diagrams of the plotter and descriptions of its commands.
 
 The plotter attached to the 1620 through the paper-tape punch channel. A system could have a plotter or a paper-tape punch, but not both at the same time. The plotter connected to the channel through the IBM 1626 control unit, which converted paper-tape codes coming from the 1620 into control signals for the plotter.
+
+The window for the plotter in the emulator looks like this:
+
+![retro-1620 Plotter](images/Plotter-Window.png)
 
 
 ## Plotter Configuration
@@ -89,7 +93,7 @@ Using this control while the plotter is operating is not recommended, as it will
 
 The 1627 was a monochrome device. Changing the pen color required stopping the plot, disassembling the pen holder on the carriage, replacing the pen cartridge, reassembling the pen holder, and then resuming the plot. Clicking the colored buttons is simply a convenient analog to that sequence of operations. There is (and was) no way to programmatically change the color in this plotter.
 
-**LINE** &ndash; Selecting a number from this drop-down list changes the pen width. Available widths range from `1` pixel (the default) to `9` pixels. The line width can be changed at any time, even while the plotter is operating.
+**LINE** &ndash; Selecting a number from this drop-down list changes the pen width. Available widths range from `1` pixel (the default) to `9` pixels. The line width can be changed at any time, even while the plotter is operating. Erasing the canvas with the **CLEAR** button does not affect the currently-selected line width.
 
 The internal coordinate system used by the plotter considers the (X,Y) coordinates to run between the pixels, not through them. When using the default line width of `1`, the pixel immediately below and to the right of the current coordinate point is inked. When using larger line widths, a square that many pixels on a side is inked. The square is offset so that it is centered as best as possible over the current coordinate point. Even line widths will have half that number of pixels on each side of the X and Y coordinates. Odd line widths will have one more pixel below and to the right of the coordinates than above and to the left of the coordinates.
 
@@ -105,11 +109,13 @@ You can control the plotter directly in machine language or SPS by writing numer
        WNPT BUF
 BUF    DSC  19,022224444666688889@
 ```
-You can also use `PUNCH TAPE` statements in FORTRAN, but this will likely not be very efficient in terms of either performance or memory utilization.
+You can also use `PUNCH TAPE` statements in FORTRAN, but this will drive the plotter very slowly, as FORTRAN formatted paper-tape lines are always padded with spaces to a length of 87 characters. The spaces will not affect the drawing, but the time spent sending them to the plotter will slow down the pen motion.
 
 The retro-1620 project has found and restored three utility plotting routines written in SPS that can work together: `PLOT`, `CHAR`, and `POINT`. Listings of these were discovered in [a 1967 paper](https://www.kgs.ku.edu/Publications/Bulletins/CC/15/CompContr15.pdf) from the Kansas Geological Society. PLOT and CHAR appear to have been supplied by IBM as program number 1620-LM-042. Comments in the PLOT listing indicate that it is the "Lamont version" with some modifications to the original IBM version. The provenance of `POINT` is unknown.
 
 These routines are designed to be called from FORTRAN II-D under Monitor I, although it is also possible to call them from SPS coding. The routines must be assembled and stored on disk prior to compiling a calling program. The source code for the routines is available as assembly decks in the [project repository](https://github.com/pkimpel/retro-1620/tree/main/software/plotter) and on the [project hosting site](https://www.phkimpel.us/IBM-1620/software/plotter/).
+
+The retro-1620 project has developed additional plotting routines from scratch to complement the three routines above. Source code as SPS assembly decks for these routines are available in the same directories.
 
 The following sections describe each routine.
 
@@ -230,9 +236,43 @@ These symbols were drawn by the following FORTRAN code:
 You can view and download [this FORTRAN compile deck](https://www.phkimpel.us/IBM-1620/software/plotter/Point-Demo-1.card) for a program that demonstrates the use of POINT.
 
 
-### Using POINT and CHAR with the PLOT Routine
+### CIRCLE Subroutine
 
-The `POINT` and `CHAR` routines do not use a coordinate system. They simply draw whatever they're told to at the current pen position and return to that position when they are done. You can use `PLOT` to position the pen before calling the other two, whether you are going to use it to plot other points or not. The CHAR and POINT demonstration programs show examples of this.
+`CIRCLE` draws a full circle centered on the current pen position. After the circle is drawn, the pen is raised and returns to its original position, leaving the pen raised. The FORTRAN calling sequence is:
+```
+    CALL CIRCLE(radius)
+```
+where **radius** is a floating-point expression giving the radius of the circle in inches.
+
+You can view and download [this FORTRAN compile deck](https://www.phkimpel.us/IBM-1620/software/plotter/Circle-Demo-1.card) for a program that demonstrates the use of CIRCLE.
+
+
+### PARAB Subroutine
+
+`PARAB` draws a parabola with its vertex (the "nose" of the parabola) centered on the current pen position. After the parabola is drawn, the pen is raised and returns to its original position, leaving the pen raised. The FORTRAN calling sequence is:
+```
+    CALL PARAB(xb, yb)
+```
+where:
+
+  * **xb** is a floating-point expression giving the horizontal offset of the end of one of the "tails" of the parabola, i.e., the "length" of the parabola from vertex to tail.
+  * **yb** is a floating-point expression giving the vertical offset of the end of one of the tails of the parabola, i.e., half the "width" of the parabola at the ends of its two tails.
+
+The signs of `xa` and `xb` determine the orientation of the parabola, as follows:
+
+  *   `+xb`,`+yb` &nbsp; the open end of the parabola is towards `+x`
+  *   `+xb`,`-yb` &nbsp; the open end of the parabola is towards `-y`
+  *   `-xb`,`-yb` &nbsp; the open end of the parabola is towards `-x`
+  *   `-xb`,`+yb` &nbsp; the open end of the parabola is towards `+y`
+
+These signs correspond to those used by PLOT &nbsp; `+x` is down along the length of the paper; `+y` is towards the right as you are looking at the retro-1620 plotter window.
+
+You can view and download [this FORTRAN compile deck](https://www.phkimpel.us/IBM-1620/software/plotter/Circle-Demo-1.card) for a program that demonstrates the use of CIRCLE.
+
+
+### Using Other Plotting Routines with the PLOT Routine
+
+Most of the plotting routines do not use a coordinate system. They simply draw whatever they're told to at the current pen position and return to that position when they are done. You can use `PLOT` to position the pen before calling the others, whether you are going to use it to plot other points or not. The  demonstration programs for each of the routines show examples of this.
 
 Note that if the first parameter to a PLOT initialization call is 201, it will set up the scaling for a coordinate system without drawing any axes. In that mode, you can use PLOT simply to move the pen around.
 
@@ -258,3 +298,6 @@ The `PLOT(98, 100.0, 250.0)` call then moves the pen to X=100, Y=250, which is 1
 The `PLOT(8)` call then resets PLOT's internal origin to be at the current pen position so that later calls will be relative to that position.
 
 This example is written under the assumption that it will be the first use of PLOT in a program, and thus PLOT's origin will be that of the current pen location. If this will not be the first use of PLOT in the program, you may need to precede these calls by a `PLOT(8)` call to reset PLOT's internal origin.
+
+\_\_\_\_\_\_\_\_\_\_
+[1] Image from Computermuseum der Stuttgarter Informatik, Stuttgart, Germany, http://computermuseum.informatik.uni-stuttgart.de/dev/ccmp565/.

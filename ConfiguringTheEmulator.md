@@ -67,7 +67,7 @@ This section discusses configuration of the emulator's input/output devices.
 The console typewriter is part of the standard 1620 system configuration; most 1620 software will not work properly without it. The System Configuration window displays the settings for the typewriter's margins, number of columns, and tab stops, but these are set on the typewriter's window after the emulator initializes. By default, these settings are:
 
   * Margin-Left 0
-  * Margin-Right 85 (i.e., an 85-column width)
+  * Margin-Right 80 (i.e., an 80-column width, max is 85)
   * Tabs at columns 9, 17, 25, 33, 41, 49, 57, 65, 73, and 81.
 
 For details, see [Using the Typewriter](UsingTheTypewriter).

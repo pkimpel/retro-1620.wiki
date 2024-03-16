@@ -1,6 +1,6 @@
 # Using the 1443 Line Printer
 
-The IBM 1443 line printer was originally developed in 1962 for the IBM 1440 computer system. It was made available as a peripheral device for the IBM 1620 in 1963.
+The IBM 1443 line printer was originally developed in 1962 for the IBM 1440 computer system. It was made available as a peripheral device for the IBM 1620 a year later.
 
 The 1443 printer technology was termed _flying type bar_. Raised character glyphs were mounted on thin, flexible, vertical metal fingers that were attached to a supporting base (the bar). The base oscillated horizontally back and forth inside the printer in front of the paper. Between the metal fingers and the paper was an inked ribbon. In front of the metal fingers were a set of solenoid-actuated hammers, one for each print position. When a character glyph passed over a hammer position for which the printer's buffer had a character code matching the glyph, the hammer fired, causing the raised glyph, ribbon, and paper to come in contact and make an impression of the glyph on the paper.
 
@@ -34,13 +34,9 @@ Across the top of the printer window are a set of status lamps and controls.
 
 **READY** -- This lamp is lit when the printer is ready to print. The printer initializes in the ready state. The ready state is normally controlled by the **START** and **STOP** buttons.
 
-**END OF FORM** -- This lamp is lit when the printer is "out of paper." See the discussion on the paper supply meter bar below for more information. Double-clicking this lamp allows you to print the contents of the paper area, as discussed in "[Capturing Printer Output](#capturing-printer-output)," below.
+**END OF FORM** -- This lamp is lit when the printer is "out of paper." See the discussion on the paper supply meter bar below and "[Additional Printer Options](#additional-printer-options)" for more information.
 
 **PRINT CHECK** -- This lamp is lit when the printer buffer receives a character code from the 1620 that either has incorrect parity or is not supported by the type bar. A print check sets the Printer Check indicator (25) in the 1620 processor, but the printer stays in the ready state. The Print Check condition stays in effect until the indicator is cleared by execution of a BI/BNI instruction for that indicator, clicking the **RESET** button on the 1620 Control Panel, or clicking the **RESET** button on the printer window.
-
-**GREENBAR** -- This check box toggles the display of alternating green and white shading in the paper area of the printer, simulating the use of so-called "green bar" paper stock.
-
-**CARRIAGE CONTROL** -- This button opens a dialog panel where you can configure a carriage tape to control vertical spacing. It is enabled only when the printer is in the not-ready state. See the section "[Carriage Control](#carriage-control)" below for a discussion of this panel.
 
 The buttons on the right side of the window control the printer's operation:
 
@@ -56,16 +52,47 @@ The buttons on the right side of the window control the printer's operation:
 
 Below the lamps and buttons is a meter bar showing the paper supply remaining in the printer. The printer initializes with a supply of 150,000 lines, which is approximately equivalent to a case of the fan-fold forms used with the printer. The meter bar will diminish towards the left as lines are printed. Once the paper supply is exhausted, the printer will become not-ready and the **END OF FORM** lamp will be lit.
 
-The end-of-form condition can be reset by "emptying the stacker" as described below under "[Capturing Printer Output](#capturing-printer-output)."
+The end-of-form condition can be reset by "emptying the stacker" as described below under "[Additional Printer Options](#additional-printer-options)."
 
 
 ## Printer Output
 
-The area below the meter bar represents the paper in the printer. This area will scroll once the number of lines printed overflows the available area. If the **GREENBAR** check box is ticked, the paper will show alternating bars of green and white shading every three lines. Toggling that check box alternately disables and re-enables the shading.
+The area below the meter bar represents the paper in the printer. This area will scroll once the number of lines printed overflows the available area. If the **Greenbar** option is enabled on the printer's menu (see the next section), the paper will show alternating bars of green and white shading every three lines. Toggling that check box alternately disables and re-enables the shading.
 
 The 1443 supported a capability that was common among line printers of its era -- suppressed spacing, i.e., printing a line without advancing the paper. The next line would then print on top of the one just printed. This was sometimes used to construct text on a line from multiple printer commands, but perhaps was more often used to print the same line more than once, which would darken the ink on the paper and produce a boldface effect.
 
 The emulator supports this capability in the print area. Printing on the same line of the paper more than once (termed "overprinting" or "overstriking") will overlay the characters on the same line. If the overprinted characters are different, that portion of the line may not be legible, but if any of the characters are the same, the emulator will format them in a bold font. Overprinting more than once does not enhance the boldface effect.
+
+
+## Additional Printer Options
+
+Clicking the three-bar (or "hamburger") menu icon in the upper-right of the paper area will open a small panel on top of that icon with options for preserving the output, emptying the output stacker, toggling green-bar formatting, and specifying carriage control:
+
+![1620 Line Printer Menu](images/LinePrinter-Menu.png)
+
+**Extract** &ndash; Opens a temporary window and copies the contents of the paper area to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you save directly from the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+
+**Print** &ndash; Opens a standard print dialog to print the contents of the paper area to a local device. Most modern browsers will also have an option to print to a PDF file. This button is active only when the **READY** lamp is off.
+
+**Save** &ndash; Opens a standard save-file dialog to save the contents of the print as a text file on your local system. The dialog provides a default name, which you can change before saving. This button is active only when the **READY** lamp is off.
+
+**Clear** &ndash; Clears the paper area and closes the panel. That performs the equivalent of "unloading the output stacker" on a real printer. This button is active only when the **READY** lamp is off. If the **END OF FORM** lamp is lit, clearing the paper area will turn that lamp off and allow the printer to become ready again.
+
+**Close** &ndash; Simply closes the panel.
+
+**Carriage Control** -- This button opens a dialog panel where you can configure a carriage tape to control vertical spacing. It is enabled only when the **READY** lamp is off. See the section "[Carriage Control](#carriage-control)" below for a discussion of this panel.
+
+**Greenbar** -- This check box toggles the display of alternating green and white shading in the paper area of the printer, simulating the use of so-called "green bar" paper stock. Toggling this option immediately toggles the presence of green bars in the paper area.
+
+The former methods of unloading the paper area by clicking the meter bar and printing the paper area by clicking the **END OF FORM** lamp are no longer implemented.
+
+The data captured by the **Extract** and **Save** buttons is plain ASCII text. The individual line images are space-trimmed on the right, so typically they will be of variable lengths. The characters in the print area are copied to the temporary window as is, except that <code>&#x2021;</code> will be translated to <code>&#124;</code>. See [Printer Character Translation](#printer-character-translation) below for more information.
+
+Note that when using the **Extract** and **Save** buttons, all of the special formatting shown on the printer window will be lost, including the green-bar highlighting and overprinting, as these features cannot be represented in plain text. Overprinted lines will appear in the ASCII text as separate lines. Output from the **Print** button will include these features, however.
+
+If default carriage control is in effect (`formLength`=0), an ASCII form-feed character (hex 0C) will be inserted at the start of the first line after a skip to any channel. If a custom carriage tape is being used, no form-feed characters are inserted. Instead, the printer spaces out each page as specified by the carriage tape's `formLength` value.
+
+When printing to physical printer or a PDF file with custom carriage control in effect, you may want to synchronize the page breaks generated by your system's printer driver with the logical pages defined by your carriage tape's `formLength` parameter. This usually requires you to adjust the scale factor for your system's print driver. When printing in portrait mode on U.S. Letter paper with 0.5-inch top and bottom margins, a scale factor near 90% typically works well, but you may need to experiment to find a value that works for your particular driver. Line 1 for a custom carriage tape will always print at the start of a new page, so using a scale factor slightly smaller than absolutely required also works.
 
 
 ## Carriage Control
@@ -80,7 +107,7 @@ The emulator supports two forms of carriage control. The carriage control config
 
 ### Default Carriage Control
 
-By default, the emulator uses a simple, built-in carriage tape that is suitable for general printing. All channels indicate top of form. Channels 9 and 12 can be destinations for skipping, but cannot be sensed by the 1620.
+By default, the emulator uses a simple, built-in carriage tape that is suitable for general printing. All channels indicate top of form. Channels 9 and 12 can be destinations for skipping, but are not sensed by the 1620.
 
 All skip-to-channel operations move the paper to the top of the next logical page, and the first line on that page will have a thin, dashed border above it to indicate a page break. The paper will space no more than six lines to the start of the next green bar, whether the green shading is currently visible or not. The dashed border will always appear at the top of a green bar.
 
@@ -88,7 +115,7 @@ All skip-to-channel operations move the paper to the top of the next logical pag
 
 The emulator also supports the full capabilities of a carriage tape. The configuration of the tape is specified in a JSON (JavaScript Object Notation) file as a simple data structure. It can be created with any text editor. The tape can then be loaded into the printer. You can have as many of these JSON carriage tape files as you wish, but only one can be loaded into the printer at a time.
 
-To configure carriage control, click the **CARRIAGE CONTROL** button on the printer's window when the printer is in the not-ready state. This will open a panel where you can view and specify a carriage tape.
+To configure carriage control, click the **Carriage Control** button on the printer's menu when the printer is in the not-ready state. This will open a panel where you can view and specify a carriage tape.
 
 ![Carriage Control Panel](images/LinePrinter-Carriage-Control.png)
 
@@ -137,27 +164,6 @@ The following example shows a carriage tape for a 66-line page (11-inch paper pr
 When a skip-to-channel command is executed, the printer will advance the paper a number of lines to the next occurrence of that channel on the carriage tape. The printer will advance for a maximum of two cycles of the carriage tape. If the requested channel is not found after two cycles, the skip is aborted, the printer stops, and it is placed in the not-ready state. Simply press **START** to resume printing.
 
 A thin, dashed border appears on the paper each time the carriage tape cycles to its first line. The usually represents the top of a physical page and simulates the perforation that separated the fan-fold pages, but that depends on the way the carriage tape has been configured.
-
-
-## Capturing Printer Output
-
-There are two ways to capture the output from the printer's paper area and preserve it across an emulator restart. Both require that the printer first be placed in the not-ready state, e.g., by using the **STOP** button.
-
-First, _double-clicking_ the **END OF FORM** lamp will display the browser's standard print dialog box. You can use this to print all or part of the contents of the paper area using a printer driver on your local workstation. The paper area will remain undisturbed.
-
-When printing to paper or a PDF file with custom carriage control in effect, you may want to synchronize the page breaks generated by your system's printer driver with the logical pages defined by your carriage tape's `formLength` parameter. This usually requires you to adjust the scale factor for your system's driver. When printing in portrait mode on U.S. Letter paper with one-half-inch top and bottom margins, a scale factor near 90% typically works well, but you may need to experiment to find a value that works for your particular situation. Line 1 for a custom carriage tape will always print at the start of a new page, so using a scale factor slightly smaller than absolutely required also works.
-
-Second, you can extract the contents of the paper area as ASCII text by clicking the paper supply meter bar. This will open a temporary window, convert the characters on the paper to plain ASCII glyphs, and place the converted text in the temporary window. The characters in the print area are copied to the temporary window as is, except that <code>&#x2021;</code> will be translated to <code>&#124;</code>. Finally, the entire contents of the paper area will be discarded, leaving it blank.
-
-If the **END OF FORM** lamp is lit, this action will also reset the end-of-form condition, reset the paper supply meter bar, restock the paper area with a 150,000 line supply, and allow the printer to be made ready again.
-
-From the temporary window you can save the contents of the window to a file, print it, or copy/paste the data into another program. If you do a save on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
-
-Note that since the contents of the paper area are converted to plain ASCII text, all of the special formatting shown on the printer window will be lost, including the greenbar highlighting and overprinting. Overprinted lines will appear in the ASCII text as separate lines.
-
-If default carriage control is in effect (`formLength`=0), an ASCII form-feed character (hex 0C) will be inserted at the start of the first line after a skip to any channel. If a custom carriage tape is being used, no form-feed characters are inserted. Instead, the printer spaces out each page as specified by the carriage tape's `formLength` value.
-
-If you simply want to clear the paper area, double click the meter bar and then just close the temporary window.
 
 
 ## Printer Character Translation

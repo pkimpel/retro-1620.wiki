@@ -39,26 +39,32 @@ The Card Punch window has the following controls and lamps:
 
 **SELECT STOP / N-STOP** switch &dash; controls the action of the punch when a punch check occurs and the **PUNCH CHECK** lamp comes on. In the **STOP** position, causes the punch to stop. In the **N-STOP** position, allows punching to continue without stopping.
 
-**NON PROC RNOUT** switch &ndash; also referred to as "NPRO." On a real 1622, this switch was used to run out the cards held in the punch's transport path. In the emulator, it has two, somewhat analogous, purposes. This switch is ineffective when the punch is in a ready status and the **PUNCH READY** lamp is on.
-
-  1. Single-clicking this switch will <!-- clear the punch's internal one-card buffer. It will also --> turn off the **PUNCH CHECK** lamp if it is on. You may need to use this switch after a card with invalid characters is punched.
-  1. Double-clicking this switch will unload the punch's "output stacker" as described next.
-
-
-## Capturing Punch Output
+**NON PROC RNOUT** switch &ndash; also referred to as "NPRO." On a real 1622, this switch was used to run out the cards held in the punch's transport path. In the emulator, it simply resets the **PUNCH CHECK** lamp if it is lit. This switch is ineffective when the punch is in a ready status and the **PUNCH READY** lamp is on.
 
 Below the panel of buttons, lamps, and switches is a meter bar. This shows the relative number of cards in the punch's "output stacker." The capacity of the stacker is set in the punch configuration and defaults to 10,000 cards. Once the limit is reached, the punch stops and the **STACKER** lamp comes on. Once that lamp comes on, the only way to continue is to unload the stacker.
 
-You normally unload the output stacker at other times in order to save the output, but you _must_ do so when the stacker is full in order to continue using the punch. There are two ways to unload the stacker, both of which require that the punch be in a not-ready status.
 
-  1. Single-click the meter bar.
-  1. Double-click the **NON PROC RNOUT** switch.
+## Capturing Punch Output and Unloading the Stacker
 
-Either method will open a temporary window, copy the contents of the output stacker to it, and clear the output stacker. From the temporary window you can save the contents of the window to a file, print it, or copy/paste the data into another program. If you do a save on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+Clicking the three-bar (or "hamburger") menu icon in the upper-right of the stacker area will open a small panel on top of that icon with options for preserving the output and unloading the stacker:
+
+![1620 Card Punch Menu](images/CardPunch-Menu.png)
+
+**Extract** &ndash; Opens a temporary window and copies the contents of the stacker to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you save directly from the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+
+**Print** &ndash; Opens a standard print dialog to print the contents of the stacker to a local device. Most modern browsers will also have an option to print to a PDF file. This button is active only when the **PUNCH READY** lamp is off.
+
+**Save** &ndash; Opens a standard save-file dialog to save the contents of the stacker as a text file on your local system. The dialog provides a default name, which you can change before saving. This button is active only when the **PUNCH READY** lamp is off.
+
+**Clear** &ndash; Unloads (clears) the stacker and closes the panel. This button is active only when the **PUNCH READY** lamp is off.
+
+**Close** &ndash; Simply closes the panel.
+
+The former methods of unloading the stacker by clicking the meter bar or double-clicking the **NON PROC RNOUT** switch are no longer implemented.
 
 The card data is just plain ASCII text. The individual card images are space-trimmed on the right, so usually they will be of variable lengths. The translation between core memory representation and ASCII text is symmetric with the Card Reader with a few exceptions. See "[Format of Card Deck Files](UsingTheCardReader#format-of-card-deck-files)" in the Card Reader wiki page for the standard translation. All invalid codes in core memory are translated to `?` by the punch.
 
-The exceptions occur when reading alphanumeric data with the Read Numerically (RN, 36) instruction and then writing it with the Write Numerically (WN, 38) instruction. The card reader translates the alphanumeric characters to single digits as shown in Appendix D of the [IBM 1620 Central Processing Unit, Model 2](http://bitsavers.org/pdf/ibm/1620/A26-5781-2_IBM_1620_CPU_Model_2_Nov65.pdf) reference manual.
+The symmetry exceptions only occur when reading alphanumeric data with the Read Numerically (RN, 36) instruction and then writing it with the Write Numerically (WN, 38) instruction. The card reader translates the alphanumeric characters to single digits as shown in Appendix D of the [IBM 1620 Central Processing Unit, Model 2](http://bitsavers.org/pdf/ibm/1620/A26-5781-2_IBM_1620_CPU_Model_2_Nov65.pdf) reference manual.
 
 Note from that appendix that a Read Numerically instruction translates multiple alphanumeric characters from the Card Reader to the same flagged or non-flagged digit value in core memory, thus:
 

@@ -17,7 +17,7 @@ The large white area of the window represents the "paper" in the typewriter. It 
 
 Flag bits are printed as a bar over the flagged digit. Flag bits are printed only in numeric input and output &ndash; the Dump Numerically (DN, 35), Read Numerically (RN, 36), and Write Numerically (WN, 38) instructions.
 
-Output to the typewriter for Write Numerically (WN, 38) and Write Alphanumerically (WA, 39) instructions is terminated when a "Record Mark-like" character is encountered in memory. This terminating character is not printed. A "Record Mark-like" character is one having its 8 and 2 bits set, which includes the Record Mark (hex A), Group Mark (hex F), and the hexadecimal digit values B and E. For alphanumeric output, this terminating code is recognized only in the "numeric" digit of the character's digit pair, i.e., the digit at the odd address.
+Output to the typewriter for Write Numerically (WN, 38) and Write Alphanumerically (WA, 39) instructions terminates when a "Record Mark-like" character is encountered in memory. This terminating character is not printed. A "Record Mark-like" character is one having its 8 and 2 bits set, which includes the Record Mark (hex A), Group Mark (hex F), and the hexadecimal digit values B and E. For alphanumeric output, this terminating code is recognized only in the "numeric" digit of the character's digit pair, i.e., the digit at the odd address.
 
 Below the paper area are text boxes to configure the typewriter. Those on the bottom-left set margins:
 
@@ -105,15 +105,21 @@ Note that for both numeric and alphanumeric typewriter input, no Record Mark is 
 
 ## Capturing Typewriter Output
 
-There are two ways to capture the output from the typewriter paper area and preserve it after the emulator is powered off.
+To capture the output from the typewriter paper area and preserve it after the emulator is powered off, click the three-bar (or "hamburger") menu icon in the upper-right of the paper area. This will open a small panel on top of that icon with additional options:
 
-First, clicking the IBM Selectric logo in the bottom-center of the typewriter window will display the browser's standard print dialog box. You can use this to print all or part of the contents of the paper area using a printer driver on your local workstation. The paper area will remain undisturbed.
+![1620 Typewriter Menu](images/Typewriter-Menu.png)
 
-Second, you can extract the contents of the paper area as ASCII text by double-clicking anywhere in the paper area. This will open a temporary window, convert the characters on the paper to plain ASCII glyphs, and place the converted text in the temporary window. It will then discard the entire contents of the paper area, leaving it blank.
+**Extract** &ndash; Opens a temporary window and copies the contents of the paper area to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you save directly from the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
 
-From the temporary window you can save the contents of the window to a file, print it, or copy/paste the data into another program. If you do a save on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+**Print** &ndash; Opens a standard print dialog to print the contents of the paper area to a local device. Most modern browsers will also have an option to print to a PDF file.
 
-The character glyphs in the paper area are converted to plain ASCII glyphs as follows. These conventions are based on those used by the Computer History Museum IBM 1620 Jr. project:
+**Save** &ndash; Opens a standard save-file dialog to save the contents of the paper area as a text file on your local system. The dialog provides a default name, which you can change before saving.
+
+**Clear** &ndash; Clears the paper area and closes the panel.
+
+  * **Close** &ndash; Simply closes the panel.
+
+When using the **Extract** and **Save** options, the character glyphs in the paper area are converted to plain ASCII glyphs as follows. These conventions are based on those used by the Computer History Museum IBM 1620 Jr. project:
 
 |Glyph                  |Converted to|
 |-----------------------|------------|
@@ -128,4 +134,4 @@ The character glyphs in the paper area are converted to plain ASCII glyphs as fo
 |<code>&#x25AE;</code> (all invalid codes)|`?`|
 |All others             |themselves|
 
-If you simply want to clear the paper area, double click the paper and then just close the temporary window.
+The former methods of capturing the paper area &ndash; double-clicking the paper area and clicking the Selectric logo &ndash; are no longer implemented.

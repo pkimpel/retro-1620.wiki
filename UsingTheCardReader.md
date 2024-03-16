@@ -48,33 +48,34 @@ That final condition implies that you must not have pressed the reader's **START
 
 **NON PROC RNOUT** switch &ndash; also referred to as "NPRO." On a real 1622, this switch was used to run out the two cards held in the reader's transport path. In the emulator, it has two, somewhat analogous, purposes.
 
-  1. If the input hopper is empty and the **READER READY** lamp is off, clicking this switch will clear the reader's buffer. It will also turn off the **READER CHECK** lamp if it is on. You may need to use this switch after reading a card with invalid characters, or in preparation for loading a deck into the input hopper before pressing the **LOAD** button.
-  1. If the input hopper is not empty and the **READER READY** lamp is off, _double-clicking_ this switch will pop up an alert showing the amount of data left in the input hopper and asking if you want to empty the hopper. Replying in the affirmative will clear all remaining card images out of the hopper, clear the reader's internal buffer, and turn off the **READER CHECK** lamp if it is on. You may need to do this if one of the cards in your deck has invalid characters so you can fix the deck's text file and reload it, or because you simply want to abandon whatever is left in the input hopper.
+  1. If the **READER READY** lamp is off, clicking this switch will clear the reader's internal one-card buffer. It will also turn off the **READER CHECK** lamp if it is on. You may need to use this switch after reading a card with invalid characters, or in preparation for loading a deck into the input hopper before pressing the **LOAD** button.
+
+  1. If in addition, the input hopper is _not empty_, clicking this switch will also pop up an alert showing the amount of data left in the input hopper and asking if you want to empty the hopper. Replying in the affirmative will clear all remaining card images out of the hopper.
+
+The switch is active only when the **READER READY** lamp is off. You typically use this switch if you simply want to abandon whatever is left in the input hopper, or if one of the cards in your deck has invalid characters so you can unload the deck, fix the text file and then reload it.
+
+The former methods of unloading the stacker by clicking the meter bar or double-clicking the **NON PROC RNOUT** switch are no longer implemented.
 
 
 ## Loading and Monitoring Card Decks in the Reader
 
 Below the panel of buttons and lamps is a file-picker control. You click the control's **Browse...** or **Select File...** button to select deck files to be loaded into the input hopper. You can select a single file or multiple files at a time, but when selecting multiple files the order in which the files will be placed in the input hopper varies by browser and operating system. If the order in which decks are to be read is important, you should load them one at a time. Additional files can be loaded at any time the reader is in a not-ready status.
 
-Below the file picker control is a meter bar that shows the relative amount of data left in the input hopper. The height and format of the meter varies by browser. The meter's indicator is all the way to the right after loading one or more card deck files and shrinks to the left as cards are read.
+Below the file picker control is a meter bar that shows the relative amount of data left in the input hopper. The height and styling of the meter varies by browser. The meter's indicator is all the way to the right after loading one or more card deck files and shrinks to the left as cards are read.
 
-When the reader is in a not-ready condition, clicking the meter bar will pop up an alert for emptying the input hopper as described above for the **NON PROC RNOUT** switch.
+Below the meter bar is a white area that will show the cards most recently read. The last card read is on the bottom. You can change the size of this area by resizing the reader's window vertically. This display is useful to see where you are in the progress of reading, or to spot invalid characters if a card has caused a **READER CHECK** and halted the reader.
 
-Below the meter bar is a white area that will show the last two cards read. The last card read is on the bottom and the card before that is above it. This display is useful to see where you are in the progress of reading, or if a card with invalid characters has caused a **READER CHECK** and halted the reader, to spot the invalid characters.
-
-    > **NOTE:** The following is presently an experimental feature of the Card Reader. It may be significantly altered, or even removed, in future releases.
-
-You can view all "decks" currently loaded into the reader by double-clicking this white area. This will open a temporary window to display the card images. The reader must have cards loaded and be in a not-ready condition in order for the double-click to be acted upon.
+You can view all "decks" currently loaded into the reader by double-clicking the white area. This will open a temporary window to display the card images. The window will open only if reader has cards loaded and is in a not-ready condition.
 
 The contents of the window are divided into three sections, not all of which may be present in a given situation.
 
-  1. The first section shows the cards that have been read, and corresponds to the reader's output stacker. This will not be present if no cards have been read since cards were last loaded into the reader.
-  2. The second section, which is highlighted with a border, shows the last card read. This will not be present if no cards have been read since cards were last loaded into the reader.
+  1. The first section shows the cards that have been read, and corresponds to the reader's output stacker. This will not be present if no cards have been read since cards were last loaded into the reader or the input hopper was cleared.
+  2. The second section, which is highlighted with a border, shows the last card read. This will not be present if no cards have been read since cards were last loaded into the reader or the input hopper was cleared.
   3. The third section shows cards that have not been read yet, and corresponds to the reader's input hopper. It will not be present if no more unread cards are in the input hopper.
 
-The temporary window is static and displays the status of the input hopper and output stacker only at the point the reader was stopped. You can start and stop the reader as often as you wish and double-click the white area to open a new window and view the current status. When finished with the temporary window, simply close it.
+The temporary window is static and displays the status of the input hopper and output stacker only at the point the window was opened. You can start and stop the reader as often as you wish and double-click the white area to open a new window and view the current status. When finished with the temporary window, simply close it.
 
-The reader retains the previously-read cards in its output stacker until the next time cards are loaded into the reader. When new cards are loaded, the data for all cards read up to that point is discarded, and the new card images are appended to any cards that were previously loaded but have not yet been read. Therefore, immediately after loading new cards, the first two sections of the window discussed above will not be present.
+The reader retains the previously-read cards in its output stacker until the next time cards are loaded. When new cards are loaded, the images for all cards read up to that point are discarded, and the new card images are appended to any cards that were previously loaded but have not yet been read. Therefore, immediately after loading new cards, the first two sections of the window discussed above will not be present.
 
 
 ## Format of Card Deck Files
