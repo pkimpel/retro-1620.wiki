@@ -66,7 +66,7 @@ The emulator supports this capability in the print area. Printing on the same li
 
 ## Additional Printer Options
 
-Clicking the three-bar (or "hamburger") menu icon in the upper-right of the paper area will open a small panel on top of that icon with options for preserving the output, emptying the output stacker, toggling green-bar formatting, and specifying carriage control:
+Clicking the three-bar ("hamburger") menu icon in the upper-right of the paper area will open a small panel on top of that icon with options for preserving the output, emptying the output stacker, toggling green-bar formatting, and specifying carriage control:
 
 ![1620 Line Printer Menu](images/LinePrinter-Menu.png)
 
@@ -74,7 +74,7 @@ Clicking the three-bar (or "hamburger") menu icon in the upper-right of the pape
 
 **Print** &ndash; Opens a standard print dialog to print the contents of the paper area to a local device. Most modern browsers will also have an option to print to a PDF file. This button is active only when the **READY** lamp is off.
 
-**Save** &ndash; Opens a standard save-file dialog to save the contents of the print as a text file on your local system. The dialog provides a default name, which you can change before saving. This button is active only when the **READY** lamp is off.
+**Save** &ndash; Opens a standard save-file dialog to save the contents of the print as a text file on your local system. This button is active only when the **READY** lamp is off. The dialog provides a default name, which you can change before saving. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
 
 **Clear** &ndash; Clears the paper area and closes the panel. That performs the equivalent of "unloading the output stacker" on a real printer. This button is active only when the **READY** lamp is off. If the **END OF FORM** lamp is lit, clearing the paper area will turn that lamp off and allow the printer to become ready again.
 

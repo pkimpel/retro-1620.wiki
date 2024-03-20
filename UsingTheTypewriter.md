@@ -105,7 +105,7 @@ Note that for both numeric and alphanumeric typewriter input, no Record Mark is 
 
 ## Capturing Typewriter Output
 
-To capture the output from the typewriter paper area and preserve it after the emulator is powered off, click the three-bar (or "hamburger") menu icon in the upper-right of the paper area. This will open a small panel on top of that icon with additional options:
+To capture the output from the typewriter paper area and preserve it after the emulator is powered off, click the three-bar ("hamburger") menu icon in the upper-right of the paper area. This will open a small panel on top of that icon with additional options:
 
 ![1620 Typewriter Menu](images/Typewriter-Menu.png)
 
@@ -113,11 +113,11 @@ To capture the output from the typewriter paper area and preserve it after the e
 
 **Print** &ndash; Opens a standard print dialog to print the contents of the paper area to a local device. Most modern browsers will also have an option to print to a PDF file.
 
-**Save** &ndash; Opens a standard save-file dialog to save the contents of the paper area as a text file on your local system. The dialog provides a default name, which you can change before saving.
+**Save** &ndash; Opens a standard save-file dialog to save the contents of the paper area as a text file on your local system. The dialog provides a default name, which you can change before saving. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
 
 **Clear** &ndash; Clears the paper area and closes the panel.
 
-  * **Close** &ndash; Simply closes the panel.
+**Close** &ndash; Simply closes the panel.
 
 When using the **Extract** and **Save** options, the character glyphs in the paper area are converted to plain ASCII glyphs as follows. These conventions are based on those used by the Computer History Museum IBM 1620 Jr. project:
 

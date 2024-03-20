@@ -81,7 +81,8 @@ If you require additional margin, you will need to configure that in your printe
 
 Using this control while the plotter is operating is not recommended, as it will freeze the emulator as long as the browser's print dialog is open. The canvas is not altered by printing it.
 
-**SAVE** &dash; Clicking this button converts the canvas to a PNG image and opens a dialog box to save the file to your local system. The saved image will include only that portion of the canvas where drawing occurred, plus a one-pixel white border around the image.
+**SAVE** &dash; Clicking this button converts the canvas to a PNG image and
+opens a standard save-file dialog to save the image to your local system. The dialog provides a default name, which you can change before saving. The saved image will include only that portion of the canvas where drawing occurred, plus a one-pixel white border around the image. If your browser saves the image without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
 
 Using this control while the plotter is operating is not recommended, as it will freeze the emulator as long as the browser's save dialog is open. The canvas is not altered by saving the image.
 
@@ -299,5 +300,5 @@ The `PLOT(8)` call then resets PLOT's internal origin to be at the current pen p
 
 This example is written under the assumption that it will be the first use of PLOT in a program, and thus PLOT's origin will be that of the current pen location. If this will not be the first use of PLOT in the program, you may need to precede these calls by a `PLOT(8)` call to reset PLOT's internal origin.
 
-\_\_\_\_\_\_\_\_\_\_
+\_\_\_\_\_\_\_\_\_\_<br>
 [1] Image from Computermuseum der Stuttgarter Informatik, Stuttgart, Germany, http://computermuseum.informatik.uni-stuttgart.de/dev/ccmp565/.

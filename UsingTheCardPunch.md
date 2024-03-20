@@ -46,7 +46,7 @@ Below the panel of buttons, lamps, and switches is a meter bar. This shows the r
 
 ## Capturing Punch Output and Unloading the Stacker
 
-Clicking the three-bar (or "hamburger") menu icon in the upper-right of the stacker area will open a small panel on top of that icon with options for preserving the output and unloading the stacker:
+Clicking the three-bar ("hamburger") menu icon in the upper-right of the stacker area will open a small panel on top of that icon with options for preserving the output and unloading the stacker:
 
 ![1620 Card Punch Menu](images/CardPunch-Menu.png)
 
@@ -54,7 +54,7 @@ Clicking the three-bar (or "hamburger") menu icon in the upper-right of the stac
 
 **Print** &ndash; Opens a standard print dialog to print the contents of the stacker to a local device. Most modern browsers will also have an option to print to a PDF file. This button is active only when the **PUNCH READY** lamp is off.
 
-**Save** &ndash; Opens a standard save-file dialog to save the contents of the stacker as a text file on your local system. The dialog provides a default name, which you can change before saving. This button is active only when the **PUNCH READY** lamp is off.
+**Save** &ndash; Opens a standard save-file dialog to save the contents of the stacker as a text file on your local system. The dialog provides a default name, which you can change before saving. This button is active only when the **PUNCH READY** lamp is off. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
 
 **Clear** &ndash; Unloads (clears) the stacker and closes the panel. This button is active only when the **PUNCH READY** lamp is off.
 
