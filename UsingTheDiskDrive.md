@@ -152,6 +152,7 @@ If a program terminates or is aborted with indirect addressing disabled or an in
 You can enable indirect addressing by pressing **INSERT** and entering this sequence:
 ```
 60000120000948 [Release/Start]
+```
 
 For additional information on Monitor, SPS II-D, and FORTRAN II-D, see the collection of 1620 documents at [bitsavers.org](http://bitsavers.org/pdf/ibm/1620/) and especially the [Monitor-related documents](http://bitsavers.org/pdf/ibm/1620/monitor/).
 
