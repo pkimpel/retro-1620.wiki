@@ -6,7 +6,7 @@ Data was stored on the surface of the disk platters in units of "sectors" of 100
 
 A 1620 system could support up to four 1311 drive units, termed "modules." Module 0, which contained the circuitry to interface with the 1620, was a Model-3 unit. Up to three Model-2 extension units, numbered 1 to 3, could be attached through module 0, for a total storage capacity of 8,000,000 digits.
 
-The drives spun at 1500 RPM, yielding an average sector access time within a cylinder of 22ms. Moving the access arm, termed a "seek,"  was a separate operation, and took 75-392ms depending on the starting and ending cylinder numbers.
+The drives spun at 1500 RPM, yielding an average sector access time within a cylinder of 22ms. Moving the access arm, termed a "seek,"  was a separate operation, and took 75-392ms depending on the starting and ending cylinder numbers. A seek always returned the arm to its home position before moving out to the new cylinder number.
 
 For more information on the 1311, see the [IBM 1311 Disk Storage Drive](http://bitsavers.org/pdf/ibm/dasd/1311/A26-5991-0_IBM_1311_Disk_Storage_Drive.pdf) manual.
 
@@ -37,7 +37,7 @@ The "Started" and "Enabled" check boxes echo the state of the **START/STOP** and
 
 The "Image" item is the last node of the disk image file name that was most recently loaded to the module's storage.
 
-When a module is included in the configuration for the first time, the image file name will be blank and the module storage will be empty. The next time the emulator is initialized after a module is first included, the emulator will initialize the module's storage as described for the **Initialize** button in the next section. The module's **START/STOP** switch will not light and the module will not go ready until this initialization has completed, which may take up to 30 seconds per module. On subsequent emulator initializations the modules will become ready very quickly.
+When a module is included in the configuration for the first time, the image file name will be blank and the module storage will be empty. The next time the emulator is initialized after a module is first included, the emulator will initialize the module's storage as described for the **Initialize** button in the next section. The module's **START/STOP** switch will not light and the module will not go ready until this initialization has completed, which may take up to 30 seconds per module. On subsequent emulator initializations the modules will become ready much more quickly.
 
 If you remove a module from the system configuration, its storage is retained and remains unaffected. If the module is included again later, it will be in the same state it was previously.
 
@@ -46,53 +46,55 @@ If you remove a module from the system configuration, its storage is retained an
 
 The Model-3 unit used for module 0 had two controls that applied to all of the modules. These were used only when doing full-track writes to the disk, which were normally done only to initialize a disk pack:
 
-**COMPARE DISABLE** -- This toggle switch disables the checking of sector addresses when writing a full track on the disk. Full-track writes are normally done only to initialize a disk pack and write sector addresses on it. This switch should be left in the off (down) position for normal disk operations. The emulator does not persist the setting of this switch across emulator restarts and always initializes it in the off position.
+**COMPARE DISABLE** &ndash; This toggle switch disables the checking of sector addresses when writing a full track on the disk. Full-track writes are normally done only to initialize a disk pack and write sector addresses on it. This switch should be left in the off (down) position for normal disk operations. The emulator does not persist the setting of this switch across emulator restarts and always initializes it in the off position.
 
-**WRITE ADDRESS** -- This push-push toggle switch enables full-track writes. The switch is on when its yellow lamp is lit. The switch must be off in order to do sector-oriented writes, and should be left off for normal disk operations. The emulator does not persist the setting of this switch across emulator restarts and always initializes it in the off state.
+**WRITE ADDRESS** &ndash; This push-push toggle switch enables full-track writes. The switch is on when its yellow lamp is lit. The switch must be off in order to do sector-oriented writes, and should be left off for normal disk operations. The emulator does not persist the setting of this switch across emulator restarts and always initializes it in the off state.
 
 The remaining controls are associated with each module individually, and with one exception mentioned below, affect just that module.
 
-**Module Status** -- This lamp shows the module number. It is lit green when the module is started (powered on) and enabled, indicating it is ready for use by the 1620.
+**Module Status** &ndash; This lamp shows the module number. It is lit green when the module is started (powered on) and enabled, indicating it is ready for use by the 1620.
 
-**Sector Address** -- This text field did not appear on a real 1311 unit and is present in the emulator to give a sense of where on the disk I/O activity is taking place. It shows the sector address last acted upon by the module.
+**Sector Address** &ndash; This text field did not appear on a real 1311 unit and is present in the emulator to give a sense of where on the disk I/O activity is taking place. It shows the sector address last acted upon by the module.
 
-**Cylinder Position** -- This meter bar shows the relative position of the module's access arm, which was visible through the clear cover on the module. It also animates the arm motion. When the bar is all the way to the left, the arm is at cylinder 0. When it is all the way to the right, it is at cylinder 99. A seek operation always begins by returning the access arm to cylinder 0 before moving to its new position. Seeking to a cylinder is a separate operation that must be completed before a read or write can take place, although a seek can be overlapped by CPU processing or other non-disk I/O activity.
+**Cylinder Position** &ndash; This meter bar shows the relative position of the module's access arm, which was visible through the clear cover on the module. It also animates the arm motion. When the bar is all the way to the left, the arm is at cylinder 0. When it is all the way to the right, it is at cylinder 99. A seek operation always begins by returning the access arm to cylinder 0 before moving to its new position. Seeking to a cylinder is a separate operation that must be completed before a read or write can take place, although a seek can be overlapped by CPU processing or other non-disk I/O activity.
 
-**ENABLE** -- This switch controls the on-line status of the module and whether the 1620 can send commands to it. Note, however, that module 0 must be enabled for any of the other modules to be usable.
+**ENABLE** &ndash; This switch controls the on-line status of the module and whether the 1620 can send commands to it. Note, however, that module 0 must be enabled for any of the other modules to be usable. The state of this switch is stored in the system configuration and preserved across emulator restarts. It should be in the on (up) position for normal disk operations.
 
-**START/STOP** -- This push-push switch controls power to the module's drive spindle. The switch is on when its white lamp is lit. If module 0 is enabled, then the other modules can be used regardless whether module 0 is started or stopped. The state of this switch is stored in the system configuration and preserved across emulator restarts. It should be in the on (lit) state for normal disk operations.
+**START/STOP** &ndash; This push-push switch controls power to the module's drive spindle. The switch is on when its white lamp is lit. If module 0 is enabled, then the other modules can be used regardless whether module 0 is started or stopped. The state of this switch is stored in the system configuration and preserved across emulator restarts. It should be in the on (lit) state for normal disk operations.
 
 A module had to be stopped in order to mount or remove a disk pack. In order to support a similar capability in the emulator, clicking the **START/STOP** button works as follows:
 
   * If the module is in the stopped state when the switch is clicked, it will be started, the switch will be lit, and if the module is enabled, it will become ready and its status lamp will turn green.
 
-  * If the module is in the started state when the switch is clicked, it will be stopped, and its switch and status lamps will go out. A panel with additional controls will open over the disk drive window, with the window expanding temporarily if necessary to make room for it.
+  * If the module is in the started state when the switch is clicked, it will be stopped, and the switch and status lamps will go out. A panel with additional controls will open over the disk drive window, with the window expanding temporarily if necessary to make room for it.
 
 ![1311 Disk Pack Control Panel](images/DiskDrive-START-STOP-Panel.png)
 
 This panel allows you to manage the disk pack itself. Its controls work as follows:
 
-**Cancel** -- Clicking this button will close the panel and return to the disk drive window. The module will be left in the stopped state.
+**Close** &ndash; Clicking this button will close the panel and return to the disk drive window. The module will be left in the stopped state.
 
-**Dump** -- Clicking the button will convert the entire contents of the module's storage to ASCII text, open a temporary window on your screen, and insert that text into the window. You can then save or copy/paste that text elsewhere. This is the equivalent of "unmounting" a disk pack, although the module's storage is not actually removed and is not affected by this operation. Thus, this button can also be used to create a backup of the module's contents.
+**Extract** &ndash; Clicking the button will convert the entire contents of the module's storage to ASCII text, open a temporary window on your screen, and insert that text into the window. You can then save or copy/paste that text elsewhere. This is the equivalent of "unmounting" a disk pack, although the module's storage is not actually removed and is not affected by this operation. Thus, this button is one way to create a backup of the module's contents. The button was formerly labeled "Dump."
 
-At the conclusion of the dump, the module will remain stopped and the panel will remain open. Click **Cancel** to close the panel, and if desired, then click the module's **START/STOP** switch to restart the module and make it ready.
+At the conclusion of the extract, the module will remain stopped and the panel will remain open. Click **Close** to close the panel, and if desired, then click the module's **START/STOP** switch to restart the module and make it ready.
 
 The ASCII text, if saved in a file, can be used later to reload the module's storage, as discussed next. The format of the disk image file is described in the section "[Format of Disk Image Files](#format-of-disk-image-files)," below.
 
-**Browse** or **Select File** (depends on the browser) -- Clicking this button will allow you to "mount" a new disk pack on the module by selecting a disk image file from your local file system. The emulator will require you to confirm that you want to overwrite the existing contents of the module's storage. In most cases you will want to have dumped the module's data to a separate image file before doing this.
+**Save** &ndash; Clicking this button works the same as the **Extract** button, except that instead of displaying the disk image in a temporary window, it opens a standard save-file dialog to save the image as an ASCII text file on your local file system. The default name for the file is `retro-1620-Disk-Image.pack` but can be changed on the save-file dialog.
 
-The emulator will verify that the selected file meets the format required of disk image files and will reject any non-conforming files with an error before modifying the module storage.
+**Browse** or **Select File** (depends on the browser) &ndash; Clicking this button will allow you to "mount" a new disk pack on the module by selecting a disk image file from your local file system. The emulator will require you to confirm that you want to overwrite the existing contents of the module's storage. In most cases you will want to have backed up the module's existing data to a separate image file before doing this.
+
+The emulator will verify that the selected file meets the format required of disk image files and will reject any non-conforming files with an error without modifying the existing module storage.
 
 After a successful image file load, the panel will close and the module will be started.
 
-**Initialize** -- Clicking this button will erase the contents of the module's storage and completely rewrite the module with sector addresses 00000-19999. The data in each sector will be filled with zero digits. The emulator will require you to confirm that you want to destroy the existing contents of the module's storage. You may want to dump the module's data to a separate image file before doing this. On successful conclusion, the panel will close and the module will be started.
+**Initialize** &ndash; Clicking this button will erase the contents of the module's storage and completely rewrite the module with sector addresses 00000-19999. The data in each sector will be filled with zero digits. The emulator will require you to confirm that you want to destroy the existing contents of the module's storage. You may want to back up the module's existing data before doing this. On successful conclusion, the panel will close and the module will be started.
 
 The Initialize operation effectively does full-track writes, but it is not necessary to turn on the **COMPARE DISABLE** or **WRITE ADDRESS** switches when using this button.
 
-Note that the emulator does not have an exact equivalent of unmounting a disk pack and leaving the module empty. A Dump operation does not remove the existing storage from a module, and if the module is restarted, it will be in the same state as before the dump. The closest analogy to a true unmount would be to do a Dump followed by an Initialize.
+Note that the emulator does not have an exact equivalent of unmounting a disk pack and leaving the module empty. An Extract or Save operation does not remove the existing storage from a module, and if the module is restarted, it will be in the same state as before the dump. The closest analogy to a true unmount would be to do a Dump followed by an Initialize.
 
-Also note that loading or initializing a disk module may take some seconds to complete. Under current versions of Mozilla Firefox and Apple Safari, this usually takes 3-4 seconds. Under Google Chrome, it usually takes 20-30 seconds per module.
+Also note that loading or initializing a disk module may take some seconds to complete. Under current versions of Mozilla Firefox and Apple Safari, this usually takes 3-4 seconds. Under Google Chrome, it often takes 20-30 seconds per module.
 
 
 ## Recovering from Disk System Hangs
@@ -111,7 +113,7 @@ This technique will release any hung disk I/O operation and reset the disk check
 
 ## 1620 Disk Software
 
-The 1311 could be used without an operating system, but most 1620 sites with disk used a simple batch job control system known as Monitor. This had two versions, Monitor I, and an enhanced version, Monitor II.
+The 1311 could be used without an operating system, but most 1620 sites with disk used a simple batch job control system known as Monitor. This had two versions, Monitor I, and an enhanced version, Monitor II for the 1620 Model-2.
 
 Monitor provided three primary facilities:
 
@@ -129,30 +131,40 @@ Monitor and its associated applications easily fit on one disk pack with plenty 
 
 Monitor was generally distributed to 1620 sites and loaded from a large (more than 5000 card) deck, or even more tryingly, from paper tape. The 1620 Jr. project at the Computer History Museum has recovered the Monitor I build deck from the Maniotes collection.
 
-A more convenient approach to loading Monitor I, though, is to download a zipped disk image file from the project hosting site and load it to the disk by means of the **START/STOP** button on one of the disk modules. There are two versions of the disk image, differing only in the library routines used by FORTRAN-IID:
+A more convenient approach to loading Monitor I, though, is to download a zipped disk image file from the project hosting site, unzip the file, and then load the unzipped image to a disk module by clicking the module's **START/STOP** button and selecting the image file. There are two versions of the Monitor I disk image, differing only in the library routines used by FORTRAN II-D:
 
   * [Disk Image for systems with hardware floating point](https://www.phkimpel.us/IBM-1620/software/monitor/1620-Monitor-I-Image.zip)
   * [Disk Image for systems without hardware floating point](https://www.phkimpel.us/IBM-1620/software/monitor/1620-Monitor-I-No-FP-Image.zip)
 
 Both versions require the 1443 printer to be part of the system configuration. Copies of these files are also in the project repository under the [software/monitor directory](https://github.com/pkimpel/retro-1620/tree/main/software/monitor).
 
-Once Monitor I is loaded to disk, it can be booted into memory by a 1620 Model 2 system using this sequence of digits from the typewriter or a punched card:
+Once Monitor I is loaded to disk, it can be booted into memory by a 1620 Model 2 system loading and executing this sequence of digits from the typewriter or a punched card:
 ```
 34000480070136000480070260000365100060024025100911963611300102
 ```
 
-For additional information on Monitor, SPS-IID, and FORTRAN-IID, see the collection of 1620 documents at [bitsavers.org](http://bitsavers.org/pdf/ibm/1620/) and especially the [Monitor-related documents](http://bitsavers.org/pdf/ibm/1620/monitor/).
+Note that Monitor I will not function properly on a Model 2 system (including retro-1620) that has indirect addressing disabled, or index registers enabled and either band 1 or 2 selected. The problem is that (a) Monitor I requires indirect addressing and (b) it allows some of its instructions to have flags over the middle address digits, which indicate to a Model 2 that the address should be indexed, something Monitor I would not intend to happen. A 1620 Model 2 powers on with indirect addressing enabled no index register band selected, so as long as programs running under Monitor I do not exit with one of the bands selected, any flags over address digits will not affect Monitor I's operation.
+
+If a program terminates or is aborted with indirect addressing disabled or an index register band enabled, you will probably see `MOD ERR` messages on the Typewriter. You can disable index registers by pressing **INSERT** on the Control Panel or Typewriter and entering this sequence on the Typewriter keyboard:
+```
+60000120000048 [Release/Start]
+```
+You can enable indirect addressing by pressing **INSERT** and entering this sequence:
+```
+60000120000948 [Release/Start]
+
+For additional information on Monitor, SPS II-D, and FORTRAN II-D, see the collection of 1620 documents at [bitsavers.org](http://bitsavers.org/pdf/ibm/1620/) and especially the [Monitor-related documents](http://bitsavers.org/pdf/ibm/1620/monitor/).
 
 
 ## Format of Disk Image Files
 
-A disk image file is an ordinary ASCII line-delimited text file. The lines in the file may delimited by carriage-return/line-feed (Windows convention), line-feed only (Unix convention), or carriage-return only.
+A disk image file is an ordinary ASCII line-delimited text file, formatted as a limited type of CSV (Comma-Separated Value) file. The lines in the file may be delimited by carriage-return/line-feed (Windows convention), line-feed only (Unix convention), or carriage-return only.
 
 Each sector on the disk is represented in the text file as one line with two fields separated by a comma:
 
   1. The decimal sector key in the range 00000-19999. Leading zeroes need not be present in the values. This is the physical location of the sector on the disk pack, _not the sector address_. They are usually the same, but need not be.
 
-  2. 105 digits of sector content. The first five digits are the sector address, followed by 100 digits of sector data. If there are fewer than 105 digits, the sector is padded with zeroes; if there are more than 105 digits, the extraneous ones are ignored. If the first digit of the sector address is flagged, that sector will be read-only.
+  2. 105 digits of sector content. The first five digits are the sector address, followed by 100 digits of sector data. If there are fewer than 105 digits, the sector is padded with zeroes; if there are more than 105 digits, the extraneous ones at the end are ignored. If the first digit of the sector address is flagged, that sector will be read-only.
 
 Blank lines are not permitted in the file. Neither field on a line may be enclosed in quotes. A double-quote (`"`), representing a flagged Group Mark (hex F digit), may validly occur in the sector data. A brief example of the format, for sectors 05000-05005, is this:
 
@@ -166,7 +178,7 @@ Blank lines are not permitted in the file. Neither field on a line may be enclos
 ```
 
 The sector keys must be numeric, in the range 0-19999, and in
-monotonically-ascending order. They do not need to be incremental, however -- you can use this format to load only a portion of the disk pack. Only the sectors that have keys in the image file will be overwritten on the pack.
+monotonically-ascending order. They do not need to be incremental, however &ndash; you can use this format to load only a portion of the disk pack. Only the sectors that have keys in the image file will be overwritten on the pack.
 
 The sector data uses the same codes as are output by the Card Punch, except that numeric blank is represented as "@":
 
@@ -177,6 +189,6 @@ The sector data uses the same codes as are output by the Card Punch, except that
     flagged:     ] J K L M N O P Q R ! $ - ? ? "
 ```
 
-During a load of an image file to a disk module, "?" codes (resulting from the output of hex D and E digits) will be stored as unflagged hex D.
+During a load of an image file to a disk module, `?` codes (resulting from the output of hex D and E digits) will be stored as unflagged hex D.
 
-No other character codes are allowed. If any others are present, the image will be rejected and the existing storage will be left as before.
+No other character codes are allowed. If any others are present, the image will be rejected and the existing storage will be unaffected.
