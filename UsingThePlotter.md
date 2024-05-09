@@ -12,7 +12,9 @@ The plotter was a fairly dumb device. It simply moved the pen one step at a time
 
 The 1620 sent commands to the plotter as single digits, `1`-`8` for stepping in a horizontal, vertical, or diagonal direction, `0` for pen down, and `9` for pen up. See the _[IBM 1627 Plotter](http://bitsavers.org/pdf/ibm/1130/A26-5710-0_1627_Plotter.pdf)_ manual for diagrams of the plotter and descriptions of its commands.
 
-The plotter attached to the 1620 through the paper-tape punch channel. A system could have a plotter or a paper-tape punch, but not both at the same time. The plotter connected to the channel through the IBM 1626 control unit, which converted paper-tape codes coming from the 1620 into control signals for the plotter.
+The plotter attached to the 1620 through the paper-tape punch channel. The plotter connected to the channel through the IBM 1626 control unit, which converted paper-tape codes coming from the 1620 into control signals for the plotter.
+
+A system could have a plotter or a paper-tape punch, but not both at the same time. The emulator's configuration window enforces this restriction.
 
 The window for the plotter in the emulator looks like this:
 

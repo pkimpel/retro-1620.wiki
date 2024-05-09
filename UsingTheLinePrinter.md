@@ -34,7 +34,7 @@ Across the top of the printer window are a set of status lamps and controls.
 
 **READY** -- This lamp is lit when the printer is ready to print. The printer initializes in the ready state. The ready state is normally controlled by the **START** and **STOP** buttons.
 
-**END OF FORM** -- This lamp is lit when the printer is "out of paper." See the discussion on the paper supply meter bar below and "[Additional Printer Options](#additional-printer-options)" for more information.
+**END OF FORM** -- This lamp is lit when the printer is "out of paper." See the discussion on the paper supply meter bar below and "[Capturing Printer Output](#capturing-printer-output)" for more information.
 
 **PRINT CHECK** -- This lamp is lit when the printer buffer receives a character code from the 1620 that either has incorrect parity or is not supported by the type bar. A print check sets the Printer Check indicator (25) in the 1620 processor, but the printer stays in the ready state. The Print Check condition stays in effect until the indicator is cleared by execution of a BI/BNI instruction for that indicator, clicking the **RESET** button on the 1620 Control Panel, or clicking the **RESET** button on the printer window.
 
@@ -52,7 +52,7 @@ The buttons on the right side of the window control the printer's operation:
 
 Below the lamps and buttons is a meter bar showing the paper supply remaining in the printer. The printer initializes with a supply of 150,000 lines, which is approximately equivalent to a case of the fan-fold forms used with the printer. The meter bar will diminish towards the left as lines are printed. Once the paper supply is exhausted, the printer will become not-ready and the **END OF FORM** lamp will be lit.
 
-The end-of-form condition can be reset by "emptying the stacker" as described below under "[Additional Printer Options](#additional-printer-options)."
+The end-of-form condition can be reset by "emptying the stacker" as described below under "[Capturing Printer Output](#capturing-printer-output)."
 
 
 ## Printer Output
@@ -64,17 +64,17 @@ The 1443 supported a capability that was common among line printers of its era -
 The emulator supports this capability in the print area. Printing on the same line of the paper more than once (termed "overprinting" or "overstriking") will overlay the characters on the same line. If the overprinted characters are different, that portion of the line may not be legible, but if any of the characters are the same, the emulator will format them in a bold font. Overprinting more than once does not enhance the boldface effect.
 
 
-## Additional Printer Options
+## Capturing Printer Output
 
-Clicking the three-bar ("hamburger") menu icon in the upper-right of the paper area will open a small panel on top of that icon with options for preserving the output, emptying the output stacker, toggling green-bar formatting, and specifying carriage control:
+Clicking the three-bar ("hamburger") menu icon in the upper-right of the paper area will open a small panel on top of that icon with options for capturing the output, emptying the output stacker, toggling green-bar formatting, and specifying carriage control:
 
 ![1620 Line Printer Menu](images/LinePrinter-Menu.png)
 
 **Extract** &ndash; Opens a temporary window and copies the contents of the paper area to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you save directly from the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
 
-**Print** &ndash; Opens a standard print dialog to print the contents of the paper area to a local device. Most modern browsers will also have an option to print to a PDF file. This button is active only when the **READY** lamp is off.
+**Print** &ndash; Opens a standard print dialog to print the contents of the paper area to a local device. Most modern browsers also have an option to print to a PDF file. This button is active only when the **READY** lamp is off.
 
-**Save** &ndash; Opens a standard save-file dialog to save the contents of the print as a text file on your local system. This button is active only when the **READY** lamp is off. The dialog provides a default name, which you can change before saving. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
+**Save** &ndash; Opens a standard save-file dialog to save the contents of the print area as a text file to your local system. This button is active only when the **READY** lamp is off. The dialog provides a default name, which you can change before saving. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
 
 **Clear** &ndash; Clears the paper area and closes the panel. That performs the equivalent of "unloading the output stacker" on a real printer. This button is active only when the **READY** lamp is off. If the **END OF FORM** lamp is lit, clearing the paper area will turn that lamp off and allow the printer to become ready again.
 

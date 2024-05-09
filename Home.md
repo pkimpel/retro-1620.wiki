@@ -14,6 +14,7 @@ Click on a link below or select from the table of contents to the right to show 
       * [[Using the Card Punch|UsingTheCardPunch]]
       * [[Using the Line Printer|UsingTheLinePrinter]]
       * [[Using the Paper Tape Reader|UsingThePaperTapeReader]]
+      * [[Using the Paper Tape Punch|UsingThePaperTapePunch]]
       * [[Using the Plotter|UsingThePlotter]]
       * [[Using the Disk Drive|UsingTheDiskDrive]]
 
