@@ -151,7 +151,7 @@ The diagnostic features are controlled by a small panel that is opened by double
 
 ![1620 Diagnostic Options Dialog Box](images/Debug-Options-Panel.png)
 
-The panel can be closed at any time by clicking its **Close** button. Some of the features described below will close the panel automatically when they are activated.
+The panel can be closed at any time by clicking its **Close Panel** button. Some of the features described below will close the panel automatically when they are activated.
 
 
 ### Address Register Debug View Panel
@@ -196,11 +196,35 @@ A load begins by clearing all of memory to zeroes. If the load is successful, th
 Whether any errors occurred or not, the IR-1 register will be set to zero, and a system reset will take place as if the **RESET** button on the Control Panel had been clicked. No other registers or gates will be affected by the load process. You can press the **START** button if appropriate to start executing the image at address 0, or use the **INSERT** button to enter a branch (49) instruction to start execution of the image at a specified location.
 
 
-#### Dumping a CMEM File
+#### Viewing Memory in CMEM Format
 
-To format the current contents of core memory as a CMEM file, click the **Dump** button on the Debug Options panel. A dump may take place at any time, even while the system is running.
+To format and view the current contents of core memory in CMEM format, click the **View CMEM Dump** button on the Debug Options panel. This dump may take place at any time, even while the system is running.
 
 The emulator will open a temporary window, format the CMEM data into it, and close the Debug Options panel automatically. From the temporary window you can copy, save, or print the data on your local system as desired. When finished with the temporary window, simply close it.
+
+In addition to formatting the contents of memory as hexadecimal CMEM digits, the dump will format the digit pairs on a line as their alphanumeric equivalents and display them to the right of the digits, separated by a `//` comment delimiter. The digit pairs are converted to ASCII glyphs in the same manner as for the [[Card Punch|UsingTheCardPunch#capturing-punch-output-and-unloading-the-stacker]]. Digit pairs not having an ASCII equivalent shown as underscores, <code>&#x5F</code>.
+
+A sample of the CMEM format is shown below. Contiguous whole lines of zero digits are replaced by a blank line.
+```
+11980:  1  1  1  1  0 10  0  4  7 10   0  2  3  1  A 10  0  6  7 10   // __ )0____0
+12000:  0  4  3  1  A 10  7  9 13 10   0  0 12  2  A 10  9  5 13 10   // )__9_ ____
+12020:  1  6 12  2  A  0  0  0  0  0   0  0  0  0  0  0  0  0  0  0   // ___
+
+12180:  0  0  0  0  0 10  1 10  0  4   2  2 10  2 10  0  4  0  2 10   //    +)__ _-
+12200:  3 10  1  2  6  2 10  4 10  1   4  2  2  0  0  0  0  0  0  0   // __S)_B-
+
+12800:  0  0  0  0  0  0  0  0  0  0   0  0  0  0  0  0  2  6  1  0   //         ^+
+12820:  1  1  1  0  0  7  6  7  2  5   0  0  5  5  1  0  0  7  6  7   // _+_X_ N+_X
+12840:  4  9  1  0  0  4  4 15  9  5   5  4  4  5  4  6  2  6  3 10   // I+)E_MEF^_
+12860:  0  4  2  1 15  9  5  5  4  4   5  4  4  9  5  5 10  0  4  0   // )/RNDMIN _
+```
+
+
+#### Saving Memory as a CMEM File
+
+To save the current contents of memory as a CMEM file, click the **Save CMEM File** button on the Debug Options panel.  This dump may take place at any time, even while the system is running.
+
+The emulator will convert the contents of memory to CMEM format as described for viewing memory in CMEM format above, and open a standard save-file dialog to save the CMEM data as an ASCII text file to your local system. The dialog provides a default name, which you can change before saving. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
 
 #### Format of a CMEM File.
 
@@ -215,17 +239,43 @@ A CMEM file is an ordinary ASCII text file. Lines in the file are processed as f
     * `*tabs` &ndash; this is followed by a comma- or space-delimited list of 1-relative tab stop positions that are to be loaded into the Typewriter.
   * Any other lines are considered to be an error and are ignored.
 
-The portion of a data line after the colon consists of a sequence of one- or two-digit hexadecimal numbers separated by one or more spaces. If the number has two digits, the first digit must be a zero or 1, and represents the flag bit for the digit. The second or only digit must have the case-insensitive value 0-9, A, C, or F, unless the `*invalid` setting has been specified, in which case hexadecimal values B, D, and E are also accepted. A `/` anywhere in the data line causes the rest of the line to be ignored.
 
 Thus, a typical data line might look like this, which will load addresses 900-919 with the digit values after the colon:
 ```
 00900:  0  1  0  8  4  0  0  9  1 14   0  1  0  8  4  0  0 19 12 14
 ```
 
-When loading a CMEM file, retro-1620 ignores leading and trailing spaces in the lines.
+When loading a CMEM file, retro-1620 ignores leading and trailing spaces in the lines. The portion of a data line after the colon consists of a sequence of one- or two-digit hexadecimal numbers separated by one or more spaces. If the number has two digits, the first digit must be a zero or 1, and represents the flag bit for the digit. The second or only digit must have the case-insensitive value 0-9, A, C, or F, unless the `*invalid` setting has been specified, in which case hexadecimal values B, D, and E are also accepted. A `/` anywhere in the data line causes the rest of the line to be ignored.
 
 When dumping a CMEM file, retro-1620 includes comment lines at the beginning with the date, time, selected register settings, and other system state. This allows the CMEM dump to serve as a basic system memory dump.
 
 The dump also suppresses contiguous lines containing only zeroes, replacing each such run of lines with a single blank line. Since memory is cleared at the beginning of a CMEM load, suppressing these zero lines generally allows the dump file to be smaller.
 
 The retro-1620 dump does not include either `*invalid` or `*tabs` settings lines, but may include hexadecimal B, D, or E digits if they are present in memory.
+
+
+### Viewing Memory in MemDump Format
+
+As an alternative to viewing the current contents of core memory in CMEM format, you can view it in "MemDump" format by clicking the **View MemDump** button on the Debug Options panel. You may find this format more convenient for vizualizing the contents of memory and for debugging. As with the other diagnostic dumps, this dump may take place at any time, even while the system is running.
+
+The emulator will open a temporary window, format the dump into it, and close the Debug Options panel automatically. From the temporary window you can copy, save, or print the data on your local system as desired. When finished with the temporary window, simply close it.
+
+The dump is formatted in groups of 50 digits as two lines per group. The first line has underscore characters, <code>&#x5F</code>, representing flag bits for the respective digits below them on the second line. Following the digits on the second line and a `//` comment delimiter, the digit pairs are translated to their alphanumeric equivalents. The digit pairs are converted to ASCII glyphs in the same manner as for the [[Card Punch|UsingTheCardPunch#capturing-punch-output-and-unloading-the-stacker]]. Digit pairs not having an ASCII equivalent shown as underscores.
+
+A sample of the MemDump format is shown below. Contiguous whole lines of zero digits are replaced by a pair of blank lines.
+```
+                                  _
+04000: 96603983470404401200160396600000490409200000460406   // ____G))__ _.__  I)_-  F)_
+
+04050: 80010039040810010047040920030048707176000A46039840   // __ _)_+_ G)_-. H016 |F.__
+
+04100: 0200490427200000630A000000000000000000000000000000   // _ I)_-  T|
+
+
+                                    _   _           _
+04250: 00000000000000000000001610100042953904117101004904   //            _++ B__)_1_ I)
+
+04300: 3560000000000000000000000000000000000000435128A000   // __                  CJ__
+        _               _         _
+04350: 0968A031043320434314043340096847044280120049044760   // _Y__)=-CC*)=__YG)B__ I)G_
+```

@@ -8,7 +8,7 @@ A 1620 system could support up to four 1311 drive units, termed "modules." Modul
 
 The drives spun at 1500 RPM, yielding an average sector access time within a cylinder of 22ms. Moving the access arm, termed a "seek,"  was a separate operation, and took 75-392ms depending on the starting and ending cylinder numbers. A seek always returned the arm to its home position before moving out to the new cylinder number.
 
-For more information on the 1311, see the [IBM 1311 Disk Storage Drive](http://bitsavers.org/pdf/ibm/dasd/1311/A26-5991-0_IBM_1311_Disk_Storage_Drive.pdf) manual.
+For more information on the 1311, see the _[IBM 1311 Disk Storage Drive](http://bitsavers.org/pdf/ibm/dasd/1311/A26-5991-0_IBM_1311_Disk_Storage_Drive.pdf) manual_.
 
 The window for the disk subsystem in the emulator looks like this:
 
