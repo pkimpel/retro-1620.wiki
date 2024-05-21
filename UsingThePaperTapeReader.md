@@ -12,7 +12,7 @@ The 1621 could read 150 tape frames (characters) per second, and unlike some pap
 ```
 E X 0 C 8 4 2 1
 ```
-where `E` is the EOL or end-of-record punch and `C` ("check") is a punch that maintains odd parity for the frame. Smaller sprocket-feed holes were present between the `8` and `4` punches. A special punch pattern, X0C8421, termed "tape-feed," is ignored by the reader during numeric and alphanumeric reads. Tape-feed frames are not transferred to memory. In retro-1620, frames with no punches (i.e., zero bytes) are also treated as tape-feed.
+where `E` is the EOL or end-of-record punch and `C` ("check") is a punch that maintains odd parity for the frame. Smaller sprocket-feed holes were present between the `8` and `4` punches. A special punch pattern, X0C8421, termed "tape-feed," is ignored by the reader during numeric and alphanumeric reads. Tape-feed frames are not transferred to memory. In retro-1620, frames with no punches (i.e., zero bytes) are invalid and will cause a RD CHK error when read.
 
 To use the retro-1621 paper tape reader, you load tape image files into the reader's internal buffer, analogous to mounting a reel or strip of tape in a physical reader. You then execute Read Numerically (op code 36, Q8/Q9=02), Read Alphanumerically (op code 37, Q8/Q9=02), or Read Binary Paper Tape (op code 37, Q8/Q9=32) commands. Any unread data in the internal buffer is lost when the emulator is powered off.
 
@@ -86,7 +86,6 @@ The following codes not shown in the image above are also recognized by retro-16
 
 |Hole Pattern|Displayed as|Stored as|Notes|
 |------------|------------|---------|-----|
-|(no holes)  |<code>&#x5F;</code>|(n/a)|alternate tape-feed, not stored|
 |X           |`]`         |CF1      |flagged 0, numeric read only|
 |0C842       |`^`         |2:C42    |"special," alphanumeric read only|
 |C84         |`@`         |C84      |numeric blank, numeric read only|
@@ -107,7 +106,7 @@ The following table shows the substitution characters recognized by retro-1620 i
 |`"`  |X8421       |flagged group mark|
 |`_`  |X0C8421     |tape-feed code|
 
-All lower-case letters in an ASCII image file are treated as their upper-case equivalents. Spaces in the file are significant when reading in alphanumeric reading mode and are interpreted as a frame having only an C punch. Spaces are treated as tape-feed frames during numeric and binary reading modes. There are no ASCII equivalents for the alternate flagged record mark (X0C82) or alternate tape-feed code (no holes).
+All lower-case letters in an ASCII image file are treated as their upper-case equivalents. Spaces in the file are significant when reading in alphanumeric reading mode and are interpreted as a frame having only a C punch. Spaces are treated as zeroes when read in the numeric reading mode and as a frame with only a C punch when read in the binary reading mode. There is no ASCII equivalent for the alternate flagged record mark (X0C82).
 
 Once files of either format are loaded into the reader's internal buffer, their identity as separate files is lost. The reader sees the buffer as just one long strip of tape.
 
