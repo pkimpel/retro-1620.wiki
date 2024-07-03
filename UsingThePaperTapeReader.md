@@ -14,7 +14,7 @@ E X 0 C 8 4 2 1
 ```
 where `E` is the EOL or end-of-record punch and `C` ("check") is a punch that maintains odd parity for the frame. Smaller sprocket-feed holes were present between the `8` and `4` punches. A special punch pattern, X0C8421, termed "tape-feed," is ignored by the reader during numeric and alphanumeric reads. Tape-feed frames are not transferred to memory. In retro-1620, frames with no punches (i.e., zero bytes) are invalid and will cause a RD CHK error when read.
 
-To use the retro-1621 paper tape reader, you load tape image files into the reader's internal buffer, analogous to mounting a reel or strip of tape in a physical reader. You then execute Read Numerically (op code 36, Q8/Q9=02), Read Alphanumerically (op code 37, Q8/Q9=02), or Read Binary Paper Tape (op code 37, Q8/Q9=32) commands. Any unread data in the internal buffer is lost when the emulator is powered off.
+To use the retro-1621 paper tape reader, you load tape image files into the reader's internal buffer, analogous to mounting a reel or strip of tape in a physical reader. You then execute Read Numerically (op code 36, Q8/Q9=03), Read Alphanumerically (op code 37, Q8/Q9=03), or Read Binary Paper Tape (op code 37, Q8/Q9=33) commands. Any unread data in the internal buffer is lost when the emulator is powered off.
 
 Image files have two formats:
 
@@ -46,7 +46,7 @@ The window has the following controls and displays:
   * If the box is not ticked, files will be interpreted as having the Binary format.
   * The emulator always initializes with this check box not ticked.
 
-**Browse...** or **Select File...** &ndash; clicking this button will open a standard file-picker dialog to select tape image files for loading into the reader's internal buffer. You can select a single file or multiple files at a time, but when selecting multiple files the order in which the files will be placed in the internal buffer varies by browser and operating system. If the order in which image files are to be read is important, you should load them one at a time. If multiple image files are selected in the file picker, all of them will be loaded as the format indicated by the check box above.
+**Browse...** or **Select File...** &ndash; clicking this button will open a standard file-picker dialog to select tape image files for loading into the reader's internal buffer. You can select a single file or multiple files at a time, but when selecting multiple files, the order in which the files will be placed in the internal buffer varies by browser and operating system. If the order in which image files are to be read is important, you should load them one at a time. If multiple image files are selected in the file picker, all of them will be loaded as the format indicated by the check box above.
 
 Additional files can be loaded at any time the reader does not have a read operation in progress. The button is disabled and grayed-out while a read is taking place. For most modern browsers, the practical limit for the amount of data that can be stored in the input buffer is at least multiple megabytes.
 
@@ -60,7 +60,7 @@ If the buffer has unread data, an alert will be displayed to confirm that you wa
 
 **(Tape View)** &ndash; below the buffer-status meter bar is a white area that will show the frames most recently read from the buffer, as if you were watching the tape pass by. Characters enter the right side of the area, shift to the left as additional frames are read, and are discarded when they reach the left side. The last frame read is on the far right. This area is also cleared by the **NON PROC RNOUT** switch.
 
-This display is useful to see where you are in the progress of reading, or to spot invalid characters if a frame has caused a read check and halted the reader. An EOL frame is shown as `<` but is stored in memory as a Record Mark. Tape-feed frames are shown as an underscore, <code>&#x5F</code>, but not stored by numeric or alphanumeric read operations. Frames that do not translate to an ASCII-equivalent character are shown as a middle-dot, <code>&#x00B7;</code>.
+This display is useful to see where you are in the progress of reading, or to spot invalid characters if a frame has caused a read check and halted the reader. An EOL frame is shown as `<` but is stored in memory as a Record Mark. Tape-feed frames are shown as an underscore, <code>&#x5F;</code>, but not stored by numeric or alphanumeric read operations. Frames that do not translate to an ASCII-equivalent character are shown as a middle-dot, <code>&#x00B7;</code>.
 
 
 ## Controlling the Reader
@@ -86,12 +86,17 @@ The following codes not shown in the image above are also recognized by retro-16
 
 |Hole Pattern|Displayed as|Stored as|Notes|
 |------------|------------|---------|-----|
-|X           |`]`         |CF1      |flagged 0, numeric read only|
-|0C842       |`^`         |2:C42    |"special," alphanumeric read only|
+|842         |`#`         |(error)  |End Card 1 code (ASCII DC1)|
 |C84         |`@`         |C84      |numeric blank, numeric read only|
+|0C842       |`^`         |2:C42    |"special," alphanumeric read only|
+|X           |`]`         |CF1      |flagged 0, numeric read only|
 |X82         |`!`         |C41:C82, F82|flagged record mark|
+|XC841       |`]`         |CF1      |alternate flagged zero, numeric read only|
+|XC842       |`%`         |(error)  |Carriage Return (ASCII CR)|
 |X0C82       |`!`         |C41:C82, F82|alternate flagged record mark|
 |X8421       |`"`         |C41:C8421, F8421|flagged group mark|
+
+Note that the IBM documentation does not mention the 842 and XC842 codes, but Clarence Germain's book, "Programming the IBM 1620, Second Edition" (Prentice-Hall, 1965), page 32, mentions that reading either code numerically will cause an MBR check.
 
 ASCII tape image files are ordinary text files. Each line in the file represents one tape record. The line delimiter acts as an EOL frame. Lines may be delimited by line feed (ASCII hex 0A, Unix/Linux convention), carriage-return/line-feed (ASCII hex 0D0A, Windows convention), or carriage-return only (ASCII hex 0D).
 
@@ -99,7 +104,7 @@ The following table shows the substitution characters recognized by retro-1620 i
 
 |ASCII|Hole Pattern|Notes|
 |-----|------------|-----|
-|`]`  |X           |flagged 0, numeric read only|
+|`]`  |X, XC841    |flagged 0, numeric read only|
 |<code>&#x7C;</code>|082 |record mark|
 |`!`  |X82         |flagged record mark|
 |`}`  |08421       |group mark|
