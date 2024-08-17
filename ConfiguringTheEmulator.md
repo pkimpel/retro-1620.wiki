@@ -20,6 +20,8 @@ This window has areas for selection of global system properties and input/output
 
 The **DEFAULTS** button will discard the current configuration and replace it with the default one described in the next section.
 
+The **CONFIGURATION EXPORT/IMPORT** button will open a panel over the window to all you to save the current system configuration (optionally including disk drive images) to a file and later restore that file to the same or a different workstation. See the section "[Exporting and Importing Configurations](exporting-and-importing-configurations)" below for details.
+
 
 ## Persisting the Configuration
 
@@ -101,6 +103,16 @@ The 1620 line printer has these settings:
 The window displays the current carriage control tape configuration, but this is set on the printer's window after the emulator initializes. It defaults to a carriage tape of infinite length (i.e., no channel 9 or 12 punches to designate end-of-page) and all channel skips acting as a skip to top-of-form. For details on preparing and loading a carriage control tape, see [Using the Line Printer](UsingTheLinePrinter).
 
 
+### 1621 Paper Tape Reader
+
+The only setting for the paper tape reader is to include or exclude the device from the configuration.
+
+
+### 1624 Paper Tape Punch
+
+The only setting for the paper tape punch is to include or exclude the device from the configuration. Note, however, that the punch and the 1627 plotter use the same connection to the CPU, so only one of them can be included in the configuration at a time. When the plotter is enabled, the option to enable the paper tape punch is disabled, and the plotter must be disabled before the punch can be enabled.
+
+
 ### 1627 Plotter
 
 The 1620 plotter has these settings:
@@ -109,6 +121,8 @@ The 1620 plotter has these settings:
   * **Model 1: 11-inch carriage** includes the unit in the configuration.
 
 The plotter has an option to scale the plot. The default 50% setting draws two plotter steps per screen pixel. The 100% setting draws one plotter step per pixel, but this causes the plotter window to be almost twice as wide on the screen as compared to the 50% setting, unless the **Persistent Window Positions** option described above is selected, in which case the window's retained size will be used. See the [Using the Plotter](UsingThePlotter) wiki page for more information on plot orientation and scaling.
+
+As mentioned above for the paper tape punch, the plotter and punch cannot be included in the configuration at the same time. When the punch is enabled, the option to enable the plotter is disabled, and the punch must be disabled before the plotter can be enabled.
 
 
 ### 1311 Disk
@@ -124,6 +138,37 @@ All three check boxes must be ticked in order for the module to be usable by the
 The **Image** setting on the window shows the name of the disk pack image file last loaded to the module. If the module was initialized via the disk control panel, this will read `(initialized)`.
 
 For details, see [Using the Disk Drive](UsingTheDiskDrive). Note that enabling index registers can cause problems in the Monitor I operating system due to the way that Monitor I was not careful about allowing flags in address digits. You may wish to disable index registers when using Monitor I.
+
+
+## Exporting and Importing Configurations
+
+The System Configuration window allows you to export a complete definition of the emulator's current configuration, optionally including the data for the disk units, to a file on your local workstation. You can use this as a backup for your emulator instance, or to maintain multiple configurations and switch among them, or to transfer a copy of your configuration to another web browser or workstation.
+
+To access this feature, click the **CONFIGURATION EXPORT/IMPORT** button in the upper-right corner of the window. This will open a panel on top of the window:
+
+![retro-1620 Configuration Export/Import Panel](images/System-Configuration-Export-Import.png)
+
+The system configuration is formatted as a JSON (JavaScript Object Notation)[https://www.json.org/json-en.html] file. You can export the configuration as a JSON text file, or you can export it as a compressed zip file that contains the JSON text file. Either type of file can be imported directly back into the emulator.
+
+If the check box at the top of the panel is ticked, the export will include disk images for all disk units that exist in the configuration; otherwise the export will contain only the system configuration. If drives exist, their images will be exported, even if they are not started or not enabled. After a successful export, the Export/Import panel will close automatically.
+
+To export the configuration as JSON text, click the **Export as Text** button on the panel. To export a zip file, click the **Export as Zip** button. A configuration exported as text, without disk image data, is about 5KB in size. An export with one disk image is about 2.4MB and zips down to about 250KB. An export with two disk images is about 4.8MB and zips down to about 500KB.
+
+To import a configuration file, click the **Browse** or **Select Files** button (depends on the browser) on the panel and select the appropriate file, which must be have either a file name extension of `.json` or `.zip`. Selecting the file automatically starts the import, which will unzip the file internally if necessary. You will receive a confirmation alert asking if you want to replace the entire configuration. Disk images will be loaded/replaced only if:
+
+  * The check box at the top of the Export/Import panel is ticked.
+  * Disk drives exist in the configuration.
+  * Disk module _#n_ (_n_=0-3) exists in the configuration and a corresponding image for that module is present in the import file.
+
+Any errors in the export or import process will reported as alert pop-ups. Additional information on the export and import processes is written to the JavaScript console, which can be viewed by opening the browser's developer tools (F12 key in Firefox and Chrome). After a successful export, the Export/Import panel _and the System Configuration window_ will close automatically. The reason for closing the window is that it no longer shows the correct configuration. Simply reopen the window if you need to make further changes to the configuration.
+
+The JSON file has two main parts: The first is the `SystemConfig` object that represents the system configuration, and is always present. This is simply a copy of the data that the emulator persists in the browser.
+
+The second part, which is optional, is `DiskModule`. It will be present only if the check box at the top of the Export/Import panel is ticked and disk drives exist the configuration. If present, it is a two-dimensional array. The first dimension is indexed by the disk module number (0-3) and represents the data for one disk image. The second dimension is an array of strings, one string per disk sector.
+
+The exported JSON or zip files can have any name you wish, but within a zip file, the JSON file must have the name `retro-1620-Config.json`. When importing a zip file, the emulator will look for that specific name and only unzip that file. If a file with that name is not present in the zip file, the import will fail. Otherwise, there is nothing special about the zip file, and you can create the zip file from a JSON export file as long as the JSON file has the required name inside the zip file. Any other files within the zip file will be ignored by the import process.
+
+The export file is intended to be used only by the import mechanism. It is possible to edit the JSON file manually using an ordinary text editor, but we strongly recommend that you do not do so. The emulator depends on the configuration data having a certain format and its items having specific values. The import process does some limited validation of the data during import, but it is more in the nature of a sanity check than an attempt to validate the file. If you edit the file and mess something up, the best you can hope for is that the emulator will just ignore it. The worst you can expect is that the emulator won't run correctly, or possibly won't run at all.
 
 
 ## Multiple Display Window Positioning

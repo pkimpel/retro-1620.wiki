@@ -35,7 +35,7 @@ Clicking the "Exists" check box includes a module in the configuration. Includin
 
 The "Started" and "Enabled" check boxes echo the state of the **START/STOP** and **ENABLE** switches, respectively, on the disk control panel described in the next section. The state of those check boxes will determine the state of the switches when the emulator is initialized. In return, changing the state of the switches while the emulator is running will update the state of the check boxes in the configuration and persist across an emulator restart.
 
-The "Image" item is the last node of the disk image file name that was most recently loaded to the module's storage.
+The "Image" item is the last node of the disk image file name that was most recently loaded to the module's storage. A name of `(initialized)` indicates the module was initialized to all zero digits by the emulator, either when it first appeared in the configuration, or after clicking the **Initialize** button on the panel that appears when you click the **START/STOP** button, as discussed below.
 
 When a module is included in the configuration for the first time, the image file name will be blank and the module storage will be empty. The next time the emulator is initialized after a module is first included, the emulator will initialize the module's storage as described for the **Initialize** button in the next section. The module's **START/STOP** switch will not light and the module will not go ready until this initialization has completed, which may take up to 30 seconds per module. On subsequent emulator initializations the modules will become ready much more quickly.
 

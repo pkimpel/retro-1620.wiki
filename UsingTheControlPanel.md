@@ -160,7 +160,7 @@ The values of the 12 address registers can be viewed one at a time by selecting 
 
 Ticking the **Register Debug View** check box on the Debug Options panel will toggle the visibility of the Register Debug View panel, which will display immediately above the **AUTOMATIC**, **MANUAL**, and **CHECK STOP** lamps. This panel will show the decimal values of all 12 address registers, plus MAR and a register used for internal address manipulations, XBR. Viewing this panel could be useful when you are debugging a program or single-stepping with either of the **STOP** buttons.
 
-The panel can be open or closed from the Debug Options panel at any time. The visibility state of the panel is saved and restored across emulator restarts.
+The panel can be opened or closed from the Debug Options panel at any time. The visibility state of the panel is saved and restored across emulator restarts.
 
 
 ### Run Time Statistics Panel
