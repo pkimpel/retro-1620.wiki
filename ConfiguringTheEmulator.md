@@ -152,9 +152,9 @@ The system configuration is formatted as a JSON (JavaScript Object Notation)[htt
 
 If the check box at the top of the panel is ticked, the export will include disk images for all disk units that exist in the configuration; otherwise the export will contain only the system configuration. If drives exist, their images will be exported, even if they are not started or not enabled. After a successful export, the Export/Import panel will close automatically.
 
-To export the configuration as JSON text, click the **Export as Text** button on the panel. To export a zip file, click the **Export as Zip** button. A configuration exported as text, without disk image data, is about 5KB in size. An export with one disk image is about 2.4MB and zips down to about 250KB. An export with two disk images is about 4.8MB and zips down to about 500KB.
+To export the configuration as JSON text, click the **Export as JSON** button on the panel. To export a zip file, click the **Export as Zip** button. A configuration exported as text, without disk image data, is about 5KB in size. An export with one minimal disk image is about 2.4MB and zips down to about 250KB. An export with two such images is about 4.8MB and zips down to about 500KB.
 
-To import a configuration file, click the **Browse** or **Select Files** button (depends on the browser) on the panel and select the appropriate file, which must be have either a file name extension of `.json` or `.zip`. Selecting the file automatically starts the import, which will unzip the file internally if necessary. You will receive a confirmation alert asking if you want to replace the entire configuration. Disk images will be loaded/replaced only if:
+To import a configuration file, click the **Browse** or **Select Files** button (depends on the browser) on the panel and select the appropriate file, which must be have a file name extension of either `.json` or `.zip`. Selecting the file automatically starts the import, which will unzip the file internally if necessary. You will receive a confirmation alert asking if you want to replace the entire configuration. Disk images will be loaded/replaced only if:
 
   * The check box at the top of the Export/Import panel is ticked.
   * Disk drives exist in the configuration.
