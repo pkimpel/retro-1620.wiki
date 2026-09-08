@@ -23,24 +23,25 @@ The retro-1620 emulator must be run in a modern web browser, as we are taking ad
 
 You will need a reasonably powerful workstation for the browser. Emulation of the 1620 instructions requires very little, but update of the panels and I/O devices can be graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display, multiple displays, or both.
 
+### Mobile Devices
+
+Note that the emulator will not work properly in most mobile devices, including smart phones and tablets, as the browsers for those do not support multiple active windows or a continuously-active keyboard. The minimal system configuration _may_ run on tablets and smart phones, but you will need to use an external keyboard.
+
 ### Allowing Pop-up Windows
 
-By default, most modern browsers restrict the ability of a web page to open additional windows on the screen. The primary reason for this is to prevent advertisements from opening pop-up windows all over your screen. The retro-1620 emulator will open several pop-up windows, however, and for good reasons. It will not function properly if these windows are blocked from opening.
+By default, most modern browsers restrict the ability of a web page to open additional windows on the screen. The primary reason for this is to prevent advertisers from opening pop-up windows all over your screen. The retro-1620 emulator will open several pop-up windows, however. It will not function properly if these windows are blocked from opening.
 
-There are separate windows for the main Control Panel and for each of the configured I/O devices. Implementing these as separate windows supports variable configurations and allows you to move and overlap windows on the screen, which is especially important if you have a smaller screen. You can also minimize individual windows if you don't need to see them, and restore them later as necessary.
+There are separate windows for the main Control Panel and for each of the configured I/O devices. Implementing these as separate windows supports variable configurations and allows you to move and overlap windows on the screen, which is especially important if you have a smaller screen. It also allows you to take advantage of multiple screens. You can minimize individual windows if you don't need to see them, and restore them later as necessary.
 
-If windows do not open when you start the emulator, or you get an alert that windows are not opening, you will need to enable pop-ups for the domain from which the emulator is loaded. You should only need to do this once for a given browser on your workstation.
+If windows do not open when you start the emulator, or you get an alert that windows are not opening, you will need to enable pop-ups for the host from which the emulator is loaded. You should only need to do this once for a given host and browser on your workstation.
 
-Most browsers will allow you to completely disable pop-up window blocking, but allowing any page to open pop-ups by default is usually not a good idea. Most browsers will also allow you to selectively allow or disallow pop-ups based on the domain name from which the page originated. If you are using our hosting server, that domain name is `phkimpel.us`. If you are running the emulator from a local web server on your workstation, the domain is usually `localhost` or the loop-back IP address, `127.0.0.1`.
+Most browsers will allow you to completely disable pop-up window blocking, but allowing any page to open pop-ups by default is usually not a good idea. Most browsers will also allow you to selectively allow or disallow pop-ups based on the host name from which the page originated. If you are using our hosting server, that domain name is `www.phkimpel.us`. If you are running the emulator from a local web server on your workstation, the domain is usually `localhost` or the loop-back IP address, `127.0.0.1`.
 
   * In Google Chrome, open the Settings tab from the menu. On that tab, select "Privacy and Security" from its menu, then select "Site settings" from the list of options that displays. Scroll down the list of settings and click the entry for "Pop-ups and redirects." On the resulting display, under "Allowed to use pop-ups and redirects," you can add domain names in fully-qualified format, e.g., "https://www.phkimpel.us", including "www." if necessary.
   * In Mozilla Firefox, open the Settings tab from the menu. On that tab select "Privacy & Security" from the list on the left. On the right side of that tab, scroll down to "Permissions" and find the line for "Block pop-up windows." The check box on that line controls the global pop-up setting for the browser. If it is ticked, click the **Exceptions...** button to the right. That will open a dialog on which you can enter domain names and indicate they are allowed to open pop-ups.
   * In Microsoft Edge, open the "Settings" tab from the menu. On that tab, select "Cookies and site permissions" from its menu, and from the resulting list select "Pop-ups and redirects." On the view that opens you can add domain names that are allowed to open pop-ups, using the same format as for Chrome.
-  * In Apple Safari for OS X, go to the site where the emulator is hosted and display the home page, but don't start the emulator yet. Open the Safari Preferences panel and click on the "Websites" tab. In the list on the left of that tab select "Pop-up Windows." In the list on the right of that tab, under "Currently Open Websites," you should see the domain name for the emulator's site, probably with a setting of "Block and Notify." Change that to "Allow." The global setting for the browser is below that list: "When visiting other websites." You will normally want to set that to "Block and Notify."
+  * In Apple Safari for OS X, go to the site where the emulator is hosted and display the home page, but don't start the emulator yet. Open the Safari Preferences panel and click on the "Websites" tab. In the list on the left of that tab select "Pop-up Windows." In the list on the right of that tab, under "Currently Open Websites," you should see the host name for the emulator's site, probably with a setting of "Block and Notify." Change that to "Allow." The global setting for the browser is below that list: "When visiting other websites." You will normally want to set that to "Block and Notify."
 
-### Mobile Devices
-
-Note that the emulator will not work properly in most mobile devices, including smart phones and tablets, as the browsers for those do not support multiple active windows or a continuously-active keyboard.
 
 ## The Web Server
 
@@ -133,7 +134,7 @@ This section describes setting up and configuring a web server to host the retro
 
 ### Using Your Own Server
 
-You can run a web server on your local workstation and serve files from there, or you can access some other server remotely over the Internet.
+If you use your own web server, it can run on your local workstation and serve files from there, or you can access some other server remotely over the Internet.
 
 If you need a small, simple web server to host the emulator locally, we have had good success with **mongoose** (https://github.com/cesanta/mongoose). It can run on the same workstation as your browser to serve the emulator files using the loop-back port (localhost or 127.0.0.1). Versions are available that run under Windows, Linux, UNIX, and Mac OS. It is easy to set up. Under Windows, it can run either on demand as a user program or as a Windows Service.
 

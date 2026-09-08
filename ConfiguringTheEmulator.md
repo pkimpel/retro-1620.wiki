@@ -10,7 +10,7 @@ The emulator home page has a button below the picture of the 1620 system labeled
 
 ![retro-1620 Emulator Home page](images/retro-1620-Home-Page.png)
 
-Clicking that button opens a sub-window that shows the current system configuration and allows you to change it. The button is enabled -- and the configuration can be accessed -- only when the emulator is in a powered-down state. This is the state immediately after loading the home page into your browser or after double-clicking the **POWER** switch on the Control Panel to shut down the emulator.
+Clicking the button opens a sub-window that shows the current system configuration and allows you to change it. The button is enabled -- and the configuration can be accessed -- only when the emulator is in a powered-down state. This is the state immediately after loading the home page into your browser or after double-clicking the **POWER** switch on the Control Panel to shut down the emulator.
 
 The configuration sub-window is rather large, and will scroll on most displays. It looks similar to the following:
 
@@ -29,7 +29,7 @@ The configuration data for the emulator is saved using an HTML5 feature known as
 
 Data in Local Storage is subject to the browser's [same-origin policy](https://en.wikipedia.org/wiki/Same-origin_policy), meaning that separate copies of the data are maintained for each combination in the URL scheme (http/https), host name, and port number. Thus, if you are accessing the emulator on two different web sites, you will have a different copy of the configuration data for each one.
 
-The host name is taken literally. For example, you can access the emulator on the hosting site either at https://www.phkimpel.us/IBM-1620/ or at https://phkimpel.us/IBM-1620/. Both URLs will access the same physical files on the server, but those are different origins as far as the browser is concerned. In addition, Local Storage data is maintained differently by different browsers, so if you use the emulator with, say, both Firefox and Google Chrome, each browser will have separate Local Storage data.
+The host name is taken literally. For example, you can access the emulator on the hosting site either at https://www.phkimpel.us/IBM-1620/ or at https://phkimpel.us/IBM-1620/. Both URLs will access the same physical files on the server, but those are different origins as far as the browser is concerned. In addition, Local Storage data is maintained differently by different browsers, so if you use the emulator with, say, both Firefox and Google Chrome, each browser will have separate Local Storage data, and potentially a different emulator configuration.
 
 When you first run the emulator in your browser, the emulator will recognize that no configuration data is present, and will automatically create a default configuration for you. This is the same configuration established by the **DEFAULTS** button on the configuration page:
 
@@ -39,7 +39,7 @@ When you first run the emulator in your browser, the emulator will recognize tha
   * IBM 1622 card reader/punch
   * No line printer, disk devices, or other I/O devices.
 
-The following sections discuss the areas of the System Configuration window and how you use them to specify the set of peripherals to be included in your 1620 system.
+The following sections discuss the areas of the System Configuration window and how you use them to specify the set of options and peripherals to be included in your 1620 system.
 
 
 ## System Properties
@@ -54,9 +54,9 @@ This section discusses the emulator's global system properties.
 
 **Binary Capabilities** -- Ticking this check box will enable the binary instructions BBT, BMK, ORF, ANDF, EORF, CPLF, OTD, and DTO. When the box is unticked, these instructions are invalid and will cause a MAR check stop.
 
-**Persistent Window Positions** -- By default, the emulator will size and position its windows at locations on your primary (or only) workstation display as determined by the size of the display. Ticking this check box causes the emulator to remember each window's position and reinstate the windows in those positions the next time the emulator is initialized.
+**Persistent Window Positions** -- By default, the emulator will size and position its windows at locations on your primary (or only) workstation display automatically as determined by the size of the display. Ticking this check box causes the emulator to remember each window's position and reinstate the windows in those positions the next time the emulator is initialized.
 
-**Use Multi-Screen Positioning** -- This option is enabled only when the **Persistent Window Positions** check box is ticked. It is effective only when your local workstation has multiple displays and your browser supports the Window Management API. As of this writing, the standard for the API is in draft status and only Google Chrome supports it. As a result, the emulator's handling of multiple monitors is both browser-dependent and somewhat complex. See "[Multiple Display Window Positioning](#multiple-display-window-positioning)" below for details.
+**Use Multi-Screen Positioning** -- This option is enabled only when the **Persistent Window Positions** check box is ticked. It is effective only when your local workstation has multiple displays and your browser supports the Window Management API. As of this writing, the standard for the API is in draft status and only Google Chrome, Microsoft Edge, Opera, and some Android mobile browsers support it. As a result, the emulator's handling of multiple monitors is both browser-dependent and somewhat complex. See "[Multiple Display Window Positioning](#multiple-display-window-positioning)" below for details.
 
 
 ## Input/Output Devices
@@ -184,27 +184,27 @@ If both check boxes are unticked, the emulator uses its default automatic window
 
 If the **Persistent Window Positions** check box is ticked, the emulator will remember the size and location of each window across an emulator restart, but the way this works depends on whether your workstation has multiple display devices and whether your browser supports the Window Management API. The **Use Multi-Screen Positioning** check box is relevant only if (a) **Persistent Window Positions** is ticked, (b) your workstation has multiple display devices, and (c) your browser supports that API.
 
-As of this writing, only Google Chrome supports that API, the specification for which is still in draft status. Therefore, the following information and the emulator's behavior may change unexpectedly as standardization of the API proceeds. For now, the behavior can be described in two parts, one for Chrome and one for all other browsers.
+As of this writing, the standard for the API is in draft status and only Google Chrome, Microsoft Edge, Opera, and some Android mobile browsers support it. Therefore, the following information and the emulator's behavior may change unexpectedly as standardization of the API proceeds. For now, the behavior can be described in two parts, one for Chrome, Edge, and Opera, and one for all other browsers.
 
 The emulator maintains window position and size information for each of its windows under three "modes":
 
   * Auto -- this is the default, and is used when **Persistent Window Positions** is not ticked. Windows will be positioned and sized by the emulator. Any changes to window size or position will not be preserved across emulator restarts.
 
-  * Single -- this is enabled when **Persistent Window Positions** is ticked in the configuration and **Use Multi-Screen Positioning** is not. This causes the current window positions to be preserved when the emulator is powered off and then reinstated the next time the emulator initializes, but the way this works currently differs between Chrome and the other browsers, as discussed below.
+  * Single -- this is enabled when **Persistent Window Positions** is ticked in the configuration and **Use Multi-Screen Positioning** is not. This causes the current window positions to be preserved when the emulator is powered off and then reinstated the next time the emulator initializes, but the way this works currently differs between Chrome, Edge, Opera, and the other browsers, as discussed below.
 
   * Multiple -- enabled when **Persistent Window Positions** and **Use Multi-Screen Positioning** are ticked in the configuration, your workstation has multiple display devices, and the browser supports the Window Management API. This is intended to support multi-monitor configurations.
 
-The emulator persists window size and position information across emulator restarts separately for Single and Multiple modes, but not Auto mode. This allows you to maintain different window configurations for single- and multiple-display workstation configurations, e.g., a laptop that you use at your desk with one or more additional displays, but also standalone with only the laptop's screen.
+The emulator persists window size and position information across emulator restarts separately for Single and Multiple modes, but not for Auto mode. This allows you to maintain different window configurations for single- and multiple-display workstation configurations, e.g., a laptop that you use at your desk with one or more additional displays, but also standalone with only the laptop's screen.
 
 If neither check box is ticked, the browser will use "Auto" mode positioning. Windows will be positioned automatically. If you have multiple monitors, the windows should be placed on the same display as the main window.
 
 Ticking **Persistent Window Positions** will enable "Single" mode positioning. The sizes and positions of the windows will be saved when the emulator is powered off, and the emulator will attempt to restore the windows to those positions the next time it is started.
 
-  * Under Chrome, when the Multi-Screen box is not ticked, the windows will all be placed on a single display, regardless of how many displays are present. You can move windows to other displays, but they won't be restored there.
+  * Under Chrome, Edge, and Opera, when the Multi-Screen box is not ticked, the windows will all be placed on a single display, regardless of how many displays are present. You can move windows to other displays, but they won't be restored there.
 
   * Other browsers, however, will consider the multiple displays to be one contiguous space. Thus, you can move the windows to other displays, and those browsers will attempt to restore those windows to their former positions in the contiguous display space. If you later remove a display and restart the emulator, the browser will constrain the window positions to the newly available display space.
 
-Ticking **Use Multi-Screen Positioning** will attempt to use "Multiple" mode positioning by means of the Window Management API. At present, this is the only way for Chrome to be able to restore windows to multiple displays. This setting will only be effective if (a) the **Persistent Window Positions** check box is ticked, (b) the browser supports the API, and (c) the workstation currently has multiple displays. If all those conditions aren't met, the emulator ignores the Multi-Screen check box and reverts to either "Auto" or "Single" mode positioning, depending on the setting of the Persistent check box. At present, the Multi-Screen check box will be ignored for any browser other than Chrome.
+Ticking **Use Multi-Screen Positioning** will attempt to use "Multiple" mode positioning by means of the Window Management API. At present, this is the only way for Chrome and the others API-capable browsers to be able to restore windows to multiple displays. This setting will only be effective if (a) the **Persistent Window Positions** check box is ticked, (b) the browser supports the API, and (c) the workstation currently has multiple displays. If all those conditions aren't met, the emulator ignores the Multi-Screen check box and reverts to either "Auto" or "Single" mode positioning, depending on the setting of the Persistent check box. At present, the Multi-Screen check box will be ignored for any browser other than Chrome, Edge, or Opera.
 
 By default, Chrome is supposed to prompt for permission to use the Window Management API when you first try to use the API, but for some reason the prompt never appears. Instead, Chrome throws an exception. Since this is quite a new API, it's probably a bug.
 
@@ -225,4 +225,4 @@ You could also try this method, which may be quicker:
   1. At the command prompt, enter `await window.getScreenDetails()` and press Enter. A prompt should appear over the main window (make sure it's not covered by the Developer Tools window). Click the "Allow" button.
   1. Close Developer Tools.
 
-This window positioning scheme is a little complex, but is designed this way in an attempt to have sensible behavior when the workstation's display configuration changes. It also gives you the ability to opt out of using the Window Management API and having to worry about its permissions. You only need to give permission for the Window Management API once per origin from which you load the emulator, but some users may want to run in Single mode even if they're running Chrome and have multiple displays.
+This window positioning scheme is a little complex, but is designed this way in an attempt to have sensible behavior when the workstation's display configuration changes. It also gives you the ability to opt out of using the Window Management API and having to worry about its permissions. You only need to give permission for the Window Management API once per origin from which you load the emulator, but some users may want to run in Single mode even if they're running an API-capable browser and have multiple displays.

@@ -23,12 +23,12 @@ The panels in this section have numerous small round lamps that represent the st
 **INST & EXEC CYCLE** &ndash; the lamps in this panel indicate the various states the CPU goes through when fetching and executing instructions. Those with "I-" captions refer to the I-cycles, which fetch instructions from memory and prepare the CPU to execute them. The "E-" captions refer to the E-cycles, which execute instructions after they are fetch. The "IA-" captions refer to three states that control indirect addressing during the I-cycles. The "IX" caption refers to states that apply index registers to operand addresses during the I-cycles. The **MULTIPLIER/QUOTIENT (MQ)** register in the next panel indicates the specific indexing state when the "IX" lamp was on.
 
 **OPERATION REGISTER** &ndash; this panel shows three registers in the CPU. Each row represents one decimal digit in the register. The 8-4-2-1 bits show the binary-coded decimal (BCD) value of the digit. The C bit is the "check" or odd-parity bit.
-  * **OPERATION REGISTER (OR)** &ndash; this two-digit register holds the "opcode" (operation code) for the current instruction. This code determines what the instruction does.
-  * **MULTIPLIER/QUOTIENT (MQ)** &ndash; this one-digit register has various functions as both storage and a counter, depending on the current opcode. The name comes from its use in multiply and divide operations.
+  * **OPERATION REGISTER (OR)** &ndash; this two-digit register holds the "op code" (operation code) for the current instruction. This code determines what the instruction does.
+  * **MULTIPLIER/QUOTIENT (MQ)** &ndash; this one-digit register has various functions as both storage and a counter, depending on the current op code. The name comes from its use in multiply and divide operations.
   * **DATA REGISTER (DR)** &ndash; this two-digit register is used for temporary storage during I-cycles and E-cycles. Its odd (units) digit also holds the addend/subtrahend/multiplier/divisor during arithmetic instructions. This register does not support flag bits, but when data is loaded into the register, the FL-1 control gate is set to the odd digit's flag bit and the FL-2 control gate is set to the even digit's flag bit.
 
 **MEMORY BUFFER REGISTER** &ndash; this panel shows two registers used as the interface between the CPU and core memory. The third row of lamps is not used.
-  * **MEMORY BUFFER REGISTER (MBR)** &ndash; this two-digit register holds the data when a location is read from core memory. The 1620 reads two digits at a time from memory: a digit at an even address and the digit at the next-higher odd address. The same digit pair is read regardless of the value of the low-order digit in the **MEMORY ADDRESS REGISTER (MAR)**. Digits are processed singly or in pairs, depending on the opcode and E-cycle state. The digits in this register have an extra bit, F, representing the flag bit for the digit.
+  * **MEMORY BUFFER REGISTER (MBR)** &ndash; this two-digit register holds the data when a location is read from core memory. The 1620 reads two digits at a time from memory: a digit at an even address and the digit at the next-higher odd address. The same digit pair is read regardless of the value of the low-order digit in the **MEMORY ADDRESS REGISTER (MAR)**. Digits are processed singly or in pairs, depending on the op code and E-cycle state. The digits in this register have an extra bit, F, representing the flag bit for the digit.
   * **MEMORY INHIBIT REGISTER (MIR)** &ndash; this two-digit register holds the data that is to be written to core memory. As with read, two digits at a time are always written to memory at an even and odd address specified by the **MEMORY ADDRESS REGISTER**. Instructions generally operate by reading two digits in MBR, acting in some way on one or both of them, moving the result to MIR, and writing the updated digits back to memory, although often at a different address.
 
 **MEMORY ADDRESS REGISTER (MAR)** &ndash; this five-digit panel normally shows the contents of the Memory Address Register, which determines the location from which digit pairs are read into MBR and written from MIR. When the system is in MANUAL mode (halted), it can display the value of other registers, as described next.
@@ -120,7 +120,7 @@ The array of small round lamps in this area indicate "check" or error conditions
 
   * The first column of lamps is not used.
   * The second column indicates Disk errors.
-  * Third column indicates parity and addressing errors within the CPU. The **ADDR CHK** lamp indicates a variety of errors including MAR parity errors, invalid memory address errors, and invalid opcode errors.
+  * Third column indicates parity and addressing errors within the CPU. The **ADDR CHK** lamp indicates a variety of errors including MAR parity errors, invalid memory address errors, and invalid op code errors.
   * The fourth column indicates non-Disk errors with I/O devices or with the transfer of data from a device into core memory.
   * The fifth column indicates overflow errors detected by the CPU, including arithmetic (add/subtract) overflow and floating-point exponent overflow. The first lamp in this column is not used.
 
@@ -178,6 +178,58 @@ The emulator maintains a few statistics on its internal performance throttling m
 The emulator has an additional panel of gate status lamps that opens in a separate window. This window is visible whenever the **Aux CE Panel** check box on the Debug Options panel is ticked. The panel is intended primarily for use in debugging the internals of the emulator; most of the lamps in this panel are associated with the mechanization of floating-point instructions.
 
 You can close this window at any time, either by unticking its check box on the Debug Options Panel or simply by closing the window using your operating system's close-window control. The panel can be reopened later from the Debug Options panel. The open state of the panel is saved and restored across emulator restarts.
+
+
+### Trace Instruction Execution
+
+When the **Trace Execution** check box on the Debug Options panel is ticked, the emulator will write a trace of each instruction as it executes to the JavaScript console. In most browsers this console is part of the Developer Tools feature. In Google Chrome, Mozilla Firefox, and Microsoft Edge, the tools can be opened by pressing F12. Note that most browsers limit the number of lines retained in the console to approximately 10,000 of the ones written most recently.
+
+The trace setting is not preserved across emulator restarts.
+
+Each instruction generates one line of tracing information as it executes. The line is written at the termination of each instruction's execution, thus showing the result of the instruction's activity. The following shows a short sample of the tracing data:
+
+```
+<TRACE> 04620 11 04607 000]1: AM   11 04607 04631  P=K01  Q=]1
+<TRACE> 04632 47 01344 01400: BNI  47 01344 00000  P=(01344)  Q=(special 01400)
+<TRACE> 01344 72 01159 01331: TNS  72 01159 01331  P=761::013440000071727374757677787970  Q=J234567890
+<TRACE> 01356 24 01331 01343: C    24 01331 01343  P=J234567890  Q=J234567890
+<TRACE> 01368 47 01416 01200: BNI  47 01416 00000  P=(01416)  Q=(special 01200)
+<TRACE> 01380 49 01476 00000: B    49 01476  P=(01476)
+<TRACE> 01476 46 01344 00200: BI   46 01344 00000  P=(01344)  Q=(special 00200)
+<TRACE> 01488 49 01536 00000: B    49 01536  P=(01536)
+<TRACE> 01536 72 01179 01522: TNS  72 01179 01522  P=781::767778797079787776757470737271  Q=R876540321
+<TRACE> 01548 24 01522 01535: C    24 01522 01535  P=R876540321  Q=R876540321
+<TRACE> 01560 47 01608 01200: BNI  47 01608 00000  P=(01608)  Q=(special 01200)
+<TRACE> 01572 49 01668 00000: B    49 01668  P=(01668)
+<TRACE> 01668 46 01536 00200: BI   46 01536 00000  P=(01536)  Q=(special 00200)
+```
+
+Each trace line has the following fields:
+
+  * `<TRACE>` &ndash; this string prefixes each trace line to distinguish it from other lines that may be written to the console.
+
+  * **Instruction address** &ndash; the five-digit memory address where the instruction is located.
+
+  * **Instruction digits** &ndash; the 12 raw instruction digits as they were in memory at the start of the instruction in the format `CC PPPPP QQQQQ`, where `CC` is the op code, `PPPPP` is the P operand, and `QQQQQ` is the Q operand. The digits are formatted using the emulator's ASCII convention for flagged digits, e.g., a flagged zero is shown as `]`. Note that some instructions do not use the P or Q operands, in which case the `PPPPP` or `QQQQQ` digits simply show the next digits in memory.
+
+  * **Op code mnemonic** &ndash; the standard mnemonic for the instruction's op code. Note that this may differ from the mnemonics used by the assembler, e.g., an assembler `BNE` mnemonic will be shown as `BNI` with the appropriate indicator code (01200) shown as the Q operand.
+
+  * **Actual Op code** &ndash; the numeric op code for the instruction, less any flags that may be present in memory. This code and the P and Q operands described next are captured at the at the completion of instruction fetch but before the instruction starts to execute.
+
+  * **P operand** &ndash; the actual P operand value used by the instruction after applying any indexing or indirection to the field's address. If the instruction does not use a P operand, this field is omitted.
+
+  * **Q operand** &ndash; the actual Q operand value used by the instruction after applying any indexing or indirection to the field's address. If the instruction does not use a Q operand, this field is omitted.
+
+  * **P data** &ndash; the data addressed by the P operand, prefixed by `P=`. This data is captured at the end of the instruction's execution. The data is formatted using the emulator's ASCII convention for flagged digits.
+    - If the operand is an address modified by indirect addressing, the prefix will be preceded by `*`.
+    - If the operand is an address modified by indexing, the prefix will be preceded by an `A` or `B` indicating the index register band used followed by the register number.
+    - If the P operand is an address but not related to data (e.g., a branch address), the address is shown in parentheses.
+    - If the P operand is an address that points to a digit, that digit is shown.
+    - If the P operand is an address that points to a field, the digits (ending at the high-order address of that field) are shown until a flag is encountered towards lower addresses. If a flag is not found within 30 digits, the low-order 30 digits are shown, prefixed by `nn::`, where nn is the total length of the field.
+    - If the P operand is an address that points to a record, the digits (starting at the low-order address of that record) are shown until a record mark is encountered towards higher addressees. If a record mark is not found within 30 digits, the high-order 30 digits are shown, suffixed by `::nn`, where nn is the total length of the record.
+    - If the instruction does not use its P operand, no prefix or data is shown.
+
+  * **Q data** &ndash; the data addressed by the Q operand, prefixed by `Q=`. This data is captured at the end of fetching the instruction and before it executes. The data is formatted using the emulator's ASCII convention for flagged digits. Indirect addressing and indexing are indicated in the same manner as for the P operand. Data fields are formatted in the same manner as for the P operand.
 
 
 ### Load or Dump a CMEM File
@@ -256,7 +308,7 @@ The retro-1620 dump does not include either `*invalid` or `*tabs` settings lines
 
 ### Viewing Memory in MemDump Format
 
-As an alternative to viewing the current contents of core memory in CMEM format, you can view it in "MemDump" format by clicking the **View MemDump** button on the Debug Options panel. You may find this format more convenient for vizualizing the contents of memory and for debugging. As with the other diagnostic dumps, this dump may take place at any time, even while the system is running.
+As an alternative to viewing the current contents of core memory in CMEM format, you can view it in "MemDump" format by clicking the **View MemDump** button on the Debug Options panel. You may find this format more convenient for visualizing the contents of memory and for debugging. As with the other diagnostic dumps, this dump may take place at any time, even while the system is running.
 
 The emulator will open a temporary window, format the dump into it, and close the Debug Options panel automatically. From the temporary window you can copy, save, or print the data on your local system as desired. When finished with the temporary window, simply close it.
 
