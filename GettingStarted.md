@@ -79,8 +79,13 @@ When you start the emulator, it will open a number of sub-windows for the Contro
 
 You may _minimize_ these windows, but **_do not close them_** &ndash; closing I/O device windows will render those devices unusable until the emulator is restarted, and closing the Control Panel window will terminate the emulator and discard any output you may have generated. The emulator _may_ display an alert if you attempt to close its windows, but this is browser-dependent. Most modern browsers will display a close-window alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
 
-In addition, while the emulator is running, it is not a good idea to minimize the window with the emulator home page or make another tab active in that window. Current versions of at least Firefox and Chrome slow down the execution of scripts running in minimized windows or inactive tabs, which in turn will cause the emulator to run _very_ slowly. It is best to open the home page in its own window and not allow any other application's window to completely cover the home page window.
+In addition, while the emulator is running, it is not a good idea to minimize the window displaying the emulator home page, completely cover it with other windows, or make another tab active in that window. Current versions of the major browsers slow down the execution of scripts running in windows that are obscured in any of these ways, which in turn will cause the emulator to run _very slowly_. It is best to open the home page in its own window and not minimize it or allow any other application's window to completely cover the home page window.
 
+Note that this performance throttling applies only to obscuring the emulator's _home window_. Covering or minimizing the emulator's other windows has no impact on emulation performance.
+
+The emulator detects when its performance is being throttled due to its home page being obscured. When this happens, a semi-transparent overlay appears on the Control Panel to indicate that performance is presently being throttled. This overlay automatically disappears once the home page is at least partially visible on the screen and the emulation resumes running at full speed.
+
+![retro-1620 Emulation Throttling Overlay](images/Control-Panel-Slowdown-Overlay.png)
 
 # Next Steps
 

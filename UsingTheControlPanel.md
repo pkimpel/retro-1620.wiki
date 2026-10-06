@@ -143,6 +143,17 @@ On the far left of the bottom panel is an Emergency Off switch. On a real 1620, 
 In the emulator, there is no need to use the Emergency Off switch, but nonetheless, _NEVER DOUBLE-CLICK THIS SWITCH!_
 
 
+## Emulation Performance Throttling Notice
+
+While the emulator is running, it is not a good idea to minimize the window displaying the emulator home page, completely cover it with other windows, or make another tab active in that window. Current versions of the major browsers slow down the execution of scripts running in windows that are obscured in any of these ways, which in turn will cause the emulator to run _very slowly_. It is best to open the home page in its own window and not minimize it or allow any other application's window to completely cover the home page window.
+
+Note that this performance throttling applies only to obscuring the emulator's _home window_. Covering or minimizing the emulator's other windows, including the Control Panel, has no impact on emulation performance.
+
+The emulator detects when its performance is being throttled due to its home page being obscured. When this happens, a semi-transparent overlay appears on the Control Panel to indicate that performance is presently being throttled. This overlay automatically disappears once the home page is at least partially visible on the screen and the emulation resumes running at full speed.
+
+![retro-1620 Emulation Throttling Overlay](images/Control-Panel-Slowdown-Overlay.png)
+
+
 ## Control Panel Diagnostic Features
 
 The Control Panel supports a few non-obvious diagnostic features. These features are intended primarily for debugging the emulator and running diagnostic programs, and are subject to change in the future.
